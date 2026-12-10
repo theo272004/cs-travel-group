@@ -146,43 +146,45 @@
   let ticking = false;
   const frame = () => {
     ticking = false;
-    const y = scrollY;
-    bar.style.setProperty('--sp', (y / (document.documentElement.scrollHeight - innerHeight)).toFixed(4));
-    nav.classList.toggle('scrolled', y > 10);
+    // Primero todas las lecturas de layout, después todas las escrituras.
+    const y = scrollY, vh = innerHeight, narrow = innerWidth < 800;
+    const maxY = document.documentElement.scrollHeight - vh;
     // menú oscuro sobre secciones oscuras
     const onDark = darks.some(d => { const r = d.getBoundingClientRect(); return r.top < 40 && r.bottom > 40; });
+    const pe = prog(explode), pp = prog(plane);
+    const rb = bigWord.getBoundingClientRect();
+    const cardRects = stackCards.map(c => c.getBoundingClientRect());
+    const rf = flowMap.getBoundingClientRect();
+
+    bar.style.setProperty('--sp', (y / maxY).toFixed(4));
+    nav.classList.toggle('scrolled', y > 10);
     nav.classList.toggle('on-dark', onDark);
     if (reduce) return;
 
     // galería
-    const pe = prog(explode);
     const pz = clamp(pe / .8);
     stage.style.setProperty('--e', (pz < .5 ? 4 * pz * pz * pz : 1 - Math.pow(-2 * pz + 2, 3) / 2).toFixed(4));
 
     // avión
-    const pp = prog(plane);
     planeArt.style.setProperty('--pp', pp.toFixed(4));
     planeArt.style.setProperty('--pr', ease(clamp((pp - .18) / .55)).toFixed(4));
     floats.forEach((f, k) => f.classList.toggle('in', pp > .12 + k * .12));
 
     // palabra gigante
-    const rb = bigWord.getBoundingClientRect();
-    bigWord.style.setProperty('--bw', clamp(1 - (rb.top + rb.height) / (innerHeight + rb.height)).toFixed(4));
+    bigWord.style.setProperty('--bw', clamp(1 - (rb.top + rb.height) / (vh + rb.height)).toFixed(4));
 
     // tarjetas apiladas: la de atrás se encoge cuando llega la siguiente
     stackCards.forEach((c, k) => {
-      const next = stackCards[k + 1];
-      if (!next) return;
-      const rn = next.getBoundingClientRect(), rc = c.getBoundingClientRect();
-      const v = clamp(1 - (rn.top - rc.top) / rc.height);
-      c.style.setProperty('--sc', v.toFixed(4));
+      const rn = cardRects[k + 1];
+      if (!rn) return;
+      const rc = cardRects[k];
+      c.style.setProperty('--sc', clamp(1 - (rn.top - rc.top) / rc.height).toFixed(4));
     });
 
     // flujo
-    const rf = flowMap.getBoundingClientRect();
-    const fl = clamp((innerHeight * .85 - rf.top) / (innerHeight * .5));
+    const fl = clamp((vh * .85 - rf.top) / (vh * .5));
     flowMap.style.setProperty('--fl', fl.toFixed(4));
-    steps.forEach((s, k) => s.classList.toggle('on', fl >= k / (steps.length - 1) - .02 || innerWidth < 800 && rf.top < innerHeight * .8));
+    steps.forEach((s, k) => s.classList.toggle('on', fl >= k / (steps.length - 1) - .02 || narrow && rf.top < vh * .8));
   };
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   addEventListener('scroll', onScroll, { passive: true });
