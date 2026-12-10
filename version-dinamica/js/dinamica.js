@@ -68,13 +68,13 @@
     const max = Math.max(...ds) || 1;
     vis.forEach((t, k) => t.style.setProperty('--td', (.12 + ds[k] / max * .38).toFixed(3)));
   };
-  // escala inicial: el panel central ocupa ~56% del ancho y asoma debajo del texto
+  // escala inicial: el portal central ocupa ~40% del ancho y asoma debajo del texto
   const grid = $('.xgrid');
   const setStart = () => {
     const main = $('.tile-main');
     const w = main.offsetWidth, h = main.offsetHeight;
     const vw = innerWidth, vh = innerHeight;
-    const s0 = Math.max(1.4, Math.min((vw < 800 ? .9 : .56) * vw / w, 3.2));
+    const s0 = Math.max(1.2, Math.min((vw < 800 ? .82 : .4) * vw / w, 3.2));
     grid.style.setProperty('--s0', s0.toFixed(3));
     // que el borde de arriba del panel quede justo debajo de los botones del hero
     const copy = $('.hero-copy');
@@ -129,13 +129,31 @@
   };
   dragScroll(track); dragScroll($('.vtrack'));
 
+  /* ---------- Video de bienvenida */
+  const vFrame = $('.video-frame'), vEl = $('.video-el'), vBtn = $('.video-play');
+  vBtn.addEventListener('click', () => {
+    vEl.controls = true; vEl.preload = 'auto';
+    vEl.play().then(() => vFrame.classList.add('playing')).catch(() => { vFrame.classList.add('playing'); });
+  });
+  vEl.addEventListener('ended', () => { vFrame.classList.remove('playing'); vEl.controls = false; vEl.load(); });
+  // pausa si sale de la pantalla
+  new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && !vEl.paused) vEl.pause(); }), { threshold: .15 }).observe(vFrame);
+
+  /* ---------- El portal: la pantalla cambia según el paso */
+  const pfSteps = $$('.pf-steps li'), pfImgs = $$('.pf-img');
+  const pfIo = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const k = pfSteps.indexOf(e.target);
+    pfSteps.forEach((s, i) => s.classList.toggle('on', i === k));
+    pfImgs.forEach((im, i) => im.classList.toggle('on', i === k));
+  }), { rootMargin: '-45% 0px -45% 0px' });
+  pfSteps.forEach(s => pfIo.observe(s));
+
   /* ---------- Bucle de scroll */
   const explode = $('.explode'), stage = $('.explode-stage');
-  const plane = $('.plane'), planeArt = $('.plane-art'), floats = $$('.float');
-  const bigWord = $('.big-word'), stackCards = $$('.card');
   const flowMap = $('.flow-map'), steps = $$('.steps li');
   const bar = $('.progress');
-  const darks = $$('.dark, .stats, .final-in');
+  const darks = $$('.explode, .logos, .dark, .stats, .final-in');
 
   const prog = (el, start = 0, extra = 0) => {
     const r = el.getBoundingClientRect();
@@ -151,9 +169,8 @@
     const maxY = document.documentElement.scrollHeight - vh;
     // menú oscuro sobre secciones oscuras
     const onDark = darks.some(d => { const r = d.getBoundingClientRect(); return r.top < 40 && r.bottom > 40; });
-    const pe = prog(explode), pp = prog(plane);
-    const rb = bigWord.getBoundingClientRect();
-    const cardRects = stackCards.map(c => c.getBoundingClientRect());
+    const pe = prog(explode);
+    const rv = vFrame.getBoundingClientRect();
     const rf = flowMap.getBoundingClientRect();
 
     bar.style.setProperty('--sp', (y / maxY).toFixed(4));
@@ -162,24 +179,11 @@
     if (reduce) return;
 
     // galería
-    const pz = clamp(pe / .8);
+    const pz = clamp(pe / .92);
     stage.style.setProperty('--e', (pz < .5 ? 4 * pz * pz * pz : 1 - Math.pow(-2 * pz + 2, 3) / 2).toFixed(4));
 
-    // avión
-    planeArt.style.setProperty('--pp', pp.toFixed(4));
-    planeArt.style.setProperty('--pr', ease(clamp((pp - .18) / .55)).toFixed(4));
-    floats.forEach((f, k) => f.classList.toggle('in', pp > .12 + k * .12));
-
-    // palabra gigante
-    bigWord.style.setProperty('--bw', clamp(1 - (rb.top + rb.height) / (vh + rb.height)).toFixed(4));
-
-    // tarjetas apiladas: la de atrás se encoge cuando llega la siguiente
-    stackCards.forEach((c, k) => {
-      const rn = cardRects[k + 1];
-      if (!rn) return;
-      const rc = cardRects[k];
-      c.style.setProperty('--sc', clamp(1 - (rn.top - rc.top) / rc.height).toFixed(4));
-    });
+    // el video crece al entrar
+    vFrame.style.setProperty('--vs', clamp((vh - rv.top) / (vh * .75)).toFixed(4));
 
     // flujo
     const fl = clamp((vh * .85 - rf.top) / (vh * .5));
