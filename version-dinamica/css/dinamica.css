@@ -76,7 +76,7 @@ a{text-underline-offset:.2em}
 .nav.open .burger span:last-child{transform:translateY(-4px) rotate(-45deg)}
 
 /* ------------------------------------------- Texto que sube por palabras */
-.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .04em .24em;margin:-.12em -.04em -.24em}
 .split .w>span{display:inline-block;transform:translateY(105%);transition:transform .9s var(--ease);transition-delay:calc(var(--d,0) * 45ms)}
 .split.in .w>span{transform:none}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--rd,0ms)}
@@ -423,3 +423,29 @@ html[data-paleta=sitio] .explode .hero-copy h1,html[data-paleta=sitio] .dark h2,
 html[data-paleta=sitio] .hero-copy .hl{color:var(--accent)}
 html[data-paleta=sitio] .hs-go{background:var(--accent);color:var(--primary)}
 html[data-paleta=sitio] .hs-go:hover{background:#fff;color:var(--primary)}
+
+/* ---------- Paleta del sitio, ajustes del 11 dic: portada clara, azul solo para resaltar secciones */
+html[data-paleta=sitio] .explode{background:#fff;color:var(--text)}
+html[data-paleta=sitio] .dark,html[data-paleta=sitio] .final-in{background:#031B34}
+html[data-paleta=sitio] .explode .hero-copy h1{color:var(--primary);letter-spacing:-.02em;line-height:1.08}
+html[data-paleta=sitio] .hero-copy .hl{color:var(--primary-light)}
+html[data-paleta=sitio] .hero-copy .lead{color:var(--text-2)}
+html[data-paleta=sitio] .hero-copy .lead b{color:var(--primary);font-weight:700}
+html[data-paleta=sitio] .hero-copy .fine{color:var(--text-2)}
+html[data-paleta=sitio] .hsearch{border:1px solid var(--border);box-shadow:0 1px 2px rgba(6,43,85,.06),0 14px 34px rgba(6,43,85,.10)}
+html[data-paleta=sitio] .hs-alt{color:var(--text-2)}
+html[data-paleta=sitio] .hs-alt a{color:var(--primary);text-decoration-color:var(--accent)}
+html[data-paleta=sitio] .hs-alt a:hover{color:var(--primary-light)}
+html[data-paleta=sitio] .explode :focus-visible{outline-color:var(--primary-light)}
+html[data-paleta=sitio] .logos{background:#fff}
+html[data-paleta=sitio] .logos-t{color:var(--text-2)}html[data-paleta=sitio] .logos-t b{color:var(--primary)}
+html[data-paleta=sitio] .marquee img{filter:grayscale(1);opacity:.55;mix-blend-mode:multiply}
+html[data-paleta=sitio] .ph,html[data-paleta=sitio] .shot{box-shadow:0 1px 2px rgba(6,43,85,.08),0 14px 34px rgba(6,43,85,.14)}
+html[data-paleta=sitio] .tile-main{box-shadow:0 2px 4px rgba(6,43,85,.08),0 30px 70px rgba(6,43,85,.20)}
+/* Títulos con letras completas y aire normal */
+html[data-paleta=sitio] h1,html[data-paleta=sitio] h2{letter-spacing:-.02em;line-height:1.1}
+/* Menú a todo el ancho: marca a la izquierda, enlaces al centro, acciones a la derecha */
+html[data-paleta=sitio] .nav-in{width:min(1440px,100% - 48px);justify-content:space-between}
+html[data-paleta=sitio] .nav-links{margin:0 auto;gap:32px}
+html[data-paleta=sitio] .nav-cta{gap:12px}
+html[data-paleta=sitio] .hero-copy{width:min(1200px,100% - 48px)}

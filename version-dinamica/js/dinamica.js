@@ -153,7 +153,7 @@
   const explode = $('.explode'), stage = $('.explode-stage'), heroCopy = $('.hero-copy');
   const flowMap = $('.flow-map'), steps = $$('.steps li');
   const bar = $('.progress');
-  const darks = $$('.explode, .logos, .dark, .stats, .final-in');
+  const darks = $$(document.documentElement.dataset.paleta === 'sitio' ? '.dark, .stats, .final-in' : '.explode, .logos, .dark, .stats, .final-in');
 
   const prog = (el, start = 0, extra = 0) => {
     const r = el.getBoundingClientRect();
