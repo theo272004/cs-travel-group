@@ -150,7 +150,7 @@
   pfSteps.forEach(s => pfIo.observe(s));
 
   /* ---------- Bucle de scroll */
-  const explode = $('.explode'), stage = $('.explode-stage');
+  const explode = $('.explode'), stage = $('.explode-stage'), heroCopy = $('.hero-copy');
   const flowMap = $('.flow-map'), steps = $$('.steps li');
   const bar = $('.progress');
   const darks = $$('.explode, .logos, .dark, .stats, .final-in');
@@ -181,6 +181,7 @@
     // galería
     const pz = clamp(pe / .92);
     stage.style.setProperty('--e', (pz < .5 ? 4 * pz * pz * pz : 1 - Math.pow(-2 * pz + 2, 3) / 2).toFixed(4));
+    heroCopy.classList.toggle('off', pz > .42);
 
     // el video crece al entrar
     vFrame.style.setProperty('--vs', clamp((vh - rv.top) / (vh * .75)).toFixed(4));
@@ -204,3 +205,30 @@ document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('
   catch { btn.textContent = btn.dataset.copy; }
   setTimeout(() => { btn.textContent = 'Copiar'; }, 2000);
 }));
+
+
+// Buscador de la portada: arma la solicitud y la envía por WhatsApp (mientras llega el buscador en vivo).
+{
+  const f = document.getElementById('hsearch');
+  if (f) {
+    const ida = f.elements.ida;
+    const d = new Date(); d.setDate(d.getDate() + 1);
+    ida.min = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    f.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const v = (n) => (f.elements[n].value || '').trim();
+      if (!v('destino')) { f.elements.destino.focus(); return; }
+      const lines = [
+        'Hola, quiero cotizar un viaje.',
+        `Servicio: ${v('servicio')}`,
+        v('origen') && `Origen: ${v('origen')}`,
+        `Destino: ${v('destino')}`,
+        v('ida') && `Fecha de ida: ${v('ida').split('-').reverse().join('/')}`,
+        `Viajeros: ${v('viajeros') || 1}`,
+        v('codigo') && `Código de empresa: ${v('codigo')}`,
+      ].filter(Boolean);
+      window.open('https://wa.me/573146103599?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+      f.classList.add('sent');
+    });
+  }
+}

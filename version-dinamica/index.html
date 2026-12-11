@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,500;1,600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dinamica.css?v=8">
+<link rel="stylesheet" href="css/dinamica.css?v=9">
 </head>
 <body>
 
@@ -46,10 +46,17 @@
     <div class="hero-copy">
       <h1 class="split">El área de viajes que no aparece en el organigrama, <span class="hl">pero se nota en cada viaje</span></h1>
       <p class="lead">Gestionamos los viajes corporativos de empresas, pymes e instituciones de salud sin exigir mínimos, con control del gasto, soportes contables y un servicio garantizado por contrato.</p>
-      <div class="hero-actions">
-        <a class="btn btn-y btn-lg" href="https://calendar.app.google.com/6rgAgC5TaWLNu6SZ7" target="_blank" rel="noopener">Agendar una llamada <i class="arr" aria-hidden="true"></i></a>
-        <a class="btn btn-outline-light btn-lg" href="https://wa.me/573146103599?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%E2%80%A6" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-      </div>
+      <form class="hsearch" id="hsearch" aria-label="Buscar y cotizar un viaje">
+        <label class="hs-f hs-svc"><span>Servicio</span>
+          <select name="servicio"><option>Vuelo</option><option>Hotel</option><option>Vuelo + hotel</option><option>Evento o grupo</option></select></label>
+        <label class="hs-f"><span>Origen</span><input name="origen" placeholder="Barranquilla" autocomplete="off"></label>
+        <label class="hs-f"><span>Destino</span><input name="destino" placeholder="¿A dónde viajan?" autocomplete="off" required></label>
+        <label class="hs-f hs-date"><span>Ida</span><input name="ida" type="date"></label>
+        <label class="hs-f hs-pax"><span>Viajeros</span><input name="viajeros" type="number" min="1" max="500" value="1" inputmode="numeric"></label>
+        <label class="hs-f hs-code"><span>Código de empresa</span><input name="codigo" placeholder="Opcional" autocomplete="off"></label>
+        <button class="btn btn-y hs-go" type="submit">Cotizar <i class="arr" aria-hidden="true"></i></button>
+      </form>
+      <p class="hs-alt">¿Prefieres hablarlo? <a href="https://calendar.app.google.com/6rgAgC5TaWLNu6SZ7" target="_blank" rel="noopener">Agendar una llamada</a> · <a href="https://wa.me/573146103599?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%E2%80%A6" target="_blank" rel="noopener">Escribir por WhatsApp</a></p>
       <p class="fine">Sin mínimos de viajes · Más de 30 proveedores directos · Sede en Barranquilla, Colombia · Soporte 24/7</p>
     </div>
 
@@ -309,6 +316,6 @@
   </div>
 </footer>
 
-<script src="js/dinamica.js?v=7" defer></script>
+<script src="js/dinamica.js?v=8" defer></script>
 </body>
 </html>
