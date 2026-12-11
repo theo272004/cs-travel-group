@@ -2,7 +2,7 @@
    CS Travel Group · Versión dinámica (propuesta, no publicada en el sitio)
    Referencia de ritmo: monday.com (hero centrado, galería que se abre,
    secciones oscuras, tarjetas que se apilan). Marca: tokens del manual
-   (manual de marca + piezas de Instagram de dic.: azul rey con grano, crema #FAECC5 en titulares, celeste #C7DEFD en tarjetas, Montserrat + Lora).
+   (manual de marca + piezas de Instagram de dic.: azul rey con grano, crema #FAECC5 en titulares, celeste #C7DEFD en tarjetas, tipografía del sitio publicado: Manrope + Inter).
    Movimiento: entra con cubic-bezier(.16,1,.3,1); con movimiento
    reducido todo queda en su estado final.
    ===================================================================== */
@@ -12,7 +12,7 @@
   --navy-deep:#203E80; --royal-a:#2F4F99; --royal-b:#1B3670; --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --bg:#F7FAFC; --text:#071C35; --text-2:#4B6078; --border:#DCE8F4;
   --shadow-md:0 18px 40px rgba(3,32,66,.10); --shadow-lg:0 28px 60px rgba(3,32,66,.14); --shadow-xl:0 40px 86px rgba(3,32,66,.18);
   --r-sm:14px; --r-md:22px; --r-lg:32px;
-  --fh:'Montserrat',system-ui,sans-serif; --fb:'Montserrat',system-ui,sans-serif; --fs:'Lora',Georgia,serif;
+  --fh:'Manrope',system-ui,sans-serif; --fb:'Inter',system-ui,sans-serif; --fs:'Manrope',system-ui,sans-serif;
   --ease:cubic-bezier(.16,1,.3,1); --max:1240px;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -411,3 +411,7 @@ h2{font-size:clamp(2rem,4vw,3.4rem);font-weight:800;color:var(--primary)}
 .hs-go{background:var(--primary);color:var(--accent)}.hs-go:hover{background:var(--primary-light);color:#fff}
 
 .final-in::before{display:none}
+
+/* Tipografía del sitio publicado (cstravelgroup.com): Manrope en títulos, Inter en texto */
+.hl{font-family:var(--fh);font-style:normal;font-weight:800;letter-spacing:inherit}
+.hero-copy h1{letter-spacing:-.03em}
