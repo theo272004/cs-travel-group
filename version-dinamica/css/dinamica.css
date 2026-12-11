@@ -415,3 +415,11 @@ h2{font-size:clamp(2rem,4vw,3.4rem);font-weight:800;color:var(--primary)}
 /* Tipografía del sitio publicado (cstravelgroup.com): Manrope en títulos, Inter en texto */
 .hl{font-family:var(--fh);font-style:normal;font-weight:800;letter-spacing:inherit}
 .hero-copy h1{letter-spacing:-.03em}
+
+/* Paleta del sitio publicado (cstravelgroup.com): se activa con ?paleta=sitio para comparar */
+html[data-paleta=sitio]{--primary:#062B55;--primary-light:#0F5EA8;--secondary:#6A9BC8;--sky:#BFD8F4;--sky-soft:#EAF6FF;--accent:#FFD21F;--accent-strong:#FFC928;--navy-deep:#031B34;--royal-a:#062B55;--royal-b:#031B34;--text:#0B2545;--grain:none}
+html[data-paleta=sitio] .explode{background:radial-gradient(1100px 650px at 50% 0%,rgba(15,94,168,.35),transparent 70%),linear-gradient(180deg,#062B55,#031B34)}
+html[data-paleta=sitio] .explode .hero-copy h1,html[data-paleta=sitio] .dark h2,html[data-paleta=sitio] .final h2{color:#fff}
+html[data-paleta=sitio] .hero-copy .hl{color:var(--accent)}
+html[data-paleta=sitio] .hs-go{background:var(--accent);color:var(--primary)}
+html[data-paleta=sitio] .hs-go:hover{background:#fff;color:var(--primary)}
