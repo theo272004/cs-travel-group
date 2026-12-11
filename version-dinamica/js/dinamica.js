@@ -219,25 +219,26 @@
   if (document.fonts) document.fonts.ready.then(() => { setStart(); onScroll(); });
   setStart(); frame();
 
-  /* ---------- Así funciona: la tarjeta del viaje se arma sola, paso a paso */
-  const how = $('.how');
-  if (how) {
-    const stage = $('.how-stage', how), items = $$('.how-steps li', how), label = $('.hc-state', how);
+  /* ---------- Portal: el seguimiento se arma solo (Enviado → Finalizado) */
+  const live = $('.pf-screen .pf-live'), slot = $('.pf-live-box');
+  if (live) {
+    if (slot) { const cl = live.cloneNode(true); cl.classList.remove('pf-img'); slot.appendChild(cl); }
+    const lives = $$('.pf-live');
     const names = ['Solicitud enviada', 'Cotización enviada', 'Aprobada', 'En gestión', 'Finalizada'];
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let cur = 0, timer = 0, visible = false;
-    const show = (n) => {
-      cur = n;
-      for (let k = 1; k <= 4; k++) stage.classList.toggle('s' + k, k === n || (k < n && false));
-      stage.className = 'how-stage s' + n;
-      items.forEach((li, k) => { li.classList.toggle('on', k === n); li.classList.toggle('done', k < n); });
-      label.textContent = names[n];
-    };
-    const next = () => { show((cur + 1) % 5); plan(); };
-    const plan = () => { clearTimeout(timer); if (visible && !still) timer = setTimeout(next, cur === 4 ? 4200 : 2900); };
-    items.forEach((li, k) => $('button', li).addEventListener('click', () => { show(k); plan(); }));
-    new IntersectionObserver((es) => { visible = es[0].isIntersecting; plan(); }, { threshold: .35 }).observe(stage);
-    show(still ? 4 : 0);
+    let st = still ? 4 : 0, wasOn = false, slotIn = false;
+    const paint = () => lives.forEach(l => {
+      l.className = l.className.replace(/\bs\d\b/g, '').trim() + ' s' + st;
+      $$('.lv-track li', l).forEach((li, k) => { li.classList.toggle('done', k < st); li.classList.toggle('cur', k === st); });
+      $('.lv-chip', l).textContent = names[st];
+    });
+    if (slot) new IntersectionObserver(es => { slotIn = es[0].isIntersecting; }, { threshold: .4 }).observe(slot);
+    paint();
+    if (!still) setInterval(() => {
+      const on = live.classList.contains('on') || slotIn;
+      if (on && !wasOn) st = 0; else if (on) st = (st + 1) % 5;
+      wasOn = on; if (on) paint();
+    }, 2400);
   }
 })();
 
