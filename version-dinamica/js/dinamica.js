@@ -163,6 +163,7 @@
   /* ---------- Bucle de scroll */
   const explode = $('.explode'), stage = $('.explode-stage'), heroCopy = $('.hero-copy');
   const flowMap = $('.flow-map'), steps = $$('.steps li');
+  const stks = $$('.stk');
   const bar = $('.progress');
   const darks = $$(document.documentElement.dataset.paleta === 'sitio' ? '.dark, .stats, .final-in' : '.explode, .logos, .dark, .stats, .final-in');
 
@@ -182,7 +183,7 @@
     const onDark = darks.some(d => { const r = d.getBoundingClientRect(); return r.top < 40 && r.bottom > 40; });
     const pe = prog(explode);
     const rv = vFrame.getBoundingClientRect();
-    const rf = flowMap.getBoundingClientRect();
+    const rf = flowMap ? flowMap.getBoundingClientRect() : null;
 
     bar.style.setProperty('--sp', (y / maxY).toFixed(4));
     nav.classList.toggle('scrolled', y > 10);
@@ -198,9 +199,18 @@
     vFrame.style.setProperty('--vs', clamp((vh - rv.top) / (vh * .75)).toFixed(4));
 
     // flujo
-    const fl = clamp((vh * .85 - rf.top) / (vh * .5));
-    flowMap.style.setProperty('--fl', fl.toFixed(4));
-    steps.forEach((s, k) => s.classList.toggle('on', fl >= k / (steps.length - 1) - .02 || narrow && rf.top < vh * .8));
+    if (rf) {
+      const fl = clamp((vh * .85 - rf.top) / (vh * .5));
+      flowMap.style.setProperty('--fl', fl.toFixed(4));
+      steps.forEach((s, k) => s.classList.toggle('on', fl >= k / (steps.length - 1) - .02 || narrow && rf.top < vh * .8));
+    }
+    // perfiles apilados: la tarjeta de atrás se encoge un poco cuando la siguiente la cubre
+    stks.forEach((c, k) => {
+      const nx = stks[k + 1]; if (!nx) return;
+      const a = c.getBoundingClientRect().top, b = nx.getBoundingClientRect().top;
+      const cover = clamp(1 - (b - a) / (c.offsetHeight || 1));
+      c.style.setProperty('--sc', (1 - cover * .05).toFixed(4));
+    });
   };
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   addEventListener('scroll', onScroll, { passive: true });
@@ -208,6 +218,27 @@
   addEventListener('load', () => { setStart(); onScroll(); });
   if (document.fonts) document.fonts.ready.then(() => { setStart(); onScroll(); });
   setStart(); frame();
+
+  /* ---------- Así funciona: la tarjeta del viaje se arma sola, paso a paso */
+  const how = $('.how');
+  if (how) {
+    const stage = $('.how-stage', how), items = $$('.how-steps li', how), label = $('.hc-state', how);
+    const names = ['Solicitud enviada', 'Cotización enviada', 'Aprobada', 'En gestión', 'Finalizada'];
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = 0, timer = 0, visible = false;
+    const show = (n) => {
+      cur = n;
+      for (let k = 1; k <= 4; k++) stage.classList.toggle('s' + k, k === n || (k < n && false));
+      stage.className = 'how-stage s' + n;
+      items.forEach((li, k) => { li.classList.toggle('on', k === n); li.classList.toggle('done', k < n); });
+      label.textContent = names[n];
+    };
+    const next = () => { show((cur + 1) % 5); plan(); };
+    const plan = () => { clearTimeout(timer); if (visible && !still) timer = setTimeout(next, cur === 4 ? 4200 : 2900); };
+    items.forEach((li, k) => $('button', li).addEventListener('click', () => { show(k); plan(); }));
+    new IntersectionObserver((es) => { visible = es[0].isIntersecting; plan(); }, { threshold: .35 }).observe(stage);
+    show(still ? 4 : 0);
+  }
 })();
 
 // Botón «Copiar» del correo en el cierre (manual de copy v4).
