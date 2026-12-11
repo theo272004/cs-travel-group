@@ -449,3 +449,14 @@ html[data-paleta=sitio] .nav-in{width:min(1440px,100% - 48px);justify-content:sp
 html[data-paleta=sitio] .nav-links{margin:0 auto;gap:32px}
 html[data-paleta=sitio] .nav-cta{gap:12px}
 html[data-paleta=sitio] .hero-copy{width:min(1200px,100% - 48px)}
+
+/* Menú como el sitio publicado: emblema solo a la izquierda, todo lo demás agrupado a la derecha, de borde a borde */
+html[data-paleta=sitio] .nav-in{width:100%;padding-inline:clamp(20px,3vw,48px);height:80px;justify-content:flex-start;gap:clamp(20px,2.4vw,36px)}
+html[data-paleta=sitio] .brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html[data-paleta=sitio] .brand img{width:auto;height:46px}
+html[data-paleta=sitio] .nav-links{margin:0 0 0 auto;gap:clamp(20px,2.4vw,36px)}
+html[data-paleta=sitio] .nav-links a{font-weight:500;font-size:.98rem}
+html[data-paleta=sitio] .nav-cta{gap:14px}
+html[data-paleta=sitio] .nav-cta .btn{height:46px;padding:0 24px}
+@media (max-width:800px){html[data-paleta=sitio] .nav-in{height:68px}html[data-paleta=sitio] .brand img{height:40px}html[data-paleta=sitio] .burger{margin-left:auto}html[data-paleta=sitio] .nav.open .nav-links{top:68px}}
+html[data-paleta=sitio] .nav:not(.on-dark) .nav-links a{color:var(--primary)}
