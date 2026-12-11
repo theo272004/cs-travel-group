@@ -1141,3 +1141,7 @@ html[data-paleta=sitio] .tile-main>.lp{width:100%;height:100%;border-radius:clam
 .lp.anim .lp-k b em.bump{color:#1D5FD6;transition:color .3s}
 .lp.anim .lp-k.dark b em.bump{color:#FFD21F}
 @media (prefers-reduced-motion:reduce){.lp.anim [data-at]{opacity:1!important;transform:none!important}}
+/* Portada: Trustpilot (invitación; cuando haya reseñas se cambia por la puntuación) */
+.tp-slot .tp-logo{display:inline-flex;align-items:center;gap:5px;font:800 .82rem var(--fb);color:#191919;letter-spacing:-.01em;padding-right:10px;border-right:1px solid var(--border)}
+.tp-slot .tp-logo svg{width:17px;height:17px;fill:#00B67A}
+.tp-slot b{color:var(--primary-light);font-weight:700}
