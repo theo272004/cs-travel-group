@@ -150,15 +150,7 @@
   // pausa si sale de la pantalla
   new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && !vEl.paused) vEl.pause(); }), { threshold: .15 }).observe(vFrame);
 
-  /* ---------- El portal: la pantalla cambia según el paso */
-  const pfSteps = $$('.pf-steps li'), pfImgs = $$('.pf-img');
-  const pfIo = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    const k = pfSteps.indexOf(e.target);
-    pfSteps.forEach((s, i) => s.classList.toggle('on', i === k));
-    pfImgs.forEach((im, i) => im.classList.toggle('on', i === k));
-  }), { rootMargin: '-45% 0px -45% 0px' });
-  pfSteps.forEach(s => pfIo.observe(s));
+
 
   /* ---------- Bucle de scroll */
   const explode = $('.explode'), stage = $('.explode-stage'), heroCopy = $('.hero-copy');
@@ -219,26 +211,41 @@
   if (document.fonts) document.fonts.ready.then(() => { setStart(); onScroll(); });
   setStart(); frame();
 
-  /* ---------- Portal: el seguimiento se arma solo (Enviado → Finalizado) */
-  const live = $('.pf-screen .pf-live'), slot = $('.pf-live-box');
-  if (live) {
-    if (slot) { const cl = live.cloneNode(true); cl.classList.remove('pf-img'); slot.appendChild(cl); }
-    const lives = $$('.pf-live');
+  /* ---------- Portal: el sistema completo explicado en una pantalla (5 escenas) */
+  const scr = $('#sys-screen');
+  if (scr) {
+    const scenes = $$('.sc', scr), items = $$('.sys-steps li'), live = $('.sc2', scr);
     const names = ['Solicitud enviada', 'Cotización enviada', 'Aprobada', 'En gestión', 'Finalizada'];
+    const dur = [5600, 4600, 5200, 4400, 4600];
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let st = still ? 4 : 0, wasOn = false, slotIn = false;
-    const paint = () => lives.forEach(l => {
-      l.className = l.className.replace(/\bs\d\b/g, '').trim() + ' s' + st;
-      $$('.lv-track li', l).forEach((li, k) => { li.classList.toggle('done', k < st); li.classList.toggle('cur', k === st); });
-      $('.lv-chip', l).textContent = names[st];
-    });
-    if (slot) new IntersectionObserver(es => { slotIn = es[0].isIntersecting; }, { threshold: .4 }).observe(slot);
-    paint();
-    if (!still) setInterval(() => {
-      const on = live.classList.contains('on') || slotIn;
-      if (on && !wasOn) st = 0; else if (on) st = (st + 1) % 5;
-      wasOn = on; if (on) paint();
-    }, 1600);
+    let k = 0, timer = 0, tick = 0, seen = false;
+    const track = (st) => {
+      live.className = live.className.replace(/\bs\d\b/g, '').trim() + ' s' + st;
+      $$('.lv-track li', live).forEach((li, i) => { li.classList.toggle('done', i < st); li.classList.toggle('cur', i === st); });
+      $('.lv-chip', live).textContent = names[st];
+    };
+    const go = (n, auto) => {
+      k = n; clearTimeout(timer); clearInterval(tick);
+      scr.dataset.k = n;
+      scenes.forEach(s => s.classList.remove('on')); void scr.offsetWidth;
+      scenes[n].classList.add('on');
+      items.forEach((li, i) => { li.classList.toggle('on', i === n); li.classList.remove('run'); });
+      if (n === 2) {
+        let st = still ? 4 : 0; track(st);
+        if (!still) tick = setInterval(() => { if (st < 4) track(++st); }, 900);
+      }
+      if (still || !seen) return;
+      void items[n].offsetWidth;
+      items[n].style.setProperty('--dur', dur[n] + 'ms'); items[n].classList.add('run');
+      timer = setTimeout(() => go((k + 1) % scenes.length, true), dur[n]);
+    };
+    items.forEach((li, i) => $('button', li).addEventListener('click', () => go(i)));
+    new IntersectionObserver(es => {
+      const v = es[0].isIntersecting;
+      if (v && !seen) { seen = true; go(k); }
+      else if (!v && seen) { seen = false; clearTimeout(timer); clearInterval(tick); items.forEach(li => li.classList.remove('run')); }
+    }, { threshold: .4 }).observe(scr);
+    go(0);
   }
 })();
 
