@@ -238,7 +238,7 @@
       const on = live.classList.contains('on') || slotIn;
       if (on && !wasOn) st = 0; else if (on) st = (st + 1) % 5;
       wasOn = on; if (on) paint();
-    }, 2400);
+    }, 1600);
   }
 })();
 

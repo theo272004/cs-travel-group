@@ -628,7 +628,7 @@ html[data-paleta=sitio] .tile-main>img{object-fit:cover;object-position:left top
 .p3 li i,.lv-doc>i{width:2.6cqw;height:2.6cqw;border-radius:50%;display:grid;place-items:center;background:#E3F5EA;color:#146C3A;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
 .p3 li i svg,.lv-doc>i svg{width:1.4cqw;height:1.4cqw;stroke-width:3.4}
 .pf-live.s3 .p3 li i{transform:scale(1)}
-.pf-live.s3 .p3 li:nth-child(1) i{transition-delay:.4s}.pf-live.s3 .p3 li:nth-child(2) i{transition-delay:.9s}.pf-live.s3 .p3 li:nth-child(3) i{transition-delay:1.4s}
+.pf-live.s3 .p3 li:nth-child(1) i{transition-delay:.2s}.pf-live.s3 .p3 li:nth-child(2) i{transition-delay:.5s}.pf-live.s3 .p3 li:nth-child(3) i{transition-delay:.8s}
 .lv-doc{display:flex;align-items:center;gap:1.4cqw;padding:1.4cqw;border:1px dashed #C9D9EA;border-radius:1.4cqw}
 .lv-doc>div{flex:1}
 .lv-doc .pdf{width:3.8cqw;height:4.6cqw;border-radius:.8cqw;background:var(--primary);color:var(--accent);display:grid;place-items:center;font:800 1.05cqw/1 var(--fh)}
