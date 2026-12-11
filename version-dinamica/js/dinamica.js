@@ -197,3 +197,10 @@
   if (document.fonts) document.fonts.ready.then(() => { setStart(); onScroll(); });
   setStart(); frame();
 })();
+
+// Botón «Copiar» del correo en el cierre (manual de copy v4).
+document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'Copiado'; }
+  catch { btn.textContent = btn.dataset.copy; }
+  setTimeout(() => { btn.textContent = 'Copiar'; }, 2000);
+}));

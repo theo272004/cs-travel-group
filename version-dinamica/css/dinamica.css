@@ -2,17 +2,17 @@
    CS Travel Group · Versión dinámica (propuesta, no publicada en el sitio)
    Referencia de ritmo: monday.com (hero centrado, galería que se abre,
    secciones oscuras, tarjetas que se apilan). Marca: tokens del manual
-   (azul #032042, amarillo #FFD21F, Manrope + Inter).
+   (manual de marca: azul marino #0B2545, dorado #F5A623, Montserrat + Lora).
    Movimiento: entra con cubic-bezier(.16,1,.3,1); con movimiento
    reducido todo queda en su estado final.
    ===================================================================== */
 :root{
-  --primary:#032042; --primary-light:#084781; --secondary:#3B75AB;
-  --sky:#BFD8F4; --sky-soft:#EAF6FF; --accent:#FFD21F; --accent-strong:#FFC928;
+  --primary:#0B2545; --primary-light:#1D47AD; --secondary:#487395;
+  --sky:#C7DEFD; --sky-soft:#EAF6FF; --accent:#F5A623; --accent-strong:#E8961A; --cream:#FAECC5;
   --navy-deep:#011428; --bg:#F7FAFC; --text:#071C35; --text-2:#4B6078; --border:#DCE8F4;
   --shadow-md:0 18px 40px rgba(3,32,66,.10); --shadow-lg:0 28px 60px rgba(3,32,66,.14); --shadow-xl:0 40px 86px rgba(3,32,66,.18);
   --r-sm:14px; --r-md:22px; --r-lg:32px;
-  --fh:'Manrope',system-ui,sans-serif; --fb:'Inter',system-ui,sans-serif;
+  --fh:'Montserrat',system-ui,sans-serif; --fb:'Montserrat',system-ui,sans-serif; --fs:'Lora',Georgia,serif;
   --ease:cubic-bezier(.16,1,.3,1); --max:1240px;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -376,3 +376,11 @@ h2{font-size:clamp(2rem,4vw,3.4rem);font-weight:800;color:var(--primary)}
   .video-frame{transform:none}
   .flow-line path{stroke-dashoffset:0}
 }
+
+/* Manual de copy v4: segunda mitad del titular en dorado y cursiva (Lora) */
+.hl{font-family:var(--fs);font-style:italic;font-weight:600;letter-spacing:-.01em;white-space:normal}
+.eyebrow{font:700 .78rem/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--secondary);margin-bottom:12px}
+.prof-in em{font-style:normal;font-weight:700;font-size:.85rem;text-decoration:underline;text-underline-offset:.25em}
+.final-mail{margin-top:18px;font-size:.95rem;opacity:.9}
+.copy-mail{margin-left:8px;border:1px solid currentColor;background:none;color:inherit;border-radius:999px;padding:4px 12px;font:600 .8rem/1 var(--fb);cursor:pointer}
+.foot-disclaimer{font-size:11.5px;line-height:1.6;max-width:none;text-align:left}
