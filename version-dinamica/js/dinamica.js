@@ -192,12 +192,18 @@
     if (reduce) return;
 
     // galería
-    // 0 → .55: el portal se encoge hasta su lugar y aparecen las fotos alrededor
-    // .55 → 1: la galería sigue subiendo y entran más fotos
-    const pz = clamp(pe / .55);
+    // antes de 0 y hasta .26: el panel se arma por partes (empieza cuando asoma bajo la portada)
+    // .26 → .66: el portal se encoge hasta su lugar y aparecen las fotos alrededor
+    // .66 → 1: la galería sigue subiendo y entran más fotos
+    const B = .26, Z = .66;
+    const rx = explode.getBoundingClientRect(), lead = vh * .8;
+    const build = clamp((lead - rx.top) / (lead + B * (rx.height - vh)));
+    if (window.lpSet) window.lpSet(build);
+    stage.style.setProperty('--hv', build >= .97 ? 1 : 0);
+    const pz = clamp((pe - B) / (Z - B));
     stage.style.setProperty('--e', (pz < .5 ? 4 * pz * pz * pz : 1 - Math.pow(-2 * pz + 2, 3) / 2).toFixed(4));
     heroCopy.classList.toggle('off', pz > .42);
-    const pd = clamp((pe - .55) / .45);
+    const pd = clamp((pe - Z) / (1 - Z));
     grid.style.setProperty('--dy', (-driftMax * (pd < .5 ? 2 * pd * pd : 1 - Math.pow(-2 * pd + 2, 2) / 2)).toFixed(1) + 'px');
 
     // el video crece al entrar
@@ -316,14 +322,19 @@ document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('
 })();
 
 /* ---------- Trustpilot
-   Apagado hasta que exista el perfil de la empresa en Trustpilot (igual que en el sitio real:
-   TRUSTPILOT_ENABLED). Para encenderlo, poner el dominio del perfil aquí. */
+   Perfil reclamado (sep 2026) con el dominio cstravelgroup.com. Se muestran la invitación a
+   reseñar y el enlace del pie. Las estrellas de la portada esperan a que haya reseñas reales:
+   cuando las haya, poner SHOW_RATING = true. */
 (() => {
-  const TRUSTPILOT_DOMAIN = ''; // ej.: 'cstravelgroup.com'
+  const TRUSTPILOT_DOMAIN = 'cstravelgroup.com';
+  const SHOW_RATING = false;
   if (!TRUSTPILOT_DOMAIN) return;
   const profile = 'https://www.trustpilot.com/review/' + TRUSTPILOT_DOMAIN;
   const review = 'https://www.trustpilot.com/evaluate/' + encodeURIComponent(TRUSTPILOT_DOMAIN);
-  document.querySelectorAll('[data-tp]').forEach(a => { a.href = a.hasAttribute('data-tp-review') ? review : profile; a.hidden = false; });
+  document.querySelectorAll('[data-tp]').forEach(a => {
+    a.href = a.hasAttribute('data-tp-review') ? review : profile;
+    a.hidden = a.hasAttribute('data-tp-stars') && !SHOW_RATING;
+  });
   document.querySelectorAll('[data-tp-box]').forEach(b => { b.hidden = false; });
 })();
 
@@ -402,4 +413,62 @@ document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('
     set('eq', trees >= 1 ? `Es lo que absorben unos ${fmt(trees)} árboles en un año.` : 'Menos de lo que absorbe un árbol en un año.');
     out.hidden = false;
   });
+})();
+
+/* ---------- Panel vivo de la galería
+   window.lpSet(b) recibe el avance del armado (0 → 1) desde el bucle de scroll y enciende
+   cada parte del panel en su paso. Al devolverse, las partes se apagan otra vez. */
+(() => {
+  const lp = document.querySelector('.lp');
+  if (!lp) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = n => n.toLocaleString('es-CO');
+  const nums = [...lp.querySelectorAll('em[data-n]')];
+  const at = [...lp.querySelectorAll('[data-at]')];
+  const flips = [...lp.querySelectorAll('[data-flip]')];
+  const toasts = [...lp.querySelectorAll('.lp-toast')];
+  const STEPS = 12;
+  const anim = new Map();
+  // cuenta de un número a otro en ~0,9 s
+  const run = (el, to) => {
+    const from = +(el.dataset.cur || 0);
+    if (from === to) return;
+    cancelAnimationFrame(anim.get(el));
+    const t0 = performance.now(), dur = from ? 700 : 950;
+    const tick = t => {
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      const v = Math.round(from + (to - from) * e);
+      el.textContent = fmt(v); el.dataset.cur = v;
+      if (p < 1) anim.set(el, requestAnimationFrame(tick));
+    };
+    anim.set(el, requestAnimationFrame(tick));
+    if (from && to > from) { el.classList.add('bump'); setTimeout(() => el.classList.remove('bump'), 900); }
+  };
+  if (reduce) {
+    nums.forEach(el => { el.textContent = fmt(+(el.dataset.n2 || el.dataset.n)); });
+    window.lpSet = () => {};
+    return;
+  }
+  lp.classList.add('anim');
+  let last = -1;
+  window.lpSet = b => {
+    const s = Math.floor(Math.max(0, Math.min(1, b)) * STEPS + 1e-6);
+    if (s === last) return;
+    last = s;
+    at.forEach(el => el.classList.toggle('on', s >= +el.dataset.at));
+    nums.forEach(el => {
+      const host = el.closest('[data-at]');
+      const on = s >= +host.dataset.at;
+      const to = !on ? 0 : (el.dataset.at2 && s >= +el.dataset.at2 ? +el.dataset.n2 : +el.dataset.n);
+      if (!on) { cancelAnimationFrame(anim.get(el)); el.textContent = '0'; el.dataset.cur = 0; return; }
+      run(el, to);
+    });
+    flips.forEach(el => {
+      el.classList.toggle('f1', s >= +el.dataset.flip && s < +el.dataset.flip2);
+      el.classList.toggle('f2', s >= +el.dataset.flip2);
+    });
+    // con tres avisos, el más viejo se va
+    toasts.forEach((t, k) => t.classList.toggle('old', k === 0 && s >= 11));
+  };
+  window.lpSet(0);
 })();
