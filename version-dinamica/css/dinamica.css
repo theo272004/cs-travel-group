@@ -515,3 +515,6 @@ html[data-paleta=sitio] .tile-main .hv-right{right:auto;left:calc(100% - 9%);top
   html[data-paleta=sitio] .tile-main .hv-glass{display:none}
 }
 @media (prefers-reduced-motion:reduce){html[data-paleta=sitio] .explode{height:auto}html[data-paleta=sitio] .explode-stage{position:relative;height:auto;padding:40px 0}html[data-paleta=sitio] .tile-main .hv-glass{display:none}}
+/* nitidez: sin will-change el navegador vuelve a dibujar el panel a su tamaño real en vez de estirar una versión pequeña */
+html[data-paleta=sitio] .xgrid{will-change:auto}
+html[data-paleta=sitio] .tile-main>img{object-fit:cover;object-position:left top;image-rendering:auto}
