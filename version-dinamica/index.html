@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script>try{var q=new URLSearchParams(location.search).get("paleta");document.documentElement.dataset.paleta=q||"sitio"}catch(e){}</script>
-<link rel="stylesheet" href="css/dinamica.css?v=29">
+<link rel="stylesheet" href="css/dinamica.css?v=30">
 </head>
 <body>
 
@@ -28,12 +28,13 @@
       <a href="#top">Inicio</a>
       <a href="https://www.cstravelgroup.com/empresas">Empresas</a>
       <a href="https://www.cstravelgroup.com/medicos">Médicos</a>
-      <a href="https://www.cstravelgroup.com/contacto">Eventos</a>
-      <a href="#portal">El portal</a>
+      <a href="https://www.cstravelgroup.com/eventos">Eventos</a>
+      <a href="https://www.cstravelgroup.com/soluciones-financieras">Soluciones financieras</a>
+      <span class="lang" aria-label="Idioma: español">ES</span>
+      <a class="btn btn-y m-only" href="https://www.cstravelgroup.com/portal/">Portal</a>
     </nav>
     <div class="nav-cta">
       <a class="btn btn-y" href="https://www.cstravelgroup.com/portal/">Portal</a>
-      <a class="btn btn-navy" href="https://www.cstravelgroup.com/contacto">Hablemos hoy <i class="arr" aria-hidden="true"></i></a>
     </div>
     <button class="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
   </div>
@@ -42,10 +43,13 @@
 <main id="top">
 
 <!-- ============================== 1. Hero + galería que se abre -->
+
+
 <section class="hero-top" id="inicio" aria-label="Inicio">
+  <div class="hero-bg" aria-hidden="true"><img src="../fotos-equipo/equipo-05.webp" alt="" fetchpriority="high"></div>
     <div class="hero-copy">
-      <h1 class="split">Tu centro de <span class="hl">viajes corporativos</span></h1>
-      <p class="lead">Una sola plataforma para pedir, aprobar y controlar los viajes de tu empresa. Nosotros los gestionamos de principio a fin.</p>
+      <h1 class="split">El área de viajes que no aparece en el organigrama, <span class="hl">pero se nota en cada viaje</span></h1>
+      <p class="lead">Gestionamos los viajes corporativos de empresas, pymes e instituciones de salud sin exigir mínimos, con control del gasto, soportes contables y un servicio garantizado por contrato.</p>
       <form class="hsearch" id="hsearch" aria-label="Buscar y cotizar un viaje">
         <label class="hs-f hs-svc"><span>Servicio</span>
           <select name="servicio"><option>Vuelo</option><option>Hotel</option><option>Vuelo + hotel</option><option>Evento o grupo</option></select></label>
@@ -53,11 +57,11 @@
         <label class="hs-f"><span>Destino</span><input name="destino" placeholder="¿A dónde viajan?" autocomplete="off" required></label>
         <label class="hs-f hs-date"><span>Ida</span><input name="ida" type="date"></label>
         <label class="hs-f hs-pax"><span>Viajeros</span><input name="viajeros" type="number" min="1" max="500" value="1" inputmode="numeric"></label>
-        <label class="hs-f hs-code"><span>Código de empresa</span><input name="codigo" placeholder="Opcional" autocomplete="off"></label>
         <button class="btn btn-y hs-go" type="submit">Cotizar <i class="arr" aria-hidden="true"></i></button>
       </form>
       <p class="hs-alt">¿Prefieres hablarlo? <a href="https://calendar.app.google.com/6rgAgC5TaWLNu6SZ7" target="_blank" rel="noopener">Agendar una llamada</a> · <a href="https://wa.me/573146103599?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%E2%80%A6" target="_blank" rel="noopener">Escribir por WhatsApp</a></p>
       <p class="fine"><span>Sin mínimos de viajes</span><span>Más de 30 proveedores directos</span><span>Sede en Barranquilla, Colombia</span><span>Soporte 24/7</span></p>
+      <a class="tp-slot" data-tp hidden target="_blank" rel="noopener"><span class="st" aria-hidden="true">★★★★★</span> Míranos en Trustpilot</a>
     </div>
 
 </section>
@@ -66,6 +70,12 @@
   <div class="explode-stage">
     <div class="grid-wrap">
       <div class="xgrid">
+        <!-- fila extra de arriba -->
+        <figure class="tile ph"><img src="../fotos-equipo/equipo-20.webp" alt="Asesora de CS Travel Group" loading="lazy"></figure>
+        <figure class="tile ph"><img src="../fotos-equipo/equipo-07.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
+        <figure class="tile shot"><img src="assets/portal/seguimiento.webp" alt="Portal: seguimiento de un viaje" loading="lazy"></figure>
+        <figure class="tile ph"><img src="../fotos-equipo/equipo-04.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
+        <figure class="tile ph"><img src="../fotos-equipo/equipo-03.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
         <!-- fila 1 -->
         <figure class="tile ph"><img src="../fotos-equipo/equipo-03.webp" alt="Equipo de CS Travel Group atendiendo un viaje" loading="lazy"></figure>
         <figure class="tile shot"><img src="assets/portal/tablero.webp" alt="Portal: tablero con las solicitudes por estado" loading="lazy"></figure>
@@ -74,7 +84,7 @@
         <figure class="tile ph"><img src="../fotos-equipo/equipo-04.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
         <!-- fila 2 -->
         <figure class="tile shot"><img src="assets/portal/solicitudes.webp" alt="Portal: solicitudes de la empresa" loading="lazy"></figure>
-        <figure class="tile ph"><img src="../fotos-equipo/equipo-05.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
+        <figure class="tile ph"><img src="../fotos-equipo/equipo-20.webp" alt="Asesora de CS Travel Group" loading="lazy"></figure>
         <!-- centro: el portal -->
         <figure class="tile tile-main shot"><img src="assets/portal/panel.webp?v=2" alt="Panel de la plataforma de CS Travel Group: gasto en viajes, solicitudes por atender y estado de la operación" width="2880" height="2160" decoding="async">
           <div class="hv-glass hv-left">
@@ -98,30 +108,21 @@
         <figure class="tile ph"><img src="../fotos-equipo/equipo-11.webp" alt="Equipo celebrando un viaje cerrado" loading="lazy"></figure>
         <figure class="tile shot shot-phone"><img src="assets/portal/movil-aprobar.webp" alt="Portal en el celular" loading="lazy"></figure>
         <figure class="tile ph"><img src="../fotos-equipo/equipo-08.webp" alt="Reserva desde el portátil" loading="lazy"></figure>
+        <!-- filas extra de abajo: van apareciendo al seguir bajando -->
+        <figure class="tile ph"><img src="../fotos-equipo/equipo-04.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
+        <figure class="tile ph"><img src="../fotos-equipo/equipo-20.webp" alt="Asesora de CS Travel Group" loading="lazy"></figure>
+        <figure class="tile shot"><img src="assets/portal/tablero.webp" alt="Portal: tablero de solicitudes" loading="lazy"></figure>
+        <figure class="tile ph"><img src="../copia-sin-publicar/assets/images/foto-equipo-portatil.webp" alt="Reserva desde el portátil" loading="lazy"></figure>
+        <figure class="tile shot"><img src="assets/portal/solicitudes.webp" alt="Portal: solicitudes de la empresa" loading="lazy"></figure>
+        <figure class="tile shot"><img src="assets/portal/aprobar.webp" alt="Portal: aprobar una cotización" loading="lazy"></figure>
+        <figure class="tile ph"><img src="../fotos-equipo/equipo-03.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
+        <figure class="tile ph"><img src="../fotos-equipo/equipo-07.webp" alt="Asesora de viajes" loading="lazy"></figure>
+        <figure class="tile ph"><img src="../fotos-equipo/equipo-11.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
+        <figure class="tile ph"><img src="../fotos-equipo/equipo-08.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
       </div>
     </div>
   </div>
-</section>
 
-<!-- ============================== 2. Proveedores -->
-<section class="logos" aria-label="Proveedores">
-  <p class="logos-t">Más de <b>30 proveedores directos</b>, entre ellos</p>
-  <div class="marquee">
-    <div class="marquee-track">
-      <img src="../assets/images/logos/norm/american.webp" alt="American Airlines">
-      <img src="../assets/images/logos/norm/copa.webp" alt="Copa Airlines">
-      <img src="../assets/images/logos/norm/hilton.webp" alt="Hilton">
-      <img src="../assets/images/logos/norm/hyatt.webp" alt="Hyatt">
-      <img src="../assets/images/logos/norm/marriott.webp" alt="Marriott">
-      <img src="../assets/images/logos/norm/ghl.webp" alt="GHL Hoteles">
-      <img src="../assets/images/logos/norm/american.webp" alt="" aria-hidden="true">
-      <img src="../assets/images/logos/norm/copa.webp" alt="" aria-hidden="true">
-      <img src="../assets/images/logos/norm/hilton.webp" alt="" aria-hidden="true">
-      <img src="../assets/images/logos/norm/hyatt.webp" alt="" aria-hidden="true">
-      <img src="../assets/images/logos/norm/marriott.webp" alt="" aria-hidden="true">
-      <img src="../assets/images/logos/norm/ghl.webp" alt="" aria-hidden="true">
-    </div>
-  </div>
 </section>
 
 <!-- ============================== 3. Video de bienvenida -->
@@ -132,25 +133,158 @@
     <p class="reveal">Bienvenidos a CS Travel Group. Somos el área de viajes de las empresas, pymes e instituciones de salud que no tienen una propia.</p>
   </div>
   <div class="video-frame">
-    <video class="video-el" src="../copia-sin-publicar/assets/video/bienvenida.mp4" poster="../copia-sin-publicar/assets/images/foto-equipo-portatil.webp" preload="none" playsinline></video>
+    <video class="video-el" src="../copia-sin-publicar/assets/video/bienvenida.mp4" poster="../copia-sin-publicar/assets/images/foto-equipo-portatil.webp" preload="none" playsinline crossorigin="anonymous"><track kind="subtitles" srclang="es" label="Español" src="assets/bienvenida.es.vtt" default></video>
     <button type="button" class="video-play" aria-label="Reproducir el video de bienvenida">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
       <span>Ver el video</span>
     </button>
   </div>
+  <details class="transcript"><summary>Leer la transcripción del video</summary><p>Bienvenidos a CS Travel Group. Construimos una infraestructura logística para hacer posible cada viaje, desde su planificación hasta cada detalle de su operación. Por eso trabajamos con una mirada integral: entender lo que cada cliente necesita y encargarnos de que todo esté conectado. Personas que conocen su operación, conocen a sus clientes y están ahí para responder. Ese es nuestro trabajo: construir la infraestructura para que nuestros clientes puedan concentrarse en lo que realmente importa, mientras nosotros nos encargamos del resto. Conozcan nuestro equipo, nuestro trabajo y todo lo que hacemos detrás de cada viaje. Bienvenidos a CS Travel Group.</p></details>
   <div class="wrap stack">
     <a class="stk" href="https://www.cstravelgroup.com/empresas" style="--i:0">
       <div class="stk-txt"><p class="stk-k">Para empresas</p><h3>Tu área de viajes, sin tener que armarla</h3><p>Cotizamos, reservamos, facturamos y damos soporte a los viajes de tu equipo, sin mínimos y con control del gasto de cada viaje.</p><span class="stk-go">Conoce cómo funciona <i class="arr" aria-hidden="true"></i></span></div>
-      <div class="stk-img"><img src="../fotos-equipo/equipo-04.webp" alt="Asesores de CS Travel Group" loading="lazy"></div>
+      <div class="stk-img"><img src="assets/fotos/perfil-empresas.webp" alt="Dos ejecutivos caminando por el aeropuerto con su equipaje" width="1400" height="1050" loading="lazy"></div>
     </a>
     <a class="stk" href="https://www.cstravelgroup.com/medicos" style="--i:1">
       <div class="stk-txt"><p class="stk-k">Para médicos y clínicas</p><h3>La logística de tus pacientes, resuelta</h3><p>Nos encargamos del viaje de tus pacientes y acompañantes, ampliamos tu capacidad de respuesta y te devolvemos el tiempo que le dedicabas a eso.</p><span class="stk-go">Conoce el programa <i class="arr" aria-hidden="true"></i></span></div>
-      <div class="stk-img"><img src="../fotos-equipo/equipo-20.webp" alt="Asesora de CS Travel Group" loading="lazy"></div>
+      <div class="stk-img"><img src="assets/fotos/perfil-medicos.webp" alt="Médico conversando con su paciente en consulta" width="1400" height="1050" loading="lazy"></div>
     </a>
-    <a class="stk" href="https://www.cstravelgroup.com/contacto" style="--i:2">
+    <a class="stk" href="https://www.cstravelgroup.com/eventos" style="--i:2">
       <div class="stk-txt"><p class="stk-k">Para eventos</p><h3>Bodas, conciertos y staff, en un solo plan</h3><p>Viajes de boda para los novios y sus invitados, viajes a conciertos y la logística de viaje del staff de tus eventos.</p><span class="stk-go">Cotiza tu evento <i class="arr" aria-hidden="true"></i></span></div>
-      <div class="stk-img"><img src="../fotos-equipo/equipo-11.webp" alt="Equipo de CS Travel Group celebrando" loading="lazy"></div>
+      <div class="stk-img"><img src="assets/fotos/perfil-eventos.webp" alt="Asistentes aplaudiendo en un evento" width="1400" height="1050" loading="lazy"></div>
     </a>
+  </div>
+</section>
+
+<!-- ============================== Quiénes somos (antes “Control total”) -->
+<section class="features" id="quienes">
+  <div class="wrap feat-layout">
+    <div class="feat-intro">
+      <p class="eyebrow reveal">Quiénes somos</p>
+      <h2 class="split">Somos el área de viajes de las empresas que no tienen una propia</h2>
+      <p class="reveal">CS Travel Group Colombia S.A.S. es una agencia de viajes intermediaria de Barranquilla que funciona como el área de viajes de las empresas, pymes e instituciones de salud que no tienen una propia. Cada solicitud tiene seguimiento desde la primera conversación hasta el regreso del viajero, con más de 30 proveedores directos y protección HIPAA con acuerdo BAA. Cada alianza queda formalizada por contrato, con garantías por escrito.</p>
+      <a class="btn btn-navy reveal" href="https://calendar.app.google.com/6rgAgC5TaWLNu6SZ7" target="_blank" rel="noopener">Agendar una llamada <i class="arr"></i></a>
+    </div>
+    <div>
+      <div class="fgrid">
+        <div class="feat reveal"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><h3>Tarifas corporativas</h3><p>Más de 30 proveedores directos y tarifas preferenciales para cada viaje de tu equipo.</p></div>
+        <div class="feat reveal"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13l2 2 4-4"/></svg></span><h3>Garantizado por contrato</h3><p>Servicio, tiempos de respuesta y acompañamiento pactados por escrito.</p><a class="flink" href="#garantias">Ver lo que garantizamos</a></div>
+        <div class="feat reveal"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg></span><h3>Control del gasto</h3><p>Ves cuánto se gasta en viajes, en qué área y quién viaja, con la factura y los soportes de cada servicio.</p></div>
+      </div>
+      <p class="regline reveal"><span>Registro Nacional de Turismo 299.130</span><span>Matrícula mercantil 945.042, Cámara de Comercio de Barranquilla</span><span>Protección HIPAA con acuerdo BAA</span><span>Soporte 24/7</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== Lo que garantizamos (nuevo) -->
+<section class="features guarantees" id="garantias">
+  <div class="wrap feat-layout">
+    <div class="feat-intro">
+      <p class="eyebrow reveal">Por escrito</p>
+      <h2 class="split">Lo que garantizamos</h2>
+      <p class="reveal">Cinco compromisos que cumplimos en cada reserva y que quedan por escrito en tu voucher.</p>
+      <a class="btn btn-ghost reveal" href="https://www.cstravelgroup.com/terminos">Léelos completos en los Términos <i class="arr"></i></a>
+    </div>
+    <div class="fgrid">
+      <div class="feat reveal"><span class="fi num" aria-hidden="true">01</span><h3>Reserva verificable</h3><p>Antes de emitir tu voucher verificamos que la confirmación del proveedor coincida con tu solicitud. Y tú puedes comprobar tu reserva directamente con el hotel, la aerolínea o el operador, con tu localizador.</p></div>
+      <div class="feat reveal"><span class="fi num" aria-hidden="true">02</span><h3>Servicio respaldado por escrito</h3><p>Las condiciones de nuestra gestión, los tiempos de respuesta y el acompañamiento quedan por escrito.</p></div>
+      <div class="feat reveal"><span class="fi num" aria-hidden="true">03</span><h3>Novedades del proveedor</h3><p>Si el proveedor informa un cambio que afecte tu viaje, te lo comunicamos de inmediato y gestionamos una solución dentro de las 24 horas siguientes.</p></div>
+      <div class="feat reveal"><span class="fi num" aria-hidden="true">04</span><h3>Contingencias gestionadas por nosotros</h3><p>Cualquier contingencia, cambio o cancelación la gestionamos nosotros con el proveedor.</p></div>
+      <div class="feat reveal"><span class="fi num" aria-hidden="true">05</span><h3>Soporte 24/7 y soportes del viaje</h3><p>Nuestra operación y nuestro soporte funcionan las 24 horas, todos los días, con facturación y soportes de cada servicio. Tus datos se usan solo para prestar el servicio y cumplir obligaciones legales.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 5. Servicios (oscuro, pestañas + carrusel) -->
+<section class="dark services" id="servicios">
+  <div class="wrap">
+    <h2 class="split">Un servicio para cada solicitud,<br>con un solo equipo detrás</h2>
+    <div class="tabs reveal" role="tablist" aria-label="Servicios">
+      <button role="tab" aria-selected="true" data-i="0">Viajes corporativos</button>
+      <button role="tab" aria-selected="false" data-i="1">Eventos y wedding trips</button>
+      <button role="tab" aria-selected="false" data-i="2">Viajes para pacientes</button>
+      <button role="tab" aria-selected="false" data-i="3">Fidelización</button>
+      <button role="tab" aria-selected="false" data-i="4">Académico</button>
+    </div>
+    <div class="svc-bar reveal">
+      <p class="svc-desc" aria-live="polite">Tu equipo, grupos, eventos de empresa e incentivos, sin mínimos y con soportes contables de cada viaje.</p>
+      <div class="arrows">
+        <button class="arw prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="arw next" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="svc-track" tabindex="0" aria-label="Carrusel de servicios">
+    <article class="svc on" data-desc="Tu equipo, grupos, eventos de empresa e incentivos, sin mínimos y con soportes contables de cada viaje.">
+      <img src="assets/fotos/svc-corporativo.webp" alt="Viajeros de negocios haciendo el registro en el aeropuerto" loading="lazy">
+      <div class="mui" aria-hidden="true"><p class="mk">Vuelo · 3 viajeros</p><div class="mr"><b>BOG</b><span class="ml"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13.5l19-6-2-2-7.5 2.5L6 4 4.5 5l4.5 4-4 1.5L3 9.5l-1 1z"/><path d="M3 20h18"/></svg></i></span><b>MDE</b></div><p class="mok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Aprobado por tu empresa</p></div>
+      <div class="svc-in"><h3>Viajes corporativos</h3><p>Tu equipo, grupos e incentivos</p><a class="btn btn-light" href="https://www.cstravelgroup.com/empresas">Ver más <i class="arr"></i></a></div>
+    </article>
+    <article class="svc" data-desc="Bodas en destino, conciertos y logística de staff, con acompañamiento en cada paso.">
+      <img src="assets/fotos/svc-eventos.webp" alt="Auditorio lleno durante un evento" loading="lazy">
+      <div class="mui" aria-hidden="true"><p class="mk">Boda en Cartagena</p><div class="mav"><span>AM</span><span>JR</span><span>LC</span><span>+45</span></div><div class="mbar"><i style="--w:66%"></i></div><p class="ms">32 de 48 invitados con viaje listo</p></div>
+      <div class="svc-in"><h3>Eventos y wedding trips</h3><p>Bodas en destino y conciertos</p><a class="btn btn-light" href="https://www.cstravelgroup.com/eventos">Cotiza tu evento <i class="arr"></i></a></div>
+    </article>
+    <article class="svc" data-desc="Logística de viaje para pacientes y acompañantes, con protección HIPAA con acuerdo BAA.">
+      <img src="assets/fotos/svc-pacientes.webp" alt="Médico revisando la información de un paciente" loading="lazy">
+      <div class="mui" aria-hidden="true"><p class="mk">Paciente y acompañante</p><ul class="mls"><li>Vuelo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li><li>Hotel cerca de la clínica<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li><li>Traslado a la cita<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li></ul></div>
+      <div class="svc-in"><h3>Viajes para pacientes</h3><p>Pacientes y acompañantes</p><a class="btn btn-light" href="https://www.cstravelgroup.com/medicos">Ver más <i class="arr"></i></a></div>
+    </article>
+    <article class="svc" data-desc="Un beneficio de viajes para tu comunidad.">
+      <img src="assets/fotos/svc-fidelizacion.webp" alt="Un líder felicita a un colega de su equipo" loading="lazy">
+      <div class="mui" aria-hidden="true"><p class="mk">Beneficio de viajes</p><p class="mok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Para tu equipo, tus clientes y tu comunidad</p></div>
+      <div class="svc-in"><h3>Fidelización</h3><p>Un beneficio para tu comunidad</p><a class="btn btn-light" href="https://www.cstravelgroup.com/empresas">Conoce el programa <i class="arr"></i></a></div>
+    </article>
+    <article class="svc" data-desc="Logística educativa para tu institución: salidas académicas, intercambios y delegaciones.">
+      <img src="assets/fotos/svc-academico.webp" alt="Grupo de estudiantes en una salida académica" loading="lazy">
+      <div class="mui" aria-hidden="true"><p class="mk">Delegación académica</p><div class="mr"><b>24</b><span class="ms">estudiantes</span></div><p class="mok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Vuelo + hotel + seguro</p></div>
+      <div class="svc-in"><h3>Académico</h3><p>Logística educativa para tu institución</p><a class="btn btn-light" href="https://www.cstravelgroup.com/contacto">Ver más <i class="arr"></i></a></div>
+    </article>
+  </div>
+</section>
+
+<!-- ============================== Huella de carbono (nuevo) -->
+<section class="carbon" id="huella">
+  <div class="wrap feat-layout">
+    <div class="feat-intro">
+      <p class="eyebrow reveal">Viaja con información</p>
+      <h2 class="split">Conoce la huella de carbono de tu viaje</h2>
+      <p class="reveal">Antes de reservar, calcula cuántas emisiones genera tu vuelo, tu hotel o tu traslado. Es un estimado para que tomes decisiones con más información.</p>
+      <p class="honest reveal"><b>Lo que hacemos y lo que no</b>Te damos el dato y, a igual calidad y precio, preferimos hoteles y operadores con prácticas sostenibles. No controlamos la operación ambiental de cada aerolínea, hotel u operador y no contamos con certificaciones ambientales. Por eso hablamos de estimados, no de promesas.</p>
+    </div>
+    <div class="reveal">
+      <div class="calc" id="calc">
+        <div class="calc-tabs" role="tablist" aria-label="Tipo de trayecto">
+          <button type="button" role="tab" aria-selected="true" data-m="vuelo">Vuelo</button>
+          <button type="button" role="tab" aria-selected="false" data-m="carro">Carro</button>
+        </div>
+        <form class="calc-body" novalidate>
+          <div class="calc-m" data-m="vuelo">
+            <label class="calc-f"><b>Desde</b><select name="desde"></select></label>
+            <label class="calc-f"><b>Hasta</b><select name="hasta"></select></label>
+            <div class="calc-row">
+              <label class="calc-f"><b>Viajeros</b><input name="pax" type="number" min="1" max="500" value="1" inputmode="numeric"></label>
+              <label class="calc-f"><b>Clase</b><select name="clase"><option value="eco">Económica</option><option value="bus">Ejecutiva</option></select></label>
+            </div>
+            <label class="calc-chk"><input type="checkbox" name="rt" checked> Ida y regreso</label>
+          </div>
+          <div class="calc-m" data-m="carro" hidden>
+            <div class="calc-row">
+              <label class="calc-f"><b>Kilómetros</b><input name="km" type="number" min="1" max="20000" value="120" inputmode="numeric"></label>
+              <label class="calc-f"><b>Pasajeros</b><input name="pcar" type="number" min="1" max="9" value="1" inputmode="numeric"></label>
+            </div>
+            <label class="calc-f"><b>Tipo de carro</b><select name="motor"><option value="gas">Gasolina</option><option value="die">Diésel</option><option value="hib">Híbrido</option><option value="ele">Eléctrico</option></select></label>
+          </div>
+          <button class="btn btn-y" type="submit">Calcular la huella de mi viaje</button>
+        </form>
+        <div class="calc-out" aria-live="polite" hidden>
+          <p class="co-big"><span>≈</span> <b data-o="total">0</b> <small>kg de CO₂e</small></p>
+          <p class="co-sub" data-o="sub"></p>
+          <p class="co-eq" data-o="eq"></p>
+        </div>
+      </div>
+      <p class="calc-src">Estimado con los factores públicos de emisión del Gobierno del Reino Unido (DEFRA), que incluyen el efecto de volar en altura y suman un 8 % a la distancia en línea recta. Sirve para comparar opciones, no es una medición exacta.</p>
+    </div>
   </div>
 </section>
 
@@ -223,54 +357,6 @@
   </div>
 </section>
 
-<!-- ============================== 5. Servicios (oscuro, pestañas + carrusel) -->
-<section class="dark services" id="servicios">
-  <div class="wrap">
-    <h2 class="split">Un servicio para cada solicitud,<br>con un solo equipo detrás</h2>
-    <div class="tabs reveal" role="tablist" aria-label="Servicios">
-      <button role="tab" aria-selected="true" data-i="0">Viajes corporativos</button>
-      <button role="tab" aria-selected="false" data-i="1">Eventos y wedding trips</button>
-      <button role="tab" aria-selected="false" data-i="2">Viajes para pacientes</button>
-      <button role="tab" aria-selected="false" data-i="3">Fidelización</button>
-      <button role="tab" aria-selected="false" data-i="4">Académico</button>
-    </div>
-    <div class="svc-bar reveal">
-      <p class="svc-desc" aria-live="polite">Tu equipo, grupos, eventos de empresa e incentivos, sin mínimos y con soportes contables de cada viaje.</p>
-      <div class="arrows">
-        <button class="arw prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button class="arw next" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
-    </div>
-  </div>
-  <div class="svc-track" tabindex="0" aria-label="Carrusel de servicios">
-    <article class="svc on" data-desc="Tu equipo, grupos, eventos de empresa e incentivos, sin mínimos y con soportes contables de cada viaje.">
-      <img src="../copia-sin-publicar/assets/images/carrusel-corporativo.webp" alt="" loading="lazy">
-      <div class="mui" aria-hidden="true"><p class="mk">Vuelo · 3 viajeros</p><div class="mr"><b>BOG</b><span class="ml"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13.5l19-6-2-2-7.5 2.5L6 4 4.5 5l4.5 4-4 1.5L3 9.5l-1 1z"/><path d="M3 20h18"/></svg></i></span><b>MDE</b></div><p class="mok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Aprobado por tu empresa</p></div>
-      <div class="svc-in"><h3>Viajes corporativos</h3><p>Tu equipo, grupos e incentivos</p><a class="btn btn-light" href="https://www.cstravelgroup.com/empresas">Ver más <i class="arr"></i></a></div>
-    </article>
-    <article class="svc" data-desc="Bodas en destino, conciertos y logística de staff, con acompañamiento en cada paso.">
-      <img src="../copia-sin-publicar/assets/images/carrusel-eventos.webp" alt="" loading="lazy">
-      <div class="mui" aria-hidden="true"><p class="mk">Boda en Cartagena</p><div class="mav"><span>AM</span><span>JR</span><span>LC</span><span>+45</span></div><div class="mbar"><i style="--w:66%"></i></div><p class="ms">32 de 48 invitados con viaje listo</p></div>
-      <div class="svc-in"><h3>Eventos y wedding trips</h3><p>Bodas en destino y conciertos</p><a class="btn btn-light" href="https://www.cstravelgroup.com/contacto">Cotiza tu evento <i class="arr"></i></a></div>
-    </article>
-    <article class="svc" data-desc="Logística de viaje para pacientes y acompañantes, con protección HIPAA con acuerdo BAA.">
-      <img src="../copia-sin-publicar/assets/images/carrusel-incentivos.webp" alt="" loading="lazy">
-      <div class="mui" aria-hidden="true"><p class="mk">Paciente y acompañante</p><ul class="mls"><li>Vuelo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li><li>Hotel cerca de la clínica<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li><li>Traslado a la cita<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li></ul></div>
-      <div class="svc-in"><h3>Viajes para pacientes</h3><p>Pacientes y acompañantes</p><a class="btn btn-light" href="https://www.cstravelgroup.com/empresas">Ver más <i class="arr"></i></a></div>
-    </article>
-    <article class="svc" data-desc="Un beneficio de viajes para tu comunidad.">
-      <img src="../copia-sin-publicar/assets/images/carrusel-medico.webp" alt="" loading="lazy">
-      <div class="mui" aria-hidden="true"><p class="mk">Beneficio de viajes</p><p class="mcode">CST-COMUNIDAD</p><p class="mok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Código activo para tu comunidad</p></div>
-      <div class="svc-in"><h3>Fidelización</h3><p>Un beneficio para tu comunidad</p><a class="btn btn-light" href="https://www.cstravelgroup.com/medicos">Conoce el programa <i class="arr"></i></a></div>
-    </article>
-    <article class="svc" data-desc="Logística educativa para tu institución: salidas académicas, intercambios y delegaciones.">
-      <img src="../copia-sin-publicar/assets/images/carrusel-academico.webp" alt="" loading="lazy">
-      <div class="mui" aria-hidden="true"><p class="mk">Delegación académica</p><div class="mr"><b>24</b><span class="ms">estudiantes</span></div><p class="mok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Vuelo + hotel + seguro</p></div>
-      <div class="svc-in"><h3>Académico</h3><p>Logística educativa para tu institución</p><a class="btn btn-light" href="https://www.cstravelgroup.com/contacto">Ver más <i class="arr"></i></a></div>
-    </article>
-  </div>
-</section>
-
 <!-- ============================== 6. Flujo -->
 <section class="flow" id="como">
   <div class="wrap center">
@@ -291,30 +377,11 @@
   </div>
 </section>
 
-<!-- ============================== 7. Beneficios -->
-<section class="features">
-  <div class="wrap feat-layout">
-    <div class="feat-intro">
-      <h2 class="split">Control total, sin trabajo extra</h2>
-      <p class="reveal">Lo que significa trabajar con nosotros: tarifas, respaldo y soporte, sin convertir cada viaje en trabajo extra para tu equipo.</p>
-      <a class="btn btn-navy reveal" href="https://calendar.app.google.com/6rgAgC5TaWLNu6SZ7" target="_blank" rel="noopener">Agendar una llamada <i class="arr"></i></a>
-    </div>
-    <div class="fgrid">
-      <div class="feat reveal"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><h3>Tarifas corporativas</h3><p>Más de 30 proveedores directos y tarifas preferenciales para cada viaje de tu equipo.</p></div>
-      <div class="feat reveal"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13l2 2 4-4"/></svg></span><h3>Garantizado por contrato</h3><p>Servicio, tiempos de respuesta y acompañamiento pactados por escrito.</p></div>
-      <div class="feat reveal"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Soporte 24/7</h3><p>Te acompañamos antes, durante y después de cada viaje.</p></div>
-      <div class="feat reveal"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><h3>Soportes contables</h3><p>Facturación y soportes de cada viaje, listos para tu contabilidad.</p></div>
-      <div class="feat reveal"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg></span><h3>Control del gasto</h3><p>Ves cuánto se gasta en viajes, en qué y quién viaja, con los soportes de cada uno.</p></div>
-      <div class="feat reveal"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><h3>Datos protegidos</h3><p>Protección HIPAA con acuerdo BAA para la información de tus pacientes.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- ============================== 8. Cifras -->
 <section class="stats">
   <div class="wrap stats-in">
     <div class="stat reveal"><b>Sin mínimos</b><span>de viajes</span></div>
-    <div class="stat reveal"><b><span data-count="30">0</span>+</b><span>proveedores directos</span></div>
+    <div class="stat reveal"><b>Más de <span data-count="30">0</span></b><span>proveedores directos</span></div>
     <div class="stat reveal"><b>24/7</b><span>soporte en cada viaje</span></div>
   </div>
 </section>
@@ -322,13 +389,14 @@
 <!-- ============================== 9. Testimonios -->
 <section class="voices" id="testimonios">
   <div class="wrap voices-head">
-    <h2 class="split">Lo que nuestros<br>clientes dicen</h2>
+    <div>
+    <h2 class="split">Lo que nuestros<br>clientes dicen</h2></div>
     <a class="btn btn-ghost" href="https://calendar.app.google.com/6rgAgC5TaWLNu6SZ7" target="_blank" rel="noopener">Agendar una llamada <i class="arr"></i></a>
   </div>
   <div class="vtrack" tabindex="0" aria-label="Testimonios">
     <figure class="vcard">
       <blockquote>«Antes cada cambio de itinerario terminaba en una cadena de correos. Ahora tenemos una respuesta concreta y alguien que mueve la operación sin frenar al equipo.»</blockquote>
-      <figcaption><b>Abdel Abraham Hadechiny</b><span>CEO · Tecnomoldes S.A.S</span></figcaption>
+      <figcaption><b>Abdel Abraham Hadechiny</b><span>CEO · Tecnomoldes S.A.S.</span></figcaption>
     </figure>
     <figure class="vcard vcard-navy">
       <blockquote>«La diferencia no fue solo el precio. Fue tener claridad para aprobar, ajustar y reportar cada viaje sin convertirlo en trabajo extra para varias áreas.»</blockquote>
@@ -338,6 +406,10 @@
       <blockquote>«El beneficio para empleados nos ayudó a comunicar la afiliación como algo útil para la gente, no solo como una mejora administrativa.»</blockquote>
       <figcaption><b>William Osvaldo Jiménez</b><span>CEO · Aportes Empresariales</span></figcaption>
     </figure>
+  </div>
+  <div class="review reveal" data-tp-box hidden>
+    <div><h3>¿Ya viajaste con nosotros?</h3><p>Cuéntanos cómo te fue. Tu opinión en Trustpilot nos ayuda a mejorar.</p></div>
+    <a class="tp-btn" data-tp data-tp-review target="_blank" rel="noopener"><span class="st" aria-hidden="true">★</span> Déjanos tu reseña en Trustpilot</a>
   </div>
 </section>
 
@@ -363,19 +435,42 @@
       <a class="brand brand-light" href="#top"><img src="../copia-sin-publicar/assets/images/logo-cs-emblema.png" alt="" width="26" height="39"><span>CS Travel <b>Group</b></span></a>
       <p>Logística de viajes corporativos y médicos, gestionada de principio a fin.</p>
     </div>
-    <div><h4>Navegación</h4><a href="https://www.cstravelgroup.com/">Inicio</a><a href="https://www.cstravelgroup.com/empresas">Empresas</a><a href="https://www.cstravelgroup.com/medicos">Médicos</a><a href="https://www.cstravelgroup.com/contacto">Contacto</a><a href="https://www.cstravelgroup.com/portal/">Entrar a mi portal</a><a href="https://www.cstravelgroup.com/pago">Pagar</a></div>
-    <div><h4>Legal</h4><a href="https://www.cstravelgroup.com/terminos">Términos y condiciones</a><a href="https://www.cstravelgroup.com/privacidad">Política de privacidad</a><a href="https://www.cstravelgroup.com/reembolso">Política de reembolso</a><a href="https://www.cstravelgroup.com/accesibilidad">Accesibilidad</a><a href="https://www.cstravelgroup.com/legal/">Centro Legal</a><a href="https://www.sic.gov.co/" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a></div>
+    <div><h4>Navegación</h4><a href="https://www.cstravelgroup.com/">Inicio</a><a href="https://www.cstravelgroup.com/empresas">Empresas</a><a href="https://www.cstravelgroup.com/medicos">Médicos</a><a href="https://www.cstravelgroup.com/eventos">Eventos</a><a href="https://www.cstravelgroup.com/soluciones-financieras">Soluciones financieras</a><a href="https://www.cstravelgroup.com/contacto">Contacto</a><a href="https://www.cstravelgroup.com/portal/">Entrar a mi portal</a><a href="https://www.cstravelgroup.com/pago">Pagar</a></div>
+    <div><h4>Centro Legal</h4><a href="https://www.cstravelgroup.com/legal/">Centro Legal</a><a href="https://www.cstravelgroup.com/terminos">Términos y Condiciones</a><a href="https://www.cstravelgroup.com/privacidad">Política de Datos</a><a href="https://www.cstravelgroup.com/reembolso">Reembolsos y Retracto</a><a href="https://www.cstravelgroup.com/accesibilidad">Accesibilidad</a><a href="https://www.cstravelgroup.com/legal/">Autocontrol y Ética</a><a href="#garantias">Nuestras garantías</a><a href="#huella">Huella de carbono</a></div>
     <div><h4>Contacto</h4><a href="https://wa.me/573146103599">+57 314 610 3599</a><a href="mailto:reservas@cstravelgroup.com">reservas@cstravelgroup.com</a><p class="foot-small">Barranquilla, Atlántico</p></div>
+  </div>
+  <div class="wrap">
+    <div class="foot-logos" aria-label="Registros y acreditaciones"><span class="seal"><b>RNT</b><small>299.130</small></span><span class="seal"><b>Cámara de Comercio</b><small>de Barranquilla</small></span><span class="seal"><b>FONTUR</b><small>Contribuyente</small></span><span class="seal"><b>SIC</b><small>Vigilada</small></span><span class="seal seal-img"><img src="../assets/images/credentials/iata-logo.webp" alt="IATA" width="360" height="231" loading="lazy"></span><span class="seal seal-img"><img src="../assets/images/credentials/arc-logo.webp" alt="ARC" width="360" height="147" loading="lazy"></span><span class="seal seal-img"><img src="../assets/images/credentials/clia-logo.webp" alt="CLIA" width="360" height="211" loading="lazy"></span></div>
+    <div class="foot-auth">
+      <div class="auth"><span class="auth-ic" aria-hidden="true">SIC</span><p>Conoce tus derechos como consumidor: <a href="https://www.sic.gov.co" target="_blank" rel="noopener noreferrer">Superintendencia de Industria y Comercio</a> · <a href="https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=44306" target="_blank" rel="noopener noreferrer">Estatuto del Consumidor (Ley 1480 de 2011)</a></p></div>
+      <div class="auth"><span class="auth-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 13.5l19-6-2-2-7.5 2.5L6 4 4.5 5l4.5 4-4 1.5L3 9.5l-1 1z"/></svg></span><p>Viajas en avión: conoce tus <a href="https://www.aerocivil.gov.co" target="_blank" rel="noopener noreferrer">derechos como pasajero</a> en la Aeronáutica Civil.</p></div>
+    </div>
+    <div class="foot-std">
+      <p>Gestión alineada con estándares internacionales de calidad (ISO 9001), seguridad de la información (ISO/IEC 27001), continuidad del servicio (ISO 22301), ética (ISO 37001) y turismo responsable (NTS-TS 003), en proceso de implementación. CS Travel Group Colombia S.A.S. no cuenta a la fecha con certificaciones otorgadas por organismos de certificación.</p>
+      <a class="tp-btn" data-tp data-tp-review hidden target="_blank" rel="noopener"><span class="st" aria-hidden="true">★</span> Reseñas en Trustpilot</a>
+    </div>
   </div>
   <div class="wrap foot-legal">
     <p class="foot-disclaimer">Aviso legal. CS Travel Group Colombia S.A.S., NIT 902.096.878-3, RNT 299.130, actúa como agencia de viajes intermediaria conforme a la Ley 300 de 1996 y el Decreto 1074 de 2015. Los servicios incluidos en este documento los presta directamente el proveedor indicado, bajo sus propias condiciones. La reserva se verifica con el operador final, en este caso el hotel, mediante su código de confirmación. Asimismo, estamos comprometidos con la calidad y la sostenibilidad turística conforme a la Resolución 612 de 2024. Protección de niños, niñas y adolescentes. CS Travel Group Colombia S.A.S. rechaza la explotación sexual comercial de niños, niñas y adolescentes. En Colombia la explotación y el abuso sexual de menores de edad son delitos sancionados penal y administrativamente, conforme a las Leyes 679 de 2001 y 1336 de 2009. Denuncie: Línea 141 del ICBF, 123 de la Policía Nacional o 122 de la Fiscalía. Fauna y flora. En Colombia está prohibido comprar, transportar o tener especies de fauna y flora silvestre o sus productos sin autorización (Código Penal, art. 328; Convención CITES, Ley 17 de 1981). No participe en actividades informales que manipulen animales silvestres. Patrimonio cultural. Está prohibido extraer, comprar o vender bienes arqueológicos o del patrimonio cultural de la Nación (Leyes 397 de 1997, 1185 de 2008 y 63 de 1986). Respete los sitios sagrados y las tradiciones de las comunidades que visita. Normas ambientales: Ley 1333 de 2009.</p>
     <p>Los datos personales se tratan conforme a la Ley 1581 de 2012 y a nuestra <a href="https://www.cstravelgroup.com/legal/">Política de Tratamiento de Datos Personales</a>.</p>
     <p>CS Travel Group Colombia S.A.S. · NIT 902.096.878-3 · RNT 299.130 · Matrícula mercantil 945.042 · Barranquilla, Atlántico</p>
-    <p>© 2026 CS Travel Group. Todos los derechos reservados.</p>
+    <p>© 2026 CS Travel Group Colombia S.A.S. Todos los derechos reservados.</p>
     <p>Sitio desarrollado por <a href="https://kaivastudio.com" target="_blank" rel="noopener">Kaiva Studio</a></p>
   </div>
 </footer>
 
-<script src="js/dinamica.js?v=17" defer></script>
+<!-- Panel Hablemos hoy -->
+<div class="talk" id="talk" role="dialog" aria-modal="true" aria-labelledby="talk-t">
+  <div class="talk-box">
+    <button class="talk-x" type="button" aria-label="Cerrar" data-close>×</button>
+    <h3 id="talk-t">¿Cómo prefieres hablar con nosotros?</h3>
+    <a class="talk-opt main" href="https://wa.me/573146103599?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%E2%80%A6" target="_blank" rel="noopener"><i>💬</i><div><b>Escribir por WhatsApp</b><span>+57 314 610 3599</span></div></a>
+    <a class="talk-opt" href="https://calendar.app.google.com/6rgAgC5TaWLNu6SZ7" target="_blank" rel="noopener"><i>📅</i><div><b>Agendar una llamada</b><span>Elige el día y la hora que prefieras.</span></div></a>
+    <button class="talk-opt" type="button" id="talkMail"><i>✉️</i><div><b>Escribir por correo</b><span>reservas@cstravelgroup.com · toca para copiar</span></div></button>
+    <a class="talk-opt" href="https://www.cstravelgroup.com/contacto"><i>📝</i><div><b>Dejar mis datos</b><span>Nombre y teléfono, y te contactamos.</span></div></a>
+  </div>
+</div>
+<a class="talk-fab" href="#" data-talk><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Hablemos hoy</a>
+<script src="js/dinamica.js?v=18" defer></script>
 </body>
 </html>

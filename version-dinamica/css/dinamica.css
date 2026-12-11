@@ -832,3 +832,167 @@ html[data-paleta=sitio] .tile-main>img{object-fit:cover;object-position:left top
   .sys-screen .sc4{--u:2cqw}
   .k-chips span:last-child{display:none}
 }
+
+/* ===== Manual de copy v4 (propuesta de Sara, dic 2026) · usa las mismas variables y piezas de dinamica.css */
+
+/* Menú: en celular también salen Portal y Hablemos hoy */
+.nav-links .m-only{display:none}
+.nav-links .lang{font-size:.82rem;font-weight:700;color:var(--text-2);border:1px solid var(--border);border-radius:999px;padding:6px 10px}
+button.btn{font-family:var(--fb)}
+@media (max-width:800px){
+  .nav.open .nav-links .m-only{display:flex;justify-content:center;margin-top:14px;border:0;padding:0;height:48px;font-size:.95rem}
+  .nav.open .nav-links .m-only.btn-y{color:var(--primary)}
+  .nav.open .nav-links .m-only.btn-navy{color:#fff;margin-top:10px}
+}
+
+/* Portada: recuadro de Trustpilot (lo dibuja Trustpilot) */
+.tp-slot{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:8px 16px;border:1.5px dashed var(--border);border-radius:999px;font-size:.8rem;color:var(--text-2);background:#fff}
+.tp-slot .st{color:#00b67a;letter-spacing:2px}
+
+/* Video: transcripción */
+.transcript{width:min(var(--max),100% - 48px);margin:18px auto 0;border:1px solid var(--border);border-radius:var(--r-sm);padding:14px 18px;background:#fff;color:var(--text-2);font-size:.92rem;line-height:1.6}
+.transcript summary{cursor:pointer;font-weight:700;color:var(--primary)}
+
+/* Quiénes somos: datos oficiales */
+.regline{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.regline span{border:1px solid var(--border);border-radius:999px;padding:8px 14px;font-size:.8rem;font-weight:600;color:var(--primary);background:var(--bg)}
+.feat .flink{grid-column:2;font-size:.88rem;font-weight:700;color:var(--primary-light);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.25em}
+
+/* Lo que garantizamos: misma pieza .features, con número en vez de ícono */
+.guarantees{background:var(--bg)}
+.fi.num{font:800 1.05rem/1 var(--fh);color:var(--primary-light);min-width:26px}
+.fgrid .feat:last-child:nth-child(odd){grid-column:1/-1}
+
+/* Huella de carbono */
+.carbon{padding:clamp(80px,10vw,140px) 0;background:#fff}
+.calc{border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;background:#fff;box-shadow:var(--shadow-md)}
+.calc-tabs{display:flex;border-bottom:1px solid var(--border)}
+.calc-tabs span{flex:1;text-align:center;padding:14px 8px;font-weight:700;font-size:.9rem;color:var(--text-2)}
+.calc-tabs span.on{color:var(--primary);box-shadow:inset 0 -3px 0 var(--accent)}
+.calc-body{padding:24px;display:grid;gap:12px}
+.calc-f{border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-size:.88rem;color:var(--text-2)}
+.calc-f b{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--secondary);margin-bottom:3px}
+.calc-body .btn{justify-content:center}
+.calc-note{font-size:.76rem;color:var(--text-2);text-align:center;padding:10px;background:var(--bg)}
+.calc-src{font-size:.82rem;color:var(--text-2);margin-top:14px;line-height:1.5}
+.honest{margin-top:6px;border-left:4px solid var(--accent);background:var(--bg);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:16px 18px;font-size:.93rem;line-height:1.6;color:var(--text)}
+.honest b{display:block;color:var(--primary);margin-bottom:4px}
+
+/* Testimonios: invitación a Trustpilot */
+.review{width:min(var(--max),100% - 48px);margin:36px auto 0;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:#fff;border:1px solid var(--border);border-radius:var(--r-md);padding:22px 26px}
+.review h3{font:800 1.15rem/1.2 var(--fh);color:var(--primary);letter-spacing:-.02em}
+.review p{color:var(--text-2);font-size:.93rem;margin-top:6px}
+.tp-btn{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 18px;border:1.5px dashed var(--border);border-radius:10px;font-size:.85rem;color:var(--text-2);background:#fff}
+.tp-btn .st{color:#00b67a}
+
+/* Pie: logos oficiales, SIC, Aerocivil y estándares */
+.foot-logos{display:flex;flex-wrap:wrap;gap:10px;padding:28px 0 4px}
+.logo-slot{height:48px;min-width:96px;padding:0 14px;border:1.5px dashed var(--border);border-radius:10px;display:grid;place-items:center;font:700 .74rem var(--fb);color:var(--text-2);background:#fff}
+.foot-auth{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-top:16px}
+@media (max-width:800px){.foot-auth{grid-template-columns:1fr}}
+.auth{display:flex;gap:14px;align-items:center;border:1px solid var(--border);border-radius:var(--r-sm);padding:12px 16px;background:#fff;line-height:1.5;font-size:.86rem}
+.auth .logo-slot{min-width:72px}
+.auth a{color:var(--primary);font-weight:600;text-decoration:underline}
+.foot-std{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:22px}
+.foot-std p{max-width:72ch;font-size:.8rem;line-height:1.6}
+
+/* Panel Hablemos hoy */
+.talk{position:fixed;inset:0;z-index:200;background:rgba(3,22,44,.45);display:none;align-items:center;justify-content:center;padding:20px}
+.talk.open{display:flex}
+.talk-box{background:#fff;border-radius:var(--r-md);width:min(440px,100%);padding:26px;box-shadow:var(--shadow-xl)}
+.talk-box h3{font:800 1.4rem/1.15 var(--fh);color:var(--primary);letter-spacing:-.03em;padding-right:30px}
+.talk-x{float:right;border:0;background:none;font-size:1.5rem;line-height:1;cursor:pointer;color:var(--text-2)}
+.talk-opt{display:flex;gap:14px;align-items:center;width:100%;margin-top:12px;padding:14px 16px;border:1px solid var(--border);border-radius:var(--r-sm);background:#fff;text-align:left;cursor:pointer;font-family:var(--fb)}
+.talk-opt:hover{border-color:var(--primary-light);background:var(--sky-soft)}
+.talk-opt.main{background:var(--accent);border-color:var(--accent)}
+.talk-opt b{display:block;color:var(--primary);font-size:.95rem}
+.talk-opt span{font-size:.82rem;color:var(--text-2)}
+.talk-opt i{font-style:normal;font-size:1.2rem}
+@media (max-width:600px){.talk{align-items:flex-end;padding:0}.talk-box{width:100%;border-radius:24px 24px 0 0}}
+
+
+/* Portada: el titular aprobado es más largo; mismo estilo, un poco más ancho y más chico */
+html[data-paleta=sitio] .hero-copy h1{font-size:clamp(2.1rem,4.2vw,3.8rem);max-width:1000px}
+html[data-paleta=sitio] .hero-copy .lead{max-width:60ch}
+#quienes .feat-intro h2,#huella .feat-intro h2{max-width:18ch;font-size:clamp(2rem,3.4vw,3rem)}
+@media (max-width:800px){.nav.open .nav-links .lang{border-width:0 0 1px;border-radius:0;padding-left:0;font-size:inherit;font-weight:inherit;color:inherit}}
+
+/* Galería que gira: al bajar aparecen más fotos */
+html[data-paleta=sitio] .explode{height:440vh}
+@media (max-width:800px){html[data-paleta=sitio] .explode{height:340vh}}
+html[data-paleta=sitio] .xgrid{transform:translate(calc((1 - var(--e,0)) * var(--tx,0px) + var(--e,0) * var(--cx,0px)),calc((1 - var(--e,0)) * var(--ty,44vh) + var(--e,0) * var(--cy,0px) + var(--dy,0px))) scale(calc(var(--s0,2.3) - (var(--s0,2.3) - 1) * var(--e,0)))}
+/* columnas 2 y 4 suben más despacio: se siente que las fotos van bajando */
+.xgrid>.tile:nth-child(5n+2),.xgrid>.tile:nth-child(5n+4){translate:0 calc(var(--dy,0px) * -.3)}
+/* Portada sobre la foto de fondo */
+html[data-paleta=sitio] .hero-top .hero-copy h1{color:#fff;text-shadow:0 2px 24px rgba(3,27,52,.35)}
+html[data-paleta=sitio] .hero-top .hero-copy h1 .hl{color:var(--accent)}
+html[data-paleta=sitio] .hero-top .hero-copy .lead{color:rgba(255,255,255,.9)}
+html[data-paleta=sitio] .hero-top .hs-alt{color:rgba(255,255,255,.85)}
+html[data-paleta=sitio] .hero-top .hs-alt a{color:#fff}
+html[data-paleta=sitio] .hero-top .hero-copy .fine{color:rgba(255,255,255,.88)}
+html[data-paleta=sitio] .hero-top .hero-copy .fine span::before{filter:brightness(0) invert(1)}
+html[data-paleta=sitio] .hero-top .tp-slot{background:rgba(255,255,255,.95);border-color:transparent}
+
+/* Portada con foto de fondo, quieta */
+html[data-paleta=sitio] .hero-top{overflow:hidden;background:#0B2545;min-height:100vh;min-height:100svh}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:55% 42%;display:block}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,27,52,.62),rgba(3,27,52,.48) 45%,rgba(3,27,52,.72))}
+html[data-paleta=sitio] .hero-top .hero-copy{z-index:1}
+
+/* Hablemos hoy: botón flotante en la esquina de abajo, distinto al Portal del menú */
+.talk-fab{position:fixed;right:18px;bottom:18px;z-index:150;display:inline-flex;align-items:center;gap:9px;height:52px;padding:0 20px 0 16px;border-radius:999px;background:var(--primary);color:#fff;font:700 .92rem var(--fb);box-shadow:0 0 0 2px rgba(255,255,255,.9),0 12px 30px rgba(3,27,52,.35);transition:transform .2s var(--ease),background .2s}
+.talk-fab svg{width:20px;height:20px;fill:var(--accent)}
+.talk-fab:hover{transform:translateY(-2px);background:var(--primary-light)}
+@media (max-width:600px){.talk-fab{right:14px;bottom:14px;height:48px;padding:0 16px 0 13px;font-size:.86rem}}
+
+
+/* ===== Ajustes sobre la propuesta de Sara (dic 2026) */
+
+/* Idioma: solo indicador, sin menú falso */
+.nav-links .lang{cursor:default}
+
+/* Trustpilot: oculto hasta que exista el perfil; cuando se encienda, ya no es un recuadro punteado */
+[data-tp][hidden],[data-tp-box][hidden]{display:none!important}
+.tp-slot,.tp-btn{border-style:solid;color:var(--primary);font-weight:600;text-decoration:none;transition:border-color .2s,transform .2s var(--ease)}
+.tp-slot:hover,.tp-btn:hover{border-color:#00b67a;transform:translateY(-1px)}
+
+/* Video: subtítulos legibles y transcripción */
+.video-el::cue{background:rgba(3,27,52,.78);color:#fff;font-family:var(--fb);font-size:.95em;line-height:1.4}
+.transcript p{margin-top:10px;max-width:75ch}
+
+/* Huella de carbono: calculadora real */
+.calc-tabs button{flex:1;border:0;background:none;cursor:pointer;padding:14px 8px;font:700 .9rem var(--fb);color:var(--text-2);transition:color .2s,box-shadow .2s}
+.calc-tabs button[aria-selected=true]{color:var(--primary);box-shadow:inset 0 -3px 0 var(--accent)}
+.calc-tabs button:focus-visible{outline:2px solid var(--primary-light);outline-offset:-4px}
+.calc-m{display:grid;gap:12px}
+.calc-m[hidden]{display:none}
+.calc-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.calc-f{display:block;transition:border-color .2s,box-shadow .2s}
+.calc-f:focus-within{border-color:var(--primary-light);box-shadow:0 0 0 3px var(--sky-soft)}
+.calc-f select,.calc-f input{display:block;width:100%;border:0;background:none;padding:0;font:600 .95rem var(--fb);color:var(--primary);outline:0;appearance:none;-webkit-appearance:none}
+.calc-f select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23062B55' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right center/16px no-repeat;padding-right:22px;cursor:pointer}
+.calc-chk{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--text-2);cursor:pointer}
+.calc-chk input{width:18px;height:18px;accent-color:var(--primary-light)}
+.calc-body button.btn{border:0;cursor:pointer;margin-top:4px}
+.calc-out{padding:20px 24px 24px;border-top:1px solid var(--border);background:var(--sky-soft);animation:calcIn .45s var(--ease)}
+.calc-out[hidden]{display:none}
+@keyframes calcIn{from{opacity:0;transform:translateY(6px)}}
+.co-big{display:flex;align-items:baseline;gap:8px;color:var(--primary)}
+.co-big span{font:700 1.4rem var(--fh);color:var(--secondary)}
+.co-big b{font:800 clamp(2.2rem,4vw,2.9rem)/1 var(--fh);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.co-big small{font-weight:700;font-size:.95rem}
+.co-sub{margin-top:6px;font-size:.9rem;color:var(--text-2)}
+.co-eq{margin-top:10px;font-size:.88rem;color:var(--primary);font-weight:600}
+
+/* Pie: sellos de registro y logos de acreditación */
+.foot-logos{align-items:stretch}
+.seal{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 16px;border:1px solid var(--border);border-radius:12px;background:#fff;line-height:1.2}
+.seal b{font:800 .82rem var(--fh);color:var(--primary);letter-spacing:-.01em}
+.seal small{font-size:.72rem;color:var(--text-2);margin-top:2px}
+.seal-img{align-items:center;padding:8px 14px}
+.seal-img img{height:30px;width:auto;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .3s,opacity .3s}
+.seal-img:hover img{filter:none;opacity:1}
+.auth-ic{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--sky-soft);color:var(--primary);font:800 .78rem var(--fh)}
+.auth-ic svg{width:22px;height:22px;fill:var(--primary)}
+@media (max-width:600px){.calc-row{grid-template-columns:1fr}.seal{min-height:50px;padding:6px 12px}}

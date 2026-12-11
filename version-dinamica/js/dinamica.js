@@ -70,6 +70,7 @@
   };
   // escala inicial: el portal central ocupa ~40% del ancho y asoma debajo del texto
   const grid = $('.xgrid');
+  let driftMax = 0;
   const setStart = () => {
     const main = $('.tile-main');
     const w = main.offsetWidth, h = main.offsetHeight;
@@ -85,6 +86,11 @@
       const dx = main.offsetLeft + w / 2 - grid.offsetWidth / 2, dy = main.offsetTop + h / 2 - grid.offsetHeight / 2;
       grid.style.setProperty('--tx', (vw / 2 - gcx - dx * s0).toFixed(1) + 'px');
       grid.style.setProperty('--ty', (vh / 2 - gcy - dy * s0).toFixed(1) + 'px');
+      // al final también queda el portal en el centro (la galería tiene filas extra arriba y abajo)
+      grid.style.setProperty('--cx', (vw / 2 - gcx - dx).toFixed(1) + 'px');
+      grid.style.setProperty('--cy', (vh / 2 - gcy - dy).toFixed(1) + 'px');
+      // cuánto sube la galería después, para que se vean las filas de abajo
+      driftMax = Math.max(0, grid.offsetHeight - (main.offsetTop + h / 2) - vh / 2 + 40);
       setDelays(); return;
     }
     // que el borde de arriba del panel quede justo debajo de los botones del hero
@@ -157,6 +163,7 @@
   const flowMap = $('.flow-map'), steps = $$('.steps li');
   const stks = $$('.stk');
   const bar = $('.progress');
+  const heroTop = $('.hero-top');
   const darks = $$(document.documentElement.dataset.paleta === 'sitio' ? '.dark, .stats, .final-in' : '.explode, .logos, .dark, .stats, .final-in');
 
   const prog = (el, start = 0, extra = 0) => {
@@ -176,16 +183,22 @@
     const pe = prog(explode);
     const rv = vFrame.getBoundingClientRect();
     const rf = flowMap ? flowMap.getBoundingClientRect() : null;
+    // menú oscuro mientras está encima de la foto de la portada
+    const photoUnderNav = heroTop && heroTop.getBoundingClientRect().bottom > 40;
 
     bar.style.setProperty('--sp', (y / maxY).toFixed(4));
     nav.classList.toggle('scrolled', y > 10);
-    nav.classList.toggle('on-dark', onDark);
+    nav.classList.toggle('on-dark', onDark || photoUnderNav);
     if (reduce) return;
 
     // galería
-    const pz = clamp(pe / .92);
+    // 0 → .55: el portal se encoge hasta su lugar y aparecen las fotos alrededor
+    // .55 → 1: la galería sigue subiendo y entran más fotos
+    const pz = clamp(pe / .55);
     stage.style.setProperty('--e', (pz < .5 ? 4 * pz * pz * pz : 1 - Math.pow(-2 * pz + 2, 3) / 2).toFixed(4));
     heroCopy.classList.toggle('off', pz > .42);
+    const pd = clamp((pe - .55) / .45);
+    grid.style.setProperty('--dy', (-driftMax * (pd < .5 ? 2 * pd * pd : 1 - Math.pow(-2 * pd + 2, 2) / 2)).toFixed(1) + 'px');
 
     // el video crece al entrar
     vFrame.style.setProperty('--vs', clamp((vh - rv.top) / (vh * .75)).toFixed(4));
@@ -266,7 +279,7 @@ document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('
     ida.min = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     f.addEventListener('submit', (ev) => {
       ev.preventDefault();
-      const v = (n) => (f.elements[n].value || '').trim();
+      const v = (n) => ((f.elements[n] && f.elements[n].value) || '').trim();
       if (!v('destino')) { f.elements.destino.focus(); return; }
       const lines = [
         'Hola, quiero cotizar un viaje.',
@@ -282,3 +295,111 @@ document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('
     });
   }
 }
+
+/* ---------- Panel «Hablemos hoy» */
+(() => {
+  const talk = document.getElementById('talk');
+  if (!talk) return;
+  const open = () => { document.getElementById('nav').classList.remove('open'); talk.classList.add('open'); talk.querySelector('.talk-x').focus(); };
+  const close = () => talk.classList.remove('open');
+  document.querySelectorAll('[data-talk]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); open(); }));
+  talk.addEventListener('click', e => { if (e.target === talk || e.target.closest('[data-close]')) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  const tm = document.getElementById('talkMail');
+  if (tm) {
+    const t = tm.querySelector('span'), base = t.textContent;
+    tm.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText('reservas@cstravelgroup.com'); t.textContent = 'Correo copiado'; } catch (e) {}
+      setTimeout(() => { t.textContent = base; }, 1800);
+    });
+  }
+})();
+
+/* ---------- Trustpilot
+   Apagado hasta que exista el perfil de la empresa en Trustpilot (igual que en el sitio real:
+   TRUSTPILOT_ENABLED). Para encenderlo, poner el dominio del perfil aquí. */
+(() => {
+  const TRUSTPILOT_DOMAIN = ''; // ej.: 'cstravelgroup.com'
+  if (!TRUSTPILOT_DOMAIN) return;
+  const profile = 'https://www.trustpilot.com/review/' + TRUSTPILOT_DOMAIN;
+  const review = 'https://www.trustpilot.com/evaluate/' + encodeURIComponent(TRUSTPILOT_DOMAIN);
+  document.querySelectorAll('[data-tp]').forEach(a => { a.href = a.hasAttribute('data-tp-review') ? review : profile; a.hidden = false; });
+  document.querySelectorAll('[data-tp-box]').forEach(b => { b.hidden = false; });
+})();
+
+/* ---------- Huella de carbono
+   Factores DEFRA 2022 del Reino Unido, en kg de CO2e por pasajero-km (con el efecto de volar en altura)
+   y por km recorrido en carro. Distancia del vuelo: línea recta entre aeropuertos + 8 %. */
+(() => {
+  const box = document.getElementById('calc');
+  if (!box) return;
+  const AP = [
+    ['Colombia', [
+      ['BAQ', 'Barranquilla', 10.889, -74.781], ['BOG', 'Bogotá', 4.702, -74.147], ['MDE', 'Medellín', 6.165, -75.423],
+      ['CLO', 'Cali', 3.543, -76.382], ['CTG', 'Cartagena', 10.442, -75.513], ['SMR', 'Santa Marta', 11.120, -74.231],
+      ['BGA', 'Bucaramanga', 7.127, -73.185], ['PEI', 'Pereira', 4.813, -75.739], ['CUC', 'Cúcuta', 7.928, -72.512],
+      ['MTR', 'Montería', 8.824, -75.826], ['VUP', 'Valledupar', 10.435, -73.250], ['ADZ', 'San Andrés', 12.584, -81.711]]],
+    ['América', [
+      ['PTY', 'Ciudad de Panamá', 9.071, -79.383], ['MIA', 'Miami', 25.795, -80.287], ['FLL', 'Fort Lauderdale', 26.072, -80.153],
+      ['MCO', 'Orlando', 28.431, -81.308], ['JFK', 'Nueva York', 40.641, -73.778], ['LAX', 'Los Ángeles', 33.942, -118.408],
+      ['MEX', 'Ciudad de México', 19.436, -99.072], ['CUN', 'Cancún', 21.037, -86.877], ['PUJ', 'Punta Cana', 18.567, -68.363],
+      ['UIO', 'Quito', -0.129, -78.358], ['LIM', 'Lima', -12.022, -77.114], ['SCL', 'Santiago de Chile', -33.393, -70.786],
+      ['EZE', 'Buenos Aires', -34.822, -58.536], ['GRU', 'São Paulo', -23.435, -46.473]]],
+    ['Europa', [
+      ['MAD', 'Madrid', 40.472, -3.561], ['BCN', 'Barcelona', 41.297, 2.078], ['CDG', 'París', 49.010, 2.548],
+      ['LHR', 'Londres', 51.470, -0.454], ['FRA', 'Fráncfort', 50.033, 8.571], ['IST', 'Estambul', 41.262, 28.742]]],
+  ];
+  const byCode = {};
+  const fill = (sel, def) => {
+    sel.innerHTML = AP.map(([g, l]) => `<optgroup label="${g}">` + l.map(([c, n, la, lo]) => {
+      byCode[c] = { n, la, lo, co: g === 'Colombia' };
+      return `<option value="${c}"${c === def ? ' selected' : ''}>${n} (${c})</option>`;
+    }).join('') + '</optgroup>').join('');
+  };
+  const form = box.querySelector('form'), out = box.querySelector('.calc-out');
+  fill(form.elements.desde, 'BAQ'); fill(form.elements.hasta, 'BOG');
+
+  let mode = 'vuelo';
+  const tabs = box.querySelectorAll('[role=tab]');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    mode = t.dataset.m;
+    tabs.forEach(x => x.setAttribute('aria-selected', String(x === t)));
+    box.querySelectorAll('.calc-m').forEach(m => { m.hidden = m.dataset.m !== mode; });
+    out.hidden = true;
+  }));
+
+  const km = (a, b) => {
+    const r = Math.PI / 180, dLa = (b.la - a.la) * r, dLo = (b.lo - a.lo) * r;
+    const h = Math.sin(dLa / 2) ** 2 + Math.cos(a.la * r) * Math.cos(b.la * r) * Math.sin(dLo / 2) ** 2;
+    return 2 * 6371 * Math.asin(Math.sqrt(h));
+  };
+  const FLY = { dom: { eco: .24587, bus: .24587 }, short: { eco: .15102, bus: .22652 }, long: { eco: .14787, bus: .42882 } };
+  const CAR = { gas: .17048, die: .17082, hib: .11558, ele: .04690 };
+  const fmt = n => Math.round(n).toLocaleString('es-CO');
+  const set = (k, v) => { box.querySelector(`[data-o="${k}"]`).textContent = v; };
+  const num = (n, min, max, d) => { const v = parseInt(form.elements[n].value, 10); return Math.min(max, Math.max(min, isNaN(v) ? d : v)); };
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let total, sub;
+    if (mode === 'vuelo') {
+      const a = byCode[form.elements.desde.value], b = byCode[form.elements.hasta.value];
+      if (a === b) { form.elements.hasta.focus(); return; }
+      const pax = num('pax', 1, 500, 1), rt = form.elements.rt.checked ? 2 : 1, cls = form.elements.clase.value;
+      const d = km(a, b) * 1.08;
+      const band = a.co && b.co ? 'dom' : d < 3700 ? 'short' : 'long';
+      total = d * FLY[band][cls] * pax * rt;
+      sub = `${fmt(d * rt)} km de vuelo${rt === 2 ? ' (ida y regreso)' : ''} · ${fmt(total / pax)} kg por viajero`;
+    } else {
+      const k = num('km', 1, 20000, 1), p = num('pcar', 1, 9, 1);
+      total = k * CAR[form.elements.motor.value];
+      sub = `${fmt(k)} km en carro${p > 1 ? ` · ${fmt(total / p)} kg por pasajero` : ''}`;
+    }
+    set('total', fmt(total));
+    set('sub', sub);
+    // un árbol absorbe unos 22 kg de CO2 al año (cifra de referencia común; solo para dar una idea)
+    const trees = total / 22;
+    set('eq', trees >= 1 ? `Es lo que absorben unos ${fmt(trees)} árboles en un año.` : 'Menos de lo que absorbe un árbol en un año.');
+    out.hidden = false;
+  });
+})();
