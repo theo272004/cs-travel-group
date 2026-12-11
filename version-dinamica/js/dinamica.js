@@ -192,14 +192,13 @@
     if (reduce) return;
 
     // galería
-    // antes de 0 y hasta .26: el panel se arma por partes (empieza cuando asoma bajo la portada)
-    // .26 → .66: el portal se encoge hasta su lugar y aparecen las fotos alrededor
-    // .66 → 1: la galería sigue subiendo y entran más fotos
-    const B = .26, Z = .66;
+    // antes de 0 y hasta .16: el panel se queda quieto y grande; al asomar bajo la portada arranca su animación (corre sola)
+    // .16 → .6: el portal se encoge hasta su lugar y aparecen las fotos alrededor
+    // .6 → 1: la galería sigue subiendo y entran más fotos
+    const B = .16, Z = .6;
     const rx = explode.getBoundingClientRect(), lead = vh * .8;
     const build = clamp((lead - rx.top) / (lead + B * (rx.height - vh)));
     if (window.lpSet) window.lpSet(build);
-    stage.style.setProperty('--hv', build >= .97 ? 1 : 0);
     const pz = clamp((pe - B) / (Z - B));
     stage.style.setProperty('--e', (pz < .5 ? 4 * pz * pz * pz : 1 - Math.pow(-2 * pz + 2, 3) / 2).toFixed(4));
     heroCopy.classList.toggle('off', pz > .42);
@@ -450,11 +449,13 @@ document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('
     return;
   }
   lp.classList.add('anim');
+  const stage = lp.closest('.explode-stage');
   let last = -1;
-  window.lpSet = b => {
-    const s = Math.floor(Math.max(0, Math.min(1, b)) * STEPS + 1e-6);
+  const show = s => {
     if (s === last) return;
     last = s;
+    // las burbujas de vidrio salen cuando el panel terminó de armarse
+    if (stage) stage.style.setProperty('--hv', s >= STEPS ? 1 : 0);
     at.forEach(el => el.classList.toggle('on', s >= +el.dataset.at));
     nums.forEach(el => {
       const host = el.closest('[data-at]');
@@ -470,5 +471,20 @@ document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('
     // con tres avisos, el más viejo se va
     toasts.forEach((t, k) => t.classList.toggle('old', k === 0 && s >= 11));
   };
-  window.lpSet(0);
+  // El scroll solo lo activa: al pasar el punto de arranque, el panel se arma solo, paso a paso.
+  // Si se vuelve a subir hasta la portada, se reinicia para que se vea otra vez.
+  // Pausa antes de cada paso (ms): menú, saludo, cifras, cifras, cola, barras, medidor, tabla,
+  // aviso 1, aviso 2 + cambio de estado, aviso 3 + aprobada, burbujas
+  const WAIT = [0, 380, 380, 420, 480, 520, 480, 480, 650, 1100, 1100, 700];
+  const START = .1;
+  let step = 0, timer = 0, running = false;
+  const next = () => {
+    show(++step);
+    timer = step < STEPS ? setTimeout(next, WAIT[step]) : 0;
+  };
+  window.lpSet = b => {
+    if (!running && b >= START) { running = true; step = 0; timer = setTimeout(next, WAIT[0]); }
+    else if (running && b <= 0) { running = false; clearTimeout(timer); step = 0; show(0); }
+  };
+  show(0);
 })();
