@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script>try{var q=new URLSearchParams(location.search).get("paleta");document.documentElement.dataset.paleta=q||"sitio"}catch(e){}</script>
-<link rel="stylesheet" href="css/dinamica.css?v=15">
+<link rel="stylesheet" href="css/dinamica.css?v=19">
 </head>
 <body>
 
@@ -42,8 +42,7 @@
 <main id="top">
 
 <!-- ============================== 1. Hero + galería que se abre -->
-<section class="explode" id="galeria" aria-label="Inicio">
-  <div class="explode-stage">
+<section class="hero-top" id="inicio" aria-label="Inicio">
     <div class="hero-copy">
       <h1 class="split">Tu centro de <span class="hl">viajes corporativos</span></h1>
       <p class="lead">Una sola plataforma para pedir, aprobar y controlar los viajes de tu empresa. Nosotros los gestionamos de principio a fin.</p>
@@ -61,18 +60,10 @@
       <p class="fine"><span>Sin mínimos de viajes</span><span>Más de 30 proveedores directos</span><span>Sede en Barranquilla, Colombia</span><span>Soporte 24/7</span></p>
     </div>
 
-    <div class="hero-visual" aria-hidden="false">
-      <div class="hv-device"><img src="assets/portal/panel.webp" alt="Panel de la plataforma de CS Travel Group: gasto en viajes, solicitudes por atender y estado de la operación" width="1600" height="1000" fetchpriority="high"></div>
-      <div class="hv-glass hv-left">
-        <img src="../fotos-equipo/equipo-03.webp" alt="" width="48" height="48">
-        <div><b>Soporte 24/7</b><span>Un asesor asignado a tu empresa</span><a href="https://wa.me/573146103599?text=Hola%2C%20necesito%20soporte%20con%20un%20viaje" target="_blank" rel="noopener">Escribir a soporte</a></div>
-      </div>
-      <div class="hv-glass hv-right">
-        <svg viewBox="0 0 44 44" width="48" height="48" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="none" stroke="#DCE8F4" stroke-width="6"/><circle cx="22" cy="22" r="17" fill="none" stroke="#0F5EA8" stroke-width="6" stroke-linecap="round" stroke-dasharray="70 107" transform="rotate(-90 22 22)"/><circle cx="22" cy="22" r="17" fill="none" stroke="#FFD21F" stroke-width="6" stroke-linecap="round" stroke-dasharray="22 107" stroke-dashoffset="-76" transform="rotate(-90 22 22)"/></svg>
-        <div><b>Control del gasto</b><span>Viajeros, cotizaciones y facturas</span><span>en un solo lugar</span></div>
-      </div>
-    </div>
+</section>
 
+<section class="explode" id="galeria" aria-label="La plataforma y el equipo">
+  <div class="explode-stage">
     <div class="grid-wrap">
       <div class="xgrid">
         <!-- fila 1 -->
@@ -85,7 +76,16 @@
         <figure class="tile shot"><img src="assets/portal/solicitudes.webp" alt="Portal: solicitudes de la empresa" loading="lazy"></figure>
         <figure class="tile ph"><img src="../fotos-equipo/equipo-05.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
         <!-- centro: el portal -->
-        <figure class="tile tile-main shot"><img src="assets/portal/operaciones.webp" alt="Portal de CS Travel Group: tabla de operaciones con el estado de cada viaje"></figure>
+        <figure class="tile tile-main shot"><img src="assets/portal/panel.webp" alt="Panel de la plataforma de CS Travel Group: gasto en viajes, solicitudes por atender y estado de la operación" width="1600" height="1000">
+          <div class="hv-glass hv-left">
+        <img src="../fotos-equipo/equipo-03.webp" alt="" width="48" height="48">
+        <div><b>Soporte 24/7</b><span>Un asesor asignado a tu empresa</span><a href="https://wa.me/573146103599?text=Hola%2C%20necesito%20soporte%20con%20un%20viaje" target="_blank" rel="noopener">Escribir a soporte</a></div>
+      </div>
+          <div class="hv-glass hv-right">
+        <svg viewBox="0 0 44 44" width="48" height="48" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="none" stroke="#DCE8F4" stroke-width="6"/><circle cx="22" cy="22" r="17" fill="none" stroke="#0F5EA8" stroke-width="6" stroke-linecap="round" stroke-dasharray="70 107" transform="rotate(-90 22 22)"/><circle cx="22" cy="22" r="17" fill="none" stroke="#FFD21F" stroke-width="6" stroke-linecap="round" stroke-dasharray="22 107" stroke-dashoffset="-76" transform="rotate(-90 22 22)"/></svg>
+        <div><b>Control del gasto</b><span>Viajeros, cotizaciones y facturas</span><span>en un solo lugar</span></div>
+      </div>
+        </figure>
         <figure class="tile ph"><img src="../fotos-equipo/equipo-11.webp" alt="Dos asesoras de CS Travel Group" loading="lazy"></figure>
         <div aria-hidden="true" class="tile ui ui-y">
           <p class="ui-k">Soporte</p>
@@ -329,6 +329,6 @@
   </div>
 </footer>
 
-<script src="js/dinamica.js?v=9" defer></script>
+<script src="js/dinamica.js?v=12" defer></script>
 </body>
 </html>

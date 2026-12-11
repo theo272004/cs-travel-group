@@ -74,8 +74,19 @@
     const main = $('.tile-main');
     const w = main.offsetWidth, h = main.offsetHeight;
     const vw = innerWidth, vh = innerHeight;
-    const s0 = Math.max(1.2, Math.min((vw < 800 ? .82 : .4) * vw / w, 3.2));
+    const sitio = document.documentElement.dataset.paleta === 'sitio';
+    // sitio: el panel empieza grande (como la imagen principal de la portada) y se encoge hasta su lugar en la galería
+    const s0 = sitio ? Math.max(1.2, Math.min((vw < 800 ? .92 * vw : Math.min(1080, vw * .8)) / w, (vh * .8) / h, 5))
+                     : Math.max(1.2, Math.min((vw < 800 ? .82 : .4) * vw / w, 3.2));
     grid.style.setProperty('--s0', s0.toFixed(3));
+    if (sitio) {
+      // centrar el panel en pantalla aunque no esté en la columna del medio (en celular la galería tiene 2 columnas)
+      const gcx = grid.offsetLeft + grid.offsetWidth / 2, gcy = grid.offsetTop + grid.offsetHeight / 2;
+      const dx = main.offsetLeft + w / 2 - grid.offsetWidth / 2, dy = main.offsetTop + h / 2 - grid.offsetHeight / 2;
+      grid.style.setProperty('--tx', (vw / 2 - gcx - dx * s0).toFixed(1) + 'px');
+      grid.style.setProperty('--ty', (vh / 2 - gcy - dy * s0).toFixed(1) + 'px');
+      setDelays(); return;
+    }
     // que el borde de arriba del panel quede justo debajo de los botones del hero
     const copy = $('.hero-copy');
     const top = copy.offsetTop + copy.offsetHeight + (vw < 800 ? 28 : 40);
