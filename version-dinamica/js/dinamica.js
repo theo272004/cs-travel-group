@@ -161,9 +161,9 @@
         : [...ins.map(c => [c, t[0], 0]), [t[0], t[1], 1], [t[1], t[2], 2], ...mids.map(c => [t[2], c, 3]), ...mids.map(c => [c, last, 4])]
     });
   }
-  /* ---------- Garantías: la hoja se imprime una vez y el marcador subraya cada compromiso */
-  const print = $('.print');
-  if (print) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { print.classList.add('in'); o.disconnect(); } }, { rootMargin: '0px 0px -35% 0px' }).observe(print);
+  /* ---------- Garantías: la línea recorre los cinco compromisos una vez */
+  const gar = $('.gar');
+  if (gar) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { gar.classList.add('in'); o.disconnect(); } }, { rootMargin: '0px 0px -20% 0px' }).observe(gar);
 
   /* ---------- Servicios: los cinco siempre a la vista; flechas, puntos o un clic traen uno al centro */
   const cf = $('.cf');

@@ -486,35 +486,49 @@ html[data-paleta=sitio] .svcs h2{max-width:none}
   .cf-nav{display:none}
 }
 
-/* ---------- Garantías: fondo azul; la hoja se imprime y se subraya */
-.pact.dark,html[data-paleta=sitio] .pact.dark{padding:clamp(64px,8vh,104px) 0;background:var(--primary)}
-.pact-in{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
-main .pact .eyebrow.eyebrow{color:var(--accent)}
-.pact .lead2{margin-top:20px;max-width:38ch}.pact .tlink{margin-top:22px}
-.print{position:relative;padding-top:7px}
-.print::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:14px;border-radius:14px;background:#021630;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-.print-w{overflow:hidden;padding:0 26px}
-.hoja{padding:34px 38px 30px;border-radius:0 0 12px 12px;background:#fff;color:var(--primary);transform:translateY(-101%)}
-.print.in .hoja{animation:imprime 3s forwards}
-/* sale por tramos, como de una impresora */
-@keyframes imprime{0%{transform:translateY(-101%);animation-timing-function:var(--ease)}18%{transform:translateY(-84%);animation-timing-function:var(--ease)}34%{transform:translateY(-66%);animation-timing-function:var(--ease)}50%{transform:translateY(-49%);animation-timing-function:var(--ease)}66%{transform:translateY(-32%);animation-timing-function:var(--ease)}82%{transform:translateY(-15%);animation-timing-function:var(--ease)}100%{transform:none}}
-.hoja-h{display:flex;align-items:center;gap:12px;margin:0 0 6px;padding-bottom:18px;border-bottom:1px solid var(--border);font:700 var(--t-body)/1 var(--fh)}
-.hoja-h img{height:34px;width:auto}
-.hoja ol{list-style:none;margin:0;padding:0}
-.hoja li{padding:14px 0}.hoja li+li{border-top:1px solid var(--border)}
-.hoja h3{font-size:1.125rem;color:var(--primary)}
-.hoja h3 span{padding:1px 6px;margin-left:-6px;background:linear-gradient(var(--accent),var(--accent)) 0 60%/0 100% no-repeat;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.print.in .hoja h3 span{background-size:100% 100%;transition:background-size .7s var(--ease) calc(3.1s + var(--n) * .42s)}
-.hoja li p{margin-top:5px;font-size:.9375rem;line-height:1.5;color:var(--text-2);text-wrap:pretty}
+/* ---------- Garantías: una franja corta; la línea recorre los cinco compromisos */
+.pact.dark,html[data-paleta=sitio] .pact.dark{padding:56px 0 60px;background:var(--primary)}
+.pact-h{display:flex;align-items:center;justify-content:space-between;gap:24px 64px}
+html[data-paleta=sitio] .pact h2{max-width:none;font-size:var(--t-h2)}
+.pact-h p{max-width:54ch;margin:0;font-size:var(--t-body);line-height:1.55;color:rgba(255,255,255,.78)}
+.pact-h a{color:#fff;font-weight:600;white-space:nowrap;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:.35em}
+.gar{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.gar li{position:relative;padding:22px 26px 0 0}
+.gar li::before,.gar li::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:rgba(255,255,255,.18)}
+.gar li::after{background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+.gar.in li::after{transform:none;transition:transform .5s linear calc(var(--n) * .5s)}
+.gar h3{font-size:1.0625rem;line-height:1.3;color:#fff;text-wrap:balance}
+.gar li p{margin:8px 0 0;font-size:.875rem;line-height:1.5;color:rgba(255,255,255,.76);text-wrap:pretty}
+.gar h3,.gar li p{opacity:.3}
+.gar.in h3,.gar.in li p{opacity:1;transition:opacity .6s calc(var(--n) * .5s)}
+
+/* ---------- Portal sobre azul: la luz viene de arriba y la ventana se endereza al llegar */
+html[data-paleta=sitio] .portal{padding-bottom:0}
+.sys-band{background:linear-gradient(180deg,#0D4A8A,var(--primary) 55%,#04203F);color:#fff;overflow:hidden}
+.sys-band .wrap.sys{border-radius:0;background:none;padding-top:56px;padding-bottom:52px}
+.sys-band .sys-frame{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 50px 90px -20px rgba(1,12,28,.75),0 18px 36px rgba(1,12,28,.35)}
+.sys-band .ap-side{background:#fff;border-right:1px solid var(--border)}
+.sys-band .ap-side li{color:var(--text-2)}
+.sys-band .sys-screen .sc2{background:#F8F9FB}
+.sys-band .sys-steps .st b,.sys-band .sys-steps button:hover .st b{color:rgba(255,255,255,.72)}
+.sys-band .sys-steps li.on .st b{color:#fff}
+.sys-band .sys-steps .st>span,.sys-band .sys-steps li:not(.on) .st>span{color:rgba(255,255,255,.62)}
+.sys-band .sys-steps li.on .st>span{color:rgba(255,255,255,.86)}
+.sys-band .sbar,.sys-band .sys-steps li.on .sbar{background:rgba(255,255,255,.2)}
+.sys-band .sbar::after{background:var(--accent)}
+.sys-band :focus-visible{outline-color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+  .sys-band .sys-frame{animation:endereza linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+}}
+@keyframes endereza{from{transform:perspective(1400px) rotateX(16deg) scale(.9)}to{transform:perspective(1400px) rotateX(0) scale(1)}}
+
 @media (max-width:1000px){
-  .pact-in{grid-template-columns:minmax(0,1fr)}
-  .pact .lead2{max-width:52ch}
+  .pact-h{flex-direction:column;align-items:flex-start}
+  .gar{margin-inline:-20px;padding-inline:20px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
+  .gar::-webkit-scrollbar{display:none}
+  .gar li{flex:0 0 min(70vw,270px);scroll-snap-align:start}
+  .sys-band .sys-steps li.on button{background:rgba(255,255,255,.08);box-shadow:none}
+  .sys-band .sys-steps .sn{background:rgba(255,255,255,.12);color:#fff}
+  .sys-band .sys-steps li.on .sn{background:var(--accent);color:var(--primary)}
 }
-@media (max-width:600px){.print-w{padding:0 12px}.hoja{padding:26px 22px 20px}}
-@media (prefers-reduced-motion:reduce){.hoja,.print.in .hoja{transform:none;animation:none}.print.in .hoja h3 span{transition:none}}
-@media (max-width:1099px){
-  .pact .tlink{display:inline-block;line-height:1.7;background:none;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:.4em}
-  .pact .tlink .arr{display:none}
-  .hoja h3{line-height:1.5}
-  .sys-steps .st b{text-wrap:balance}
-}
+@media (prefers-reduced-motion:reduce){.gar li::after{transform:none}.gar h3,.gar li p{opacity:1}.gar.in *,.gar.in li::after{transition:none}}
