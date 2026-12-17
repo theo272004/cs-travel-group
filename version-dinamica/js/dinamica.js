@@ -101,9 +101,9 @@
     setDelays();
   };
 
-  /* ---------- Conectores: líneas medidas sobre las piezas; se dibujan por tramos y luego un punto las recorre.
+  /* ---------- Conectores: líneas medidas sobre las piezas; se dibujan una vez, por tramos.
      links(vertical) devuelve [desde, hasta, tramo, dónde dobla (0 a 1)]; "desde" puede ser [borde, renglón] */
-  const wires = ({ root, links, pulse, light, N, TOTAL, step = 760 }) => {
+  const wires = ({ root, links, light, N, step = 760 }) => {
     const svg = $('.rt-lines', root), NS = 'http://www.w3.org/2000/svg';
     const box = el => { let x = 0, y = 0, e = el; while (e && e !== root) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { x, y, w: el.offsetWidth, h: el.offsetHeight }; };
     const get = a => { if (!Array.isArray(a)) return box(a); const e = box(a[0]), r = box(a[1]); return { x: e.x, w: e.w, y: r.y, h: r.h }; };
@@ -114,33 +114,17 @@
       const r = Math.min(16, d / 2, Math.abs(mid - m1), Math.abs(m2 - mid)), xy = (m, c) => vert ? `${c} ${m}` : `${m} ${c}`;
       return d < 8 ? `M${xy(m1, c2)}L${xy(m2, c2)}` : `M${xy(m1, c1)}L${xy(mid - u * r, c1)}Q${xy(mid, c1)} ${xy(mid, c1 + s * r)}L${xy(mid, c2 - s * r)}Q${xy(mid, c2)} ${xy(mid + u * r, c2)}L${xy(m2, c2)}`;
     };
-    let running = [], built = reduce, seen = false, started = false;
+    let built = reduce, started = false;
     const lit = n => { $$('.rl', svg).forEach(p => p.classList.toggle('on', +p.dataset.k < n)); light(n); };
     const draw = () => {
       const vert = innerWidth < 1100;
-      running.forEach(a => a.cancel()); running = []; svg.replaceChildren();
+      svg.replaceChildren();
       svg.setAttribute('viewBox', `0 0 ${root.offsetWidth} ${root.offsetHeight}`);
       const add = (tag, cls, at) => { const e = document.createElementNS(NS, tag); e.setAttribute('class', cls); for (const k in at) e.setAttribute(k, at[k]); svg.append(e); return e; };
       const ds = links(vert).map(([a, b, s, f, v = vert]) => [elbow(a, b, v, f), s]);
       ds.forEach(([d]) => add('path', 'rb', { d }));
       ds.forEach(([d, s]) => add('path', 'rl', { d, pathLength: 1, 'data-k': s }));
-      if (!reduce) {
-        ds.forEach(([d, s]) => {
-          const c = add('circle', 'rd', { r: 5 }), a = s / N, b = (s + .62) / N; c.style.offsetPath = `path("${d}")`;
-          running.push(c.animate([
-            { offset: 0, offsetDistance: '0%', opacity: 0 }, { offset: a, offsetDistance: '0%', opacity: 0, easing: 'cubic-bezier(.45,0,.3,1)' },
-            { offset: a + .012, offsetDistance: '4%', opacity: 1, easing: 'cubic-bezier(.45,0,.3,1)' }, { offset: b, offsetDistance: '100%', opacity: 1 }, { offset: Math.min(b + .012, 1), offsetDistance: '100%', opacity: 0 }, { offset: 1, offsetDistance: '100%', opacity: 0 }
-          ], { duration: TOTAL, iterations: Infinity }));
-        });
-        // cada pieza recibe el punto con un pulso
-        pulse.forEach((els, s) => els.forEach(el => {
-          const b = (s + .62) / N;
-          running.push(el.animate([{ offset: 0, scale: '1' }, { offset: b, scale: '1' }, { offset: b + .025, scale: '1.03' }, { offset: Math.min(b + .07, 1), scale: '1' }, { offset: 1, scale: '1' }], { duration: TOTAL, iterations: Infinity, easing: 'ease-in-out' }));
-        }));
-      }
-      running.forEach(a => a.pause());
       lit(built ? N : 0);
-      if (built && seen) running.forEach(a => a.play());
     };
     const build = async () => {
       for (let n = 1; n <= N; n++) {
@@ -159,9 +143,7 @@
       clearTimeout(rz); rz = setTimeout(() => { if (!started || built) draw(); }, 150);
     }).observe(root);
     new IntersectionObserver(([e]) => {
-      seen = e.isIntersecting;
-      if (seen && !started && !reduce) { started = true; build(); }
-      else if (built) running.forEach(a => seen ? a.play() : a.pause());
+      if (e.isIntersecting && !started && !reduce) { started = true; build(); }
     }, { rootMargin: '-22% 0px -22% 0px' }).observe(root);
     return svg;
   };
@@ -174,7 +156,7 @@
     const ins = $$('.rt-in span', route), li = $$('.rs', route), t = $$('.rt-tile', route), mids = $$('.rs-4 .rt-chips span', route);
     const last = t[3], cap = n => $('.rc', li[n]);
     wires({
-      root: route, N: 5, TOTAL: 7000, light: onFor(li), pulse: [[t[0]], [t[1]], [t[2]], mids, [last]],
+      root: route, N: 5, light: onFor(li),
       links: v => v
         ? [...ins.map(c => [c, t[0], 0]), [cap(0), t[1], 1], [cap(1), t[2], 2], [cap(2), $('.rn', li[3]), 3], ...mids.map(c => [cap(3), c, 3]), ...mids.map(c => [c, last, 4])]
         : [...ins.map(c => [c, t[0], 0]), [t[0], t[1], 1], [t[1], t[2], 2], ...mids.map(c => [t[2], c, 3]), ...mids.map(c => [c, last, 4])]
@@ -185,14 +167,23 @@
   if (gnet) {
     const doc = $('.gdoc', gnet), rows = $$('.gdoc li', gnet), cards = $$('.glist>li', gnet), bend = [.5, .5, .26, .5, .74];
     const a = onFor(rows), b = onFor(cards);
-    wires({ root: gnet, N: 5, TOTAL: 7500, light: n => { a(n); b(n); }, pulse: cards.map(c => [c]), links: v => v ? chain([doc, ...cards]) : cards.map((c, k) => [[doc, rows[k]], c, k, bend[k]]) });
+    wires({ root: gnet, N: 5, light: n => { a(n); b(n); }, links: v => v ? chain([doc, ...cards]) : cards.map((c, k) => [[doc, rows[k]], c, k, bend[k]]) });
   }
-  // servicios: el mismo equipo llega a los cinco
-  const snet = $('.net-s');
-  if (snet) {
-    const hub = $('.hub', snet), cards = $$('.scard', snet);
-    const svg = wires({ root: snet, N: 5, TOTAL: 7000, step: 420, light: onFor(cards), pulse: cards.map(c => [c]), links: v => v ? chain([hub, ...cards]) : cards.map((c, k) => [hub, c, k, .5, true]) });
-    cards.forEach((c, k) => ['pointerenter', 'pointerleave'].forEach(ev => c.addEventListener(ev, () => $(`.rl[data-k="${k}"]`, svg)?.classList.toggle('hot', ev === 'pointerenter'))));
+  /* ---------- Servicios: cada escena pasa una vez, al verse; las flechas mueven una tarjeta */
+  const track = $('.svc-track');
+  if (track) {
+    const cards = $$('.sv', track), [prev, next] = $$('.svc-nav button');
+    const seenIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seenIO.unobserve(e.target); } }), { threshold: .55 });
+    cards.forEach(c => seenIO.observe($('.sc', c)));
+    const go = d => track.scrollBy({ left: d * (cards[1].offsetLeft - cards[0].offsetLeft), behavior: reduce ? 'auto' : 'smooth' });
+    const ends = () => { prev.disabled = track.scrollLeft < 8; next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 8; };
+    prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+    track.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); ends();
+    const ben = $('.benef', track), box = ben.parentElement;
+    if (!reduce && matchMedia('(hover:hover)').matches) {
+      box.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); ben.classList.add('sigue'); ben.style.setProperty('--rx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); ben.style.setProperty('--ry', ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
+      box.addEventListener('pointerleave', () => { ben.classList.remove('sigue'); ben.style.removeProperty('--rx'); ben.style.removeProperty('--ry'); });
+    }
   }
 
   /* ---------- Entradas con recorte y luz que sigue al mouse en los testimonios */
@@ -244,7 +235,7 @@
   // lo que depende del scroll persigue su destino en vez de saltar con cada giro de la rueda
   const soft = {};
   const chase = (k, v) => { const a = k in soft ? soft[k] : v, n = a + (v - a) * .16; soft[k] = Math.abs(v - n) < .0004 ? v : n; if (soft[k] !== v) onScroll(); return soft[k]; };
-  const pars = $$('.about-ph, .voices-bg');
+  const pars = $$('.about-ph, .fin-ph, .voices-bg');
   const bar = $('.progress'), heroTop = $('.hero-top');
 
   const prog = (el, start = 0, extra = 0) => {
