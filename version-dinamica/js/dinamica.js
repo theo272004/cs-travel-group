@@ -398,39 +398,6 @@ document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('
     const ida = f.elements.ida;
     const d = new Date(); d.setDate(d.getDate() + 1);
     ida.min = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    ida.addEventListener('click', () => { try { ida.showPicker(); } catch (e) {} });
-
-    // servicio: el hotel y el evento no piden origen, y la fecha cambia de nombre
-    const { origen, destino } = f.elements, svc = [...f.querySelectorAll('[name=servicio]')];
-    const ask = () => {
-      const s = f.elements.servicio.value, solo = s === 'Hotel' || s === 'Evento o grupo';
-      f.classList.toggle('sin-ori', solo);
-      document.getElementById('hs-ida').textContent = s === 'Hotel' ? 'Entrada' : solo ? 'Fecha' : 'Ida';
-      place();
-    };
-    // el botón de cambiar va justo en la línea entre origen y destino; la ruta se apoya sobre el buscador
-    const bar = f.querySelector('.hsearch'), hr = document.querySelector('.hr');
-    const place = () => {
-      if (innerWidth > 800) bar.style.setProperty('--sw', destino.parentElement.offsetLeft + 'px'); else bar.style.removeProperty('--sw');
-      if (hr) hr.style.setProperty('--hr', (f.offsetTop + 6) + 'px');
-    };
-    svc.forEach(b => b.addEventListener('change', ask));
-    f.querySelector('.hs-swap').addEventListener('click', () => { [origen.value, destino.value] = [destino.value, origen.value || 'Barranquilla']; names(); });
-
-    // la ruta de la derecha muestra lo escrito; si no hay destino, va pasando ejemplos
-    const o = document.querySelector('.hr-o'), to = document.querySelector('.hr-d');
-    const demo = ['Bogotá', 'Madrid', 'Miami', 'Ciudad de México', 'Panamá'];
-    let n = 0;
-    const names = () => { o.textContent = origen.value.trim() || 'Barranquilla'; to.textContent = destino.value.trim() || demo[n]; };
-    [origen, destino].forEach(x => x.addEventListener('input', names));
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.hr-av').addEventListener('animationiteration', () => {
-      if (destino.value.trim()) return;
-      to.classList.add('sale');
-      setTimeout(() => { n = (n + 1) % demo.length; names(); to.classList.remove('sale'); }, 300);
-    });
-    addEventListener('resize', place); if (document.fonts) document.fonts.ready.then(place);
-    ask(); names();
-
     f.addEventListener('submit', (ev) => {
       ev.preventDefault();
       const v = (n) => ((f.elements[n] && f.elements[n].value) || '').trim();
@@ -438,13 +405,14 @@ document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('
       const lines = [
         'Hola, quiero cotizar un viaje.',
         `Servicio: ${v('servicio')}`,
-        !f.classList.contains('sin-ori') && v('origen') && `Origen: ${v('origen')}`,
+        v('origen') && `Origen: ${v('origen')}`,
         `Destino: ${v('destino')}`,
-        v('ida') && `${f.querySelector('#hs-ida').textContent}: ${v('ida').split('-').reverse().join('/')}`,
+        v('ida') && `Fecha de ida: ${v('ida').split('-').reverse().join('/')}`,
         `Viajeros: ${v('viajeros') || 1}`,
         v('codigo') && `Código de empresa: ${v('codigo')}`,
       ].filter(Boolean);
       window.open('https://wa.me/573146103599?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+      f.classList.add('sent');
     });
   }
 }
