@@ -174,7 +174,9 @@
         return [el, own ? el.parentElement.getBoundingClientRect().top + el.offsetTop : r.top, r.height];
       }).forEach(([el, top, height]) => {
         const run = el.dataset.grow === 'alto' ? height : innerHeight * (parseFloat(el.dataset.grow) || .86);
-        el.style.setProperty('--g', (1 - Math.pow(1 - clamp((innerHeight - top) / run), 1.5)).toFixed(4));
+        const p = clamp((innerHeight - top) / run);
+        // data-suave: crece sobre todo cuando ya está llegando, para que se note
+        el.style.setProperty('--g', ('suave' in el.dataset ? p * p * (3 - 2 * p) : 1 - Math.pow(1 - p, 1.5)).toFixed(4));
       });
     };
     const ask = () => { if (!wait) { wait = true; requestAnimationFrame(paint); } };
@@ -182,7 +184,7 @@
     paint();
   }
 
-  /* ---------- Servicios: los cinco siempre a la vista; avanza solo y se detiene al tocarlo; flechas, puntos o un clic traen uno al centro */
+  /* ---------- Servicios: los cinco siempre a la vista; gira solo, también con el mouse encima; flechas, puntos o un clic traen uno al centro */
   const cf = $('.cf');
   if (cf) {
     const cards = $$('.cf-c', cf), dots = $$('.cf-dots button', cf), [prev, next] = $$('.cf-ar', cf), n = cards.length;
@@ -197,9 +199,9 @@
       });
       dots.forEach((d, i) => i === mid ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
     };
-    prev.addEventListener('click', () => go(mid - 1)); next.addEventListener('click', () => go(mid + 1));
-    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
-    cards.forEach((c, i) => c.addEventListener('click', () => { if (i !== mid) go(i); }));
+    prev.addEventListener('click', () => { go(mid - 1); run(); }); next.addEventListener('click', () => { go(mid + 1); run(); });
+    dots.forEach((d, i) => d.addEventListener('click', () => { go(i); run(); }));
+    cards.forEach((c, i) => c.addEventListener('click', () => { if (i !== mid) { go(i); run(); } }));
     const list = $('.cf-list', cf), hold = new Set(['fuera']);
     let turn = 0, rest = 0;
     const tick = () => {
@@ -211,15 +213,13 @@
     const run = () => {
       clearInterval(turn); cf.classList.remove('auto');
       if (reduce || hold.size) return;
-      void cf.offsetWidth; cf.classList.add('auto'); turn = setInterval(tick, 3600);
+      void cf.offsetWidth; cf.classList.add('auto'); turn = setInterval(tick, 2800);
     };
     const stop = (why, on) => { on ? hold.add(why) : hold.delete(why); run(); };
-    cf.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') stop('mouse', true); });
-    cf.addEventListener('pointerleave', () => stop('mouse', false));
     cf.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) stop('foco', true); });
     cf.addEventListener('focusout', () => stop('foco', false));
     cf.addEventListener('touchstart', () => { stop('dedo', true); clearTimeout(rest); rest = setTimeout(() => stop('dedo', false), 5000); }, { passive: true });
-    new IntersectionObserver(([e]) => stop('fuera', !e.isIntersecting), { threshold: .35 }).observe(cf);
+    new IntersectionObserver(([e]) => stop('fuera', !e.isIntersecting), { threshold: .1 }).observe(cf);
   }
 
   /* ---------- Entradas con recorte y luz que sigue al mouse en los testimonios */
