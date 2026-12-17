@@ -165,21 +165,26 @@
   /* ---------- Piezas que crecen al llegar: --g va de 0 (asoma) a 1 (en su sitio) */
   const grow = reduce ? [] : $$('[data-grow]');
   if (grow.length) {
-    let wait = false;
-    const paint = () => {
-      wait = false;
-      grow.map(el => {
-        // se mide el padre cuando la propia pieza se transforma
-        const own = el.matches('.route, .final-in'), r = el.getBoundingClientRect();
-        return [el, own ? el.parentElement.getBoundingClientRect().top + el.offsetTop : r.top, r.height];
-      }).forEach(([el, top, height]) => {
-        const run = el.dataset.grow === 'alto' ? height : innerHeight * (parseFloat(el.dataset.grow) || .86);
-        const p = clamp((innerHeight - top) / run);
-        // data-suave: crece sobre todo cuando ya está llegando, para que se note
-        el.style.setProperty('--g', ('suave' in el.dataset ? p * p * (3 - 2 * p) : 1 - Math.pow(1 - p, 1.5)).toFixed(4));
-      });
+    // cada pieza persigue su destino un poco en cada cuadro: el movimiento queda fluido aunque la rueda salte
+    const now = new Map();
+    let on = false;
+    const goal = el => {
+      // se mide el padre cuando la propia pieza se transforma
+      const own = el.matches('.route, .final-in'), r = el.getBoundingClientRect();
+      const top = own ? el.parentElement.getBoundingClientRect().top + el.offsetTop : r.top;
+      const run = el.dataset.grow === 'alto' ? r.height : innerHeight * (parseFloat(el.dataset.grow) || .86);
+      return 1 - Math.pow(1 - clamp((innerHeight - top) / run), 1.5);
     };
-    const ask = () => { if (!wait) { wait = true; requestAnimationFrame(paint); } };
+    const paint = () => {
+      let more = false;
+      grow.map(el => [el, goal(el)]).forEach(([el, to]) => {
+        const was = now.get(el) ?? to, d = to - was, v = Math.abs(d) < .0008 ? to : was + d * .13;
+        if (v !== to) more = true;
+        if (v !== now.get(el)) { now.set(el, v); el.style.setProperty('--g', v.toFixed(4)); }
+      });
+      on = more; if (more) requestAnimationFrame(paint);
+    };
+    const ask = () => { if (!on) { on = true; requestAnimationFrame(paint); } };
     addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('load', ask);
     paint();
   }
@@ -202,7 +207,8 @@
     prev.addEventListener('click', () => { go(mid - 1); run(); }); next.addEventListener('click', () => { go(mid + 1); run(); });
     dots.forEach((d, i) => d.addEventListener('click', () => { go(i); run(); }));
     cards.forEach((c, i) => c.addEventListener('click', () => { if (i !== mid) { go(i); run(); } }));
-    const list = $('.cf-list', cf), hold = new Set(['fuera']);
+    const list = $('.cf-list', cf), hold = new Set(['fuera', 'mazo']);
+    cards.forEach((c, i) => c.style.setProperty('--i', i));
     let turn = 0, rest = 0;
     const tick = () => {
       if (innerWidth > 800) return go(mid + 1);
@@ -219,6 +225,18 @@
     cf.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) stop('foco', true); });
     cf.addEventListener('focusout', () => stop('foco', false));
     cf.addEventListener('touchstart', () => { stop('dedo', true); clearTimeout(rest); rest = setTimeout(() => stop('dedo', false), 5000); }, { passive: true });
+    // empieza como un mazo; al llegar se reparte y, ya abierto, empieza a girar
+    let open = 0;
+    const spread = yes => {
+      clearTimeout(open); cf.classList.toggle('abre', yes); cf.classList.toggle('abriendo', yes);
+      if (yes) open = setTimeout(() => { cf.classList.remove('abriendo'); stop('mazo', false); }, 1600);
+      else stop('mazo', true);
+    };
+    if (reduce) cf.classList.add('abre');
+    else new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { if (!cf.classList.contains('abre')) spread(true); }
+      else if (e.boundingClientRect.top > 0) spread(false);
+    }, { rootMargin: '0px 0px -42% 0px' }).observe(cf);
     new IntersectionObserver(([e]) => stop('fuera', !e.isIntersecting), { threshold: .1 }).observe(cf);
   }
 
@@ -380,6 +398,39 @@ document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('
     const ida = f.elements.ida;
     const d = new Date(); d.setDate(d.getDate() + 1);
     ida.min = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    ida.addEventListener('click', () => { try { ida.showPicker(); } catch (e) {} });
+
+    // servicio: el hotel y el evento no piden origen, y la fecha cambia de nombre
+    const { origen, destino } = f.elements, svc = [...f.querySelectorAll('[name=servicio]')];
+    const ask = () => {
+      const s = f.elements.servicio.value, solo = s === 'Hotel' || s === 'Evento o grupo';
+      f.classList.toggle('sin-ori', solo);
+      document.getElementById('hs-ida').textContent = s === 'Hotel' ? 'Entrada' : solo ? 'Fecha' : 'Ida';
+      place();
+    };
+    // el botón de cambiar va justo en la línea entre origen y destino; la ruta se apoya sobre el buscador
+    const bar = f.querySelector('.hsearch'), hr = document.querySelector('.hr');
+    const place = () => {
+      if (innerWidth > 800) bar.style.setProperty('--sw', destino.parentElement.offsetLeft + 'px'); else bar.style.removeProperty('--sw');
+      if (hr) hr.style.setProperty('--hr', (f.offsetTop + 6) + 'px');
+    };
+    svc.forEach(b => b.addEventListener('change', ask));
+    f.querySelector('.hs-swap').addEventListener('click', () => { [origen.value, destino.value] = [destino.value, origen.value || 'Barranquilla']; names(); });
+
+    // la ruta de la derecha muestra lo escrito; si no hay destino, va pasando ejemplos
+    const o = document.querySelector('.hr-o'), to = document.querySelector('.hr-d');
+    const demo = ['Bogotá', 'Madrid', 'Miami', 'Ciudad de México', 'Panamá'];
+    let n = 0;
+    const names = () => { o.textContent = origen.value.trim() || 'Barranquilla'; to.textContent = destino.value.trim() || demo[n]; };
+    [origen, destino].forEach(x => x.addEventListener('input', names));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.hr-av').addEventListener('animationiteration', () => {
+      if (destino.value.trim()) return;
+      to.classList.add('sale');
+      setTimeout(() => { n = (n + 1) % demo.length; names(); to.classList.remove('sale'); }, 300);
+    });
+    addEventListener('resize', place); if (document.fonts) document.fonts.ready.then(place);
+    ask(); names();
+
     f.addEventListener('submit', (ev) => {
       ev.preventDefault();
       const v = (n) => ((f.elements[n] && f.elements[n].value) || '').trim();
@@ -387,14 +438,13 @@ document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('
       const lines = [
         'Hola, quiero cotizar un viaje.',
         `Servicio: ${v('servicio')}`,
-        v('origen') && `Origen: ${v('origen')}`,
+        !f.classList.contains('sin-ori') && v('origen') && `Origen: ${v('origen')}`,
         `Destino: ${v('destino')}`,
-        v('ida') && `Fecha de ida: ${v('ida').split('-').reverse().join('/')}`,
+        v('ida') && `${f.querySelector('#hs-ida').textContent}: ${v('ida').split('-').reverse().join('/')}`,
         `Viajeros: ${v('viajeros') || 1}`,
         v('codigo') && `Código de empresa: ${v('codigo')}`,
       ].filter(Boolean);
       window.open('https://wa.me/573146103599?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
-      f.classList.add('sent');
     });
   }
 }

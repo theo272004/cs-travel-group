@@ -307,7 +307,6 @@ h2{font-size:clamp(2rem,4vw,3.4rem);font-weight:800;color:var(--primary)}
 .hs-alt{margin-top:16px;font-size:.92rem;color:rgba(255,255,255,.8)}
 .hs-alt a{color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:rgba(245,166,35,.8);text-underline-offset:.25em}
 .hs-alt a:hover{color:var(--accent)}
-.hsearch.sent .hs-go{background:#fff;color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
 @media (max-width:1100px){.hsearch{grid-template-columns:repeat(3,minmax(0,1fr))}.hs-f+.hs-f::before{display:none}.hs-f{border:1px solid #e6edf5;margin:3px}.hs-go{grid-column:1/-1;margin:3px;justify-content:center}}
 @media (max-width:800px){.hero-copy{top:84px}.hsearch{grid-template-columns:repeat(2,minmax(0,1fr));padding:5px}.hs-f{padding:6px 10px}.hs-f input,.hs-f select{font-size:16px}.hs-svc,.hs-code{grid-column:1/-1}.hs-go{justify-content:center;min-height:48px}.hs-alt{font-size:.85rem;margin-top:12px}.hero-copy+.fine,.hero-copy .fine{display:none}}
 @media (prefers-reduced-motion:reduce){.hero-copy.off{visibility:visible;pointer-events:auto}}
@@ -330,7 +329,7 @@ html[data-paleta=sitio] .explode{background:radial-gradient(1100px 650px at 50% 
 html[data-paleta=sitio] .explode .hero-copy h1,html[data-paleta=sitio] .dark h2,html[data-paleta=sitio] .final h2{color:#fff}
 html[data-paleta=sitio] .hero-copy .hl{color:var(--accent)}
 html[data-paleta=sitio] .hs-go{background:var(--accent);color:var(--primary)}
-html[data-paleta=sitio] .hs-go:hover{background:#fff;color:var(--primary)}
+html[data-paleta=sitio] .hs-go:hover{background:var(--accent-strong);color:var(--primary)}
 
 /* ---------- Paleta del sitio, ajustes del 11 dic: portada clara, azul solo para resaltar secciones */
 html[data-paleta=sitio] .explode{background:#fff;color:var(--text)}
