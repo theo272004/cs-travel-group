@@ -604,3 +604,40 @@ document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('
   };
   show(0);
 })();
+
+/* ---------- Garantías en celular: carrusel con puntos que pasa solo */
+(() => {
+  const list = document.querySelector('.gar');
+  if (!list) return;
+  const items = [...list.children], dots = document.createElement('div'), small = matchMedia('(max-width:800px)');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  dots.className = 'gar-dots';
+  let at = -1, seen = false, rest = 0;
+  const go = i => list.scrollTo({ left: items[i].offsetLeft - items[0].offsetLeft, behavior: calm ? 'auto' : 'smooth' });
+  const btns = items.map((li, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', li.querySelector('h3').textContent);
+    b.addEventListener('click', () => { rest = Date.now() + 9000; go(i); });
+    dots.append(b); return b;
+  });
+  list.after(dots);
+  const mark = () => {
+    const x = li => Math.abs(li.offsetLeft - items[0].offsetLeft - list.scrollLeft);
+    const i = items.reduce((m, li, n) => x(li) < x(items[m]) ? n : m, 0);
+    if (i === at) return;
+    at = i;
+    items.forEach((li, n) => li.classList.toggle('ve', n === i));
+    btns.forEach((b, n) => n === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+  };
+  list.addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark();
+  // al tocarlo se queda quieto un rato para poder leer
+  ['touchstart', 'pointerdown'].forEach(t => list.addEventListener(t, () => { rest = Date.now() + 9000; }, { passive: true }));
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) rest = Math.max(rest, Date.now() + 2500); }, { threshold: .5 }).observe(list);
+  if (!calm) setInterval(() => { if (seen && small.matches && !document.hidden && Date.now() > rest) go((at + 1) % items.length); }, 4500);
+})();
+
+/* ---------- El botón flotante no tapa los botones del cierre en celular */
+(() => {
+  const fab = document.querySelector('.talk-fab'), acts = document.querySelector('.final .hero-actions');
+  if (fab && acts) new IntersectionObserver(([e]) => fab.classList.toggle('aparte', e.isIntersecting)).observe(acts);
+})();

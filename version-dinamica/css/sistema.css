@@ -770,15 +770,95 @@ html[data-paleta=sitio] .hero-top .tp-slot{background:#fff;border-color:#fff;-we
 html[data-paleta=sitio] .hero-top .tp-slot,html[data-paleta=sitio] .hero-top .tp-slot *{color:var(--primary)}
 html[data-paleta=sitio] .hero-top .tp-slot .tp-logo{border-color:var(--border)}
 html[data-paleta=sitio] .hero-top .tp-slot:hover{background:var(--sky-soft);border-color:var(--sky-soft)}
-/* y los botones de al lado: blancos, con calendario y WhatsApp */
-html[data-paleta=sitio] .hero-top .hs-alt .btn-glass{gap:10px;color:var(--primary);background:#fff;border-color:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 10px 26px rgba(1,14,32,.26);transition:background-color .25s,transform .35s var(--ease),box-shadow .35s var(--ease)}
-html[data-paleta=sitio] .hero-top .hs-alt .btn-glass:hover{color:var(--primary);background:var(--sky-soft);border-color:var(--sky-soft);transform:translateY(-2px);box-shadow:0 16px 32px rgba(1,14,32,.34)}
-.hs-alt .cal{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.hs-alt .cal .ck{stroke:var(--primary-light);stroke-width:2.4;stroke-dasharray:10;transition:stroke-dashoffset .45s var(--ease)}
-.hs-alt a:hover .cal .ck{animation:cal-ck .6s var(--ease)}
-@keyframes cal-ck{from{stroke-dashoffset:10}to{stroke-dashoffset:0}}
 /* Trustpilot de los testimonios, igual */
 .review .tp-btn{color:var(--primary);background:#fff;border-color:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 .review .tp-btn:hover{background:var(--sky-soft);border-color:var(--sky-soft)}
 /* la foto de los testimonios no se puede correr dentro de su marco */
 .voices{overflow:clip}
+
+/* ---------- Cierre en forma de ticket: un mordisco arriba y otro abajo donde empieza la foto, y la línea de desprender */
+html[data-paleta=sitio] .final-in{--r-t:22px;--x:calc(100% * 1.12 / 2.12);
+  -webkit-mask:radial-gradient(circle at var(--x) 0,transparent var(--r-t),#000 calc(var(--r-t) + .6px)) 0 0/100% 51% no-repeat,radial-gradient(circle at var(--x) 100%,transparent var(--r-t),#000 calc(var(--r-t) + .6px)) 0 100%/100% 50% no-repeat;
+  mask:radial-gradient(circle at var(--x) 0,transparent var(--r-t),#000 calc(var(--r-t) + .6px)) 0 0/100% 51% no-repeat,radial-gradient(circle at var(--x) 100%,transparent var(--r-t),#000 calc(var(--r-t) + .6px)) 0 100%/100% 50% no-repeat}
+.fin-ph{overflow:visible!important;clip-path:inset(0 0 0 -4px)}
+.fin-ph::after{content:"";position:absolute;z-index:1;left:-3px;top:36px;bottom:36px;width:6px;background:radial-gradient(circle,#fff 2.6px,transparent 3.1px) 0 0/6px 16px repeat-y}
+@media (max-width:1000px){
+  html[data-paleta=sitio] .final-in{--w:calc(100vw - 64px);--y:calc(var(--w) * .8);
+    -webkit-mask:radial-gradient(circle at 0 var(--y),transparent var(--r-t),#000 calc(var(--r-t) + .6px)) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% var(--y),transparent var(--r-t),#000 calc(var(--r-t) + .6px)) 100% 0/50% 100% no-repeat;
+    mask:radial-gradient(circle at 0 var(--y),transparent var(--r-t),#000 calc(var(--r-t) + .6px)) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% var(--y),transparent var(--r-t),#000 calc(var(--r-t) + .6px)) 100% 0/50% 100% no-repeat}
+  .fin-ph{clip-path:inset(0 0 -4px)}
+  .fin-ph::after{left:36px;right:36px;top:auto;bottom:-3px;width:auto;height:6px;background:radial-gradient(circle,#fff 2.6px,transparent 3.1px) 0 0/16px 6px repeat-x}
+}
+@media (max-width:800px){html[data-paleta=sitio] .final-in{--w:calc(100vw - 40px);--r-t:18px}}
+
+/* ---------- Botón flotante: color sólido, con una burbuja que está escribiendo; al pasar el mouse dice «Hablemos hoy» */
+.talk-fab{gap:0;width:auto;min-width:62px;height:62px;padding:0 15px;background:var(--primary-light);color:#fff;font:700 1rem/1 var(--fb);box-shadow:0 12px 28px rgba(3,27,52,.34);transition:background-color .3s,transform .35s var(--ease),box-shadow .35s var(--ease)}
+.talk-fab svg{flex:none;width:32px;height:32px;fill:#fff}
+.talk-fab circle{fill:var(--primary-light);transform-box:fill-box;transform-origin:center;animation:fab-esc 2.6s var(--ease) infinite}
+.talk-fab circle:nth-of-type(2){animation-delay:.16s}.talk-fab circle:nth-of-type(3){animation-delay:.32s}
+@keyframes fab-esc{0%,50%,100%{transform:none;fill:var(--primary-light)}22%{transform:translateY(-2.5px);fill:var(--accent-strong)}}
+.talk-fab span{position:static;width:auto;height:auto;clip-path:none;max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .5s var(--ease),margin .5s var(--ease),opacity .3s}
+.talk-fab:hover,.talk-fab:focus-visible{background:#1370C6;transform:translateY(-3px);box-shadow:0 18px 36px rgba(3,27,52,.42)}
+@media (hover:hover){.talk-fab:hover span,.talk-fab:focus-visible span{max-width:130px;margin:0 8px 0 11px;opacity:1}}
+@media (max-width:600px){.talk-fab{min-width:56px;height:56px;padding:0 13px}.talk-fab svg{width:30px;height:30px}}
+@media (prefers-reduced-motion:reduce){.talk-fab circle{animation:none}}
+
+/* pie en celular y tableta: enlaces cómodos para el dedo */
+@media (max-width:800px){.foot nav ul{gap:0}.foot nav a{min-height:42px}.foot h4{margin-bottom:12px}}
+
+/* =====================================================================
+   Celular: todo más corto, para verlo rápido
+   ===================================================================== */
+@media (max-width:1000px){
+  html[data-paleta=sitio] .final-in{grid-template-columns:minmax(0,1fr)}
+  .fin-ph{aspect-ratio:auto;height:var(--y)}
+}
+.gar-dots{display:none}
+@media (max-width:800px){
+  :root,html[data-paleta=sitio]{--t-lead:1rem}
+  /* portada en una pantalla */
+  html[data-paleta=sitio] .hero-top{padding:82px 0 24px}
+  html[data-paleta=sitio] main .hero-copy h1{font-size:clamp(1.8rem,8.4vw,2.3rem);line-height:1.08}
+  html[data-paleta=sitio] .hero-copy .lead{margin:12px auto 16px;font-size:.9375rem;line-height:1.5}
+  html[data-paleta=sitio] .hsearch{padding:7px;border-radius:24px}
+  html[data-paleta=sitio] .hs-f{margin:2px;padding:5px 12px;border-radius:16px}
+  html[data-paleta=sitio] .hs-go{min-height:48px;margin:3px 2px 2px}
+  html[data-paleta=sitio] .hero-top .hs-alt{flex-wrap:nowrap;gap:8px;margin-top:12px}
+  html[data-paleta=sitio] .hero-top .hs-alt span{flex:1;width:auto;text-align:left;font-size:.8125rem;line-height:1.25;text-wrap:balance}
+  html[data-paleta=sitio] .hero-top .hs-alt .btn-glass{flex:none;height:44px;padding:0 18px;font-size:.875rem}
+  html[data-paleta=sitio] .hero-top .hs-alt .btn-ic{width:44px;padding:0}
+  /* los cuatro datos, en una sola franja */
+  .hb{grid-template-columns:1.02fr 1.08fr 1.12fr .78fr;gap:0;margin-top:14px;padding:10px 2px;border-radius:16px;background:var(--glass);border:1px solid var(--glass-line);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+  .hb li,.hb li:hover{padding:0 4px;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;transform:none;text-align:center}
+  .hb li+li{border-left:1px solid rgba(255,255,255,.2)}
+  .hb strong{font-size:.8125rem;white-space:nowrap}.hb span{margin-top:2px;font-size:.75rem;line-height:1.25;letter-spacing:-.01em}
+  html[data-paleta=sitio] .hero-top .tp-slot{margin-top:12px;height:36px;min-height:0;padding:0 14px;gap:8px;font-size:.75rem;white-space:nowrap}
+  .review .tp-btn{padding:0 16px;font-size:.875rem;white-space:nowrap;justify-content:center}
+  /* garantías: carrusel que pasa solo, una tarjeta a la vez y sus puntos */
+  .gar{gap:12px;margin-top:24px;scroll-padding-inline:20px;padding-inline:20px calc(18vw - 20px)}
+  .gar li{display:flex;flex-direction:column;flex:0 0 82vw;padding:10px 10px 20px;scroll-snap-align:start;transform:none;opacity:.5;transition:opacity .5s}
+  .gar li.ve{opacity:1}
+  .gv{aspect-ratio:auto;height:148px}
+  .gar h3{margin-top:16px;font-size:1.125rem}
+  .gar li p{margin-top:6px;font-size:.9375rem}
+  .gar-dots{display:flex;justify-content:center;margin-top:14px}
+  .gar-dots button{width:auto;height:40px;padding:0 6px;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+  .gar-dots button::before{content:"";width:8px;height:8px;border-radius:8px;background:rgba(255,255,255,.3);transition:width .5s cubic-bezier(.22,1,.36,1),background-color .3s}
+  .gar-dots button[aria-current]::before{width:30px;background:var(--accent)}
+  /* portal: la ventana con el celular encima, a la derecha */
+  .stage .sys-frame{height:216px}
+  .mob{height:316px;margin:-166px 12px 0 auto;border-radius:26px}
+  .mob-s{inset:5px;border-radius:21px;font-size:5.6cqw}
+  .sys-band .sys-steps{margin-top:18px}
+  .sys-band .sys-steps .st b{font-size:.9375rem}
+  .sys-band .sys-steps .st>span,.sys-band .sys-steps li.on .st>span{font-size:.8125rem;line-height:1.45}
+}
+@media (max-width:380px){html[data-paleta=sitio] .hs-f{padding-inline:9px}.hs-date input{letter-spacing:-.03em}.hs-f input::placeholder{letter-spacing:-.02em}}
+/* tableta vertical: ventana y celular lado a lado, los dos completos */
+@media (min-width:601px) and (max-width:800px){.stage{display:grid;height:330px}.stage .sys-frame{height:100%}.mob{height:100%;margin:0}}
+/* el flotante se aparta cuando ya están a la vista los botones del cierre */
+.talk-fab{transition:background-color .3s,transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,opacity .3s,visibility .3s}
+@media (max-width:800px){.talk-fab.aparte{opacity:0;visibility:hidden;transform:scale(.7)}}
+/* el celular no agranda la letra por su cuenta, y las etiquetas de estado caben dentro de la pantalla */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:600px){.mob-s{font-size:7cqw}.ms3{font-size:.9em}.ms3 .ms-c{padding-inline:.7em}.ms3 .ms-c>div{min-width:0}.ms-c i{padding-inline:.5em}.sys-band .sys-steps .st>span{text-wrap:pretty}}
