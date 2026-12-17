@@ -124,6 +124,7 @@
       const ds = links(vert).map(([a, b, s, f, v = vert]) => [elbow(a, b, v, f), s]);
       ds.forEach(([d]) => add('path', 'rb', { d }));
       ds.forEach(([d, s]) => add('path', 'rl', { d, pathLength: 1, 'data-k': s }));
+      if (built && !reduce) ds.forEach(([d, s]) => add('path', 'rp', { d, pathLength: 1, style: `--k:${s}` }));
       lit(built ? N : 0);
     };
     const build = async () => {
@@ -161,23 +162,64 @@
         : [...ins.map(c => [c, t[0], 0]), [t[0], t[1], 1], [t[1], t[2], 2], ...mids.map(c => [t[2], c, 3]), ...mids.map(c => [c, last, 4])]
     });
   }
-  /* ---------- Garantías: la línea recorre los cinco compromisos una vez */
-  const gar = $('.gar');
-  if (gar) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { gar.classList.add('in'); o.disconnect(); } }, { rootMargin: '0px 0px -20% 0px' }).observe(gar);
+  /* ---------- Piezas que crecen al llegar: --g va de 0 (asoma) a 1 (en su sitio) */
+  const grow = reduce ? [] : $$('[data-grow]');
+  if (grow.length) {
+    let wait = false;
+    const paint = () => {
+      wait = false;
+      grow.map(el => {
+        // se mide el padre cuando la propia pieza se transforma
+        const own = el.matches('.route, .final-in'), r = el.getBoundingClientRect();
+        return [el, own ? el.parentElement.getBoundingClientRect().top + el.offsetTop : r.top, r.height];
+      }).forEach(([el, top, height]) => {
+        const run = el.dataset.grow === 'alto' ? height : innerHeight * (parseFloat(el.dataset.grow) || .86);
+        el.style.setProperty('--g', (1 - Math.pow(1 - clamp((innerHeight - top) / run), 1.5)).toFixed(4));
+      });
+    };
+    const ask = () => { if (!wait) { wait = true; requestAnimationFrame(paint); } };
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('load', ask);
+    paint();
+  }
 
-  /* ---------- Servicios: los cinco siempre a la vista; flechas, puntos o un clic traen uno al centro */
+  /* ---------- Servicios: los cinco siempre a la vista; avanza solo y se detiene al tocarlo; flechas, puntos o un clic traen uno al centro */
   const cf = $('.cf');
   if (cf) {
     const cards = $$('.cf-c', cf), dots = $$('.cf-dots button', cf), [prev, next] = $$('.cf-ar', cf), n = cards.length;
     let mid = 2;
     const go = k => {
       mid = (k + n) % n;
-      cards.forEach((c, i) => { c.dataset.d = (i - mid + n + 2) % n - 2; });
+      cards.forEach((c, i) => {
+        const d = (i - mid + n + 2) % n - 2;
+        // la que da la vuelta de un extremo al otro se apaga mientras cruza
+        if (!reduce && Math.abs(d - c.dataset.d) > 2) c.animate({ opacity: [1, 0, 0, 1], offset: [0, .2, .7, 1] }, 800);
+        c.dataset.d = d;
+      });
       dots.forEach((d, i) => i === mid ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
     };
     prev.addEventListener('click', () => go(mid - 1)); next.addEventListener('click', () => go(mid + 1));
     dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
     cards.forEach((c, i) => c.addEventListener('click', () => { if (i !== mid) go(i); }));
+    const list = $('.cf-list', cf), hold = new Set(['fuera']);
+    let turn = 0, rest = 0;
+    const tick = () => {
+      if (innerWidth > 800) return go(mid + 1);
+      const at = cards.findIndex(c => c.offsetLeft - 20 >= list.scrollLeft - 8);
+      const end = list.scrollLeft + list.clientWidth >= list.scrollWidth - 8;
+      list.scrollTo({ left: end ? 0 : cards[(at + 1) % n].offsetLeft - 20, behavior: 'smooth' });
+    };
+    const run = () => {
+      clearInterval(turn); cf.classList.remove('auto');
+      if (reduce || hold.size) return;
+      void cf.offsetWidth; cf.classList.add('auto'); turn = setInterval(tick, 3600);
+    };
+    const stop = (why, on) => { on ? hold.add(why) : hold.delete(why); run(); };
+    cf.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') stop('mouse', true); });
+    cf.addEventListener('pointerleave', () => stop('mouse', false));
+    cf.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) stop('foco', true); });
+    cf.addEventListener('focusout', () => stop('foco', false));
+    cf.addEventListener('touchstart', () => { stop('dedo', true); clearTimeout(rest); rest = setTimeout(() => stop('dedo', false), 5000); }, { passive: true });
+    new IntersectionObserver(([e]) => stop('fuera', !e.isIntersecting), { threshold: .35 }).observe(cf);
   }
 
   /* ---------- Entradas con recorte y luz que sigue al mouse en los testimonios */
@@ -284,24 +326,25 @@
   if (document.fonts) document.fonts.ready.then(() => { setStart(); onScroll(); });
   setStart(); frame();
 
-  /* ---------- Portal: el sistema completo explicado en una pantalla (5 escenas) */
+  /* ---------- Portal: el sistema completo explicado en una pantalla (4 escenas), con el mismo paso en el celular */
   const scr = $('#sys-screen');
   if (scr) {
-    const scenes = $$('.sc', scr), items = $$('.sys-steps li'), live = $('.sc2', scr);
+    const scenes = $$('.sc', scr), items = $$('.sys-steps li'), live = $('.sc2', scr), mobs = $$('.ms');
     const names = ['Solicitud enviada', 'Cotización enviada', 'Aprobada', 'En gestión', 'Finalizada'];
-    const dur = [5600, 4600, 5200, 4400, 4600];
+    const dur = [5600, 4600, 5200, 4400];
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let k = 0, timer = 0, tick = 0, seen = false;
     const track = (st) => {
       live.className = live.className.replace(/\bs\d\b/g, '').trim() + ' s' + st;
       $$('.lv-track li', live).forEach((li, i) => { li.classList.toggle('done', i < st); li.classList.toggle('cur', i === st); });
+      $$('.ms-t li').forEach((li, i) => { li.classList.toggle('done', i < st || st === 4); li.classList.toggle('cur', i === st && st < 4); });
       $('.lv-chip', live).textContent = names[st];
     };
     const go = (n, auto) => {
       k = n; clearTimeout(timer); clearInterval(tick);
       scr.dataset.k = n;
-      scenes.forEach(s => s.classList.remove('on')); void scr.offsetWidth;
-      scenes[n].classList.add('on');
+      [...scenes, ...mobs].forEach(s => s.classList.remove('on')); void scr.offsetWidth;
+      scenes[n].classList.add('on'); mobs[n].classList.add('on');
       items.forEach((li, i) => { li.classList.toggle('on', i === n); li.classList.remove('run'); });
       if (n === 2) {
         let st = still ? 4 : 0; track(st);
