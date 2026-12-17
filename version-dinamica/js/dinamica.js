@@ -101,100 +101,98 @@
     setDelays();
   };
 
-  /* ---------- Servicios: paneles que se abren (en celular, tarjetas que se deslizan) */
-  const panels = $('.panels'), cards = $$('.pn');
-  let cur = 0;
-  const select = i => {
-    cur = (i + cards.length) % cards.length;
-    cards.forEach((c, k) => {
-      c.classList.toggle('on', k === cur);
-      $('.pn-open', c).setAttribute('aria-expanded', k === cur);
-    });
-    if (panels.scrollWidth > panels.clientWidth + 4) panels.scrollTo({ left: cards[cur].offsetLeft - cards[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
-  };
-  cards.forEach((c, k) => $('.pn-open', c).addEventListener('click', () => select(k)));
-  $('.arw.prev').addEventListener('click', () => select(cur - 1));
-  $('.arw.next').addEventListener('click', () => select(cur + 1));
-
-  /* ---------- Garantías: cada compromiso que se lee queda marcado en el voucher */
-  const pacts = $$('.pact-list>li'), marks = $$('.vch li'), vch = $('.vch');
-  const pactIO = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    const n = pacts.indexOf(e.target);
-    pacts.forEach((p, k) => p.classList.toggle('on', k === n));
-    marks.forEach((m, k) => m.classList.toggle('ok', k <= n));
-    vch.classList.toggle('done', n === pacts.length - 1);
-  }), { rootMargin: '-42% 0px -42% 0px' });
-  pacts.forEach(p => pactIO.observe(p));
-
-  /* ---------- Ruta de una solicitud: líneas medidas sobre las piezas, se dibujan por tramos y luego un punto las recorre */
-  const route = $('.route');
-  if (route) {
-    const svg = $('.rt-lines', route), NS = 'http://www.w3.org/2000/svg';
-    const ins = $$('.rt-in span', route), li = $$('.rs', route), tiles = $$('.rt-tile', route), mids = $$('.rs-4 .rt-chips span', route);
-    const t = [tiles[0], tiles[1], tiles[2]], last = tiles[3], cap = n => $('.rc', li[n]);
-    const box = el => { let x = 0, y = 0, e = el; while (e && e !== route) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { x, y, w: el.offsetWidth, h: el.offsetHeight }; };
-    const elbow = (a, b, vert) => {
-      const A = box(a), B = box(b), R = 16;
-      let p = vert ? [A.y + A.h, A.x + A.w / 2, B.y, B.x + B.w / 2] : [A.x + A.w, A.y + A.h / 2, B.x, B.y + B.h / 2];
-      const [m1, c1, m2, c2] = p, mid = (m1 + m2) / 2, d = Math.abs(c2 - c1), r = Math.min(R, d / 2, Math.abs(m2 - m1) / 2), s = Math.sign(c2 - c1), xy = (m, c) => vert ? `${c} ${m}` : `${m} ${c}`;
-      return d < 1 ? `M${xy(m1, c1)}L${xy(m2, c1)}` : `M${xy(m1, c1)}L${xy(mid - r, c1)}Q${xy(mid, c1)} ${xy(mid, c1 + s * r)}L${xy(mid, c2 - s * r)}Q${xy(mid, c2)} ${xy(mid + r, c2)}L${xy(m2, c2)}`;
+  /* ---------- Conectores: líneas medidas sobre las piezas; se dibujan por tramos y luego un punto las recorre.
+     links(vertical) devuelve [desde, hasta, tramo, dónde dobla (0 a 1)]; "desde" puede ser [borde, renglón] */
+  const wires = ({ root, links, pulse, light, N, TOTAL, step = 760 }) => {
+    const svg = $('.rt-lines', root), NS = 'http://www.w3.org/2000/svg';
+    const box = el => { let x = 0, y = 0, e = el; while (e && e !== root) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { x, y, w: el.offsetWidth, h: el.offsetHeight }; };
+    const get = a => { if (!Array.isArray(a)) return box(a); const e = box(a[0]), r = box(a[1]); return { x: e.x, w: e.w, y: r.y, h: r.h }; };
+    const elbow = (a, b, vert, f = .5) => {
+      const A = get(a), B = get(b), back = !vert && B.x < A.x;
+      const [m1, c1, m2, c2] = vert ? [A.y + A.h, A.x + A.w / 2, B.y, B.x + B.w / 2] : [back ? A.x : A.x + A.w, A.y + A.h / 2, back ? B.x + B.w : B.x, B.y + B.h / 2];
+      const mid = m1 + (m2 - m1) * f, d = Math.abs(c2 - c1), u = Math.sign(m2 - m1), s = Math.sign(c2 - c1);
+      const r = Math.min(16, d / 2, Math.abs(mid - m1), Math.abs(m2 - mid)), xy = (m, c) => vert ? `${c} ${m}` : `${m} ${c}`;
+      return d < 8 ? `M${xy(m1, c2)}L${xy(m2, c2)}` : `M${xy(m1, c1)}L${xy(mid - u * r, c1)}Q${xy(mid, c1)} ${xy(mid, c1 + s * r)}L${xy(mid, c2 - s * r)}Q${xy(mid, c2)} ${xy(mid + u * r, c2)}L${xy(m2, c2)}`;
     };
-    let running = [], built = false, seen = false;
-    const N = 5, TOTAL = 7000;
+    let running = [], built = reduce, seen = false, started = false;
+    const lit = n => { $$('.rl', svg).forEach(p => p.classList.toggle('on', +p.dataset.k < n)); light(n); };
     const draw = () => {
       const vert = innerWidth < 1100;
-      const links = vert
-        ? [...ins.map(c => [c, t[0], 0]), [cap(0), t[1], 1], [cap(1), t[2], 2], [cap(2), $('.rn', li[3]), 3], ...mids.map(c => [cap(3), c, 3]), ...mids.map(c => [c, last, 4])]
-        : [...ins.map(c => [c, t[0], 0]), [t[0], t[1], 1], [t[1], t[2], 2], ...mids.map(c => [t[2], c, 3]), ...mids.map(c => [c, last, 4])];
-      running.forEach(a => a.cancel()); running = [];
-      svg.replaceChildren();
-      svg.setAttribute('viewBox', `0 0 ${route.offsetWidth} ${route.offsetHeight}`);
+      running.forEach(a => a.cancel()); running = []; svg.replaceChildren();
+      svg.setAttribute('viewBox', `0 0 ${root.offsetWidth} ${root.offsetHeight}`);
       const add = (tag, cls, at) => { const e = document.createElementNS(NS, tag); e.setAttribute('class', cls); for (const k in at) e.setAttribute(k, at[k]); svg.append(e); return e; };
-      const ds = links.map(([a, b, s]) => [elbow(a, b, vert), s]);
+      const ds = links(vert).map(([a, b, s, f, v = vert]) => [elbow(a, b, v, f), s]);
       ds.forEach(([d]) => add('path', 'rb', { d }));
       ds.forEach(([d, s]) => add('path', 'rl', { d, pathLength: 1, 'data-k': s }));
-      if (!reduce) ds.forEach(([d, s]) => {
-        const c = add('circle', 'rd', { r: 5 }); c.style.offsetPath = `path("${d}")`;
-        const a = s / N, b = (s + .62) / N;
-        running.push(c.animate([
-          { offset: 0, offsetDistance: '0%', opacity: 0 }, { offset: a, offsetDistance: '0%', opacity: 0, easing: 'cubic-bezier(.45,0,.3,1)' },
-          { offset: a + .012, offsetDistance: '4%', opacity: 1, easing: 'cubic-bezier(.45,0,.3,1)' }, { offset: b, offsetDistance: '100%', opacity: 1 }, { offset: Math.min(b + .012, 1), offsetDistance: '100%', opacity: 0 }, { offset: 1, offsetDistance: '100%', opacity: 0 }
-        ], { duration: TOTAL, iterations: Infinity }));
-      });
-      // cada pieza recibe el punto con un pulso
-      if (!reduce) [[t[0]], [t[1]], [t[2]], mids, [last]].forEach((els, s) => els.forEach(el => {
-        const b = (s + .62) / N;
-        running.push(el.animate([{ offset: 0, scale: '1' }, { offset: b, scale: '1' }, { offset: b + .025, scale: '1.035' }, { offset: Math.min(b + .07, 1), scale: '1' }, { offset: 1, scale: '1' }], { duration: TOTAL, iterations: Infinity, easing: 'ease-in-out' }));
-      }));
+      if (!reduce) {
+        ds.forEach(([d, s]) => {
+          const c = add('circle', 'rd', { r: 5 }), a = s / N, b = (s + .62) / N; c.style.offsetPath = `path("${d}")`;
+          running.push(c.animate([
+            { offset: 0, offsetDistance: '0%', opacity: 0 }, { offset: a, offsetDistance: '0%', opacity: 0, easing: 'cubic-bezier(.45,0,.3,1)' },
+            { offset: a + .012, offsetDistance: '4%', opacity: 1, easing: 'cubic-bezier(.45,0,.3,1)' }, { offset: b, offsetDistance: '100%', opacity: 1 }, { offset: Math.min(b + .012, 1), offsetDistance: '100%', opacity: 0 }, { offset: 1, offsetDistance: '100%', opacity: 0 }
+          ], { duration: TOTAL, iterations: Infinity }));
+        });
+        // cada pieza recibe el punto con un pulso
+        pulse.forEach((els, s) => els.forEach(el => {
+          const b = (s + .62) / N;
+          running.push(el.animate([{ offset: 0, scale: '1' }, { offset: b, scale: '1' }, { offset: b + .025, scale: '1.03' }, { offset: Math.min(b + .07, 1), scale: '1' }, { offset: 1, scale: '1' }], { duration: TOTAL, iterations: Infinity, easing: 'ease-in-out' }));
+        }));
+      }
       running.forEach(a => a.pause());
-      light(built ? N : 0);
+      lit(built ? N : 0);
       if (built && seen) running.forEach(a => a.play());
-    };
-    const light = n => {
-      $$('.rl', svg).forEach(p => p.classList.toggle('on', +p.dataset.k < n));
-      li.forEach((x, k) => x.classList.toggle('on', k < n));
     };
     const build = async () => {
       for (let n = 1; n <= N; n++) {
         $$(`.rl[data-k="${n - 1}"]`, svg).forEach(p => p.classList.add('on'));
-        await new Promise(r => setTimeout(r, 430));
-        li[n - 1].classList.add('on');
-        await new Promise(r => setTimeout(r, 330));
+        await new Promise(r => setTimeout(r, step * .56));
+        light(n);
+        await new Promise(r => setTimeout(r, step * .44));
       }
-      built = true; light(N);
-      setTimeout(() => { if (seen) running.forEach(a => a.play()); }, 700);
+      built = true; draw();
     };
-    let started = false;
-    if (reduce) built = true;
     draw();
-    document.fonts?.ready.then(draw);
-    let rz, lastW = innerWidth; addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rz); rz = setTimeout(draw, 150); });
+    document.fonts?.ready.then(() => { if (!started) draw(); });
+    let rz, size = '';
+    new ResizeObserver(() => {
+      const now = root.offsetWidth + 'x' + root.offsetHeight; if (now === size) return; size = now;
+      clearTimeout(rz); rz = setTimeout(() => { if (!started || built) draw(); }, 150);
+    }).observe(root);
     new IntersectionObserver(([e]) => {
       seen = e.isIntersecting;
       if (seen && !started && !reduce) { started = true; build(); }
       else if (built) running.forEach(a => seen ? a.play() : a.pause());
-    }, { rootMargin: '-25% 0px -25% 0px' }).observe(route);
+    }, { rootMargin: '-22% 0px -22% 0px' }).observe(root);
+    return svg;
+  };
+  const onFor = els => n => els.forEach((x, k) => x.classList.toggle('on', k < n));
+  const chain = els => els.slice(1).map((el, k) => [els[k], el, k]);
+
+  // la ruta de una solicitud
+  const route = $('.route');
+  if (route) {
+    const ins = $$('.rt-in span', route), li = $$('.rs', route), t = $$('.rt-tile', route), mids = $$('.rs-4 .rt-chips span', route);
+    const last = t[3], cap = n => $('.rc', li[n]);
+    wires({
+      root: route, N: 5, TOTAL: 7000, light: onFor(li), pulse: [[t[0]], [t[1]], [t[2]], mids, [last]],
+      links: v => v
+        ? [...ins.map(c => [c, t[0], 0]), [cap(0), t[1], 1], [cap(1), t[2], 2], [cap(2), $('.rn', li[3]), 3], ...mids.map(c => [cap(3), c, 3]), ...mids.map(c => [c, last, 4])]
+        : [...ins.map(c => [c, t[0], 0]), [t[0], t[1], 1], [t[1], t[2], 2], ...mids.map(c => [t[2], c, 3]), ...mids.map(c => [c, last, 4])]
+    });
+  }
+  // garantías: cada renglón del documento se conecta con su compromiso
+  const gnet = $('.net-g');
+  if (gnet) {
+    const doc = $('.gdoc', gnet), rows = $$('.gdoc li', gnet), cards = $$('.glist>li', gnet), bend = [.5, .5, .26, .5, .74];
+    const a = onFor(rows), b = onFor(cards);
+    wires({ root: gnet, N: 5, TOTAL: 7500, light: n => { a(n); b(n); }, pulse: cards.map(c => [c]), links: v => v ? chain([doc, ...cards]) : cards.map((c, k) => [[doc, rows[k]], c, k, bend[k]]) });
+  }
+  // servicios: el mismo equipo llega a los cinco
+  const snet = $('.net-s');
+  if (snet) {
+    const hub = $('.hub', snet), cards = $$('.scard', snet);
+    const svg = wires({ root: snet, N: 5, TOTAL: 7000, step: 420, light: onFor(cards), pulse: cards.map(c => [c]), links: v => v ? chain([hub, ...cards]) : cards.map((c, k) => [hub, c, k, .5, true]) });
+    cards.forEach((c, k) => ['pointerenter', 'pointerleave'].forEach(ev => c.addEventListener(ev, () => $(`.rl[data-k="${k}"]`, svg)?.classList.toggle('hot', ev === 'pointerenter'))));
   }
 
   /* ---------- Entradas con recorte y luz que sigue al mouse en los testimonios */

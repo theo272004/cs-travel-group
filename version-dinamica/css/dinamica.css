@@ -128,10 +128,6 @@ h2{font-size:clamp(2rem,4vw,3.4rem);font-weight:800;color:var(--primary)}
 .dark{background:var(--grain),linear-gradient(180deg,var(--royal-b),var(--navy-deep));color:#fff}
 
 /* ======================================================== 3. Servicios */
-.arrows{display:flex;gap:10px}
-.arw{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background-color .2s,border-color .2s}
-.arw:hover{background:#fff;color:var(--primary)}
-.arw svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
 /* ================================================= 3. Video de bienvenida */
 .video-sec{background:var(--bg);padding:clamp(80px,10vw,130px) 0 clamp(70px,8vw,110px)}
@@ -735,8 +731,6 @@ button.btn{font-family:var(--fb)}
 .tp-slot .st{color:#00b67a;letter-spacing:2px}
 
 /* Video: transcripción */
-.transcript{width:min(var(--max),100% - 48px);margin:18px auto 0;border:1px solid var(--border);border-radius:var(--r-sm);padding:14px 18px;background:#fff;color:var(--text-2);font-size:.92rem;line-height:1.6}
-.transcript summary{cursor:pointer;font-weight:700;color:var(--primary)}
 
 /* Quiénes somos: datos oficiales */
 
@@ -835,7 +829,6 @@ html[data-paleta=sitio] .hero-top .hero-copy{z-index:1}
 
 /* Video: subtítulos legibles y transcripción */
 .video-el::cue{background:transparent;color:#fff;font-family:'Montserrat',var(--fb);font-weight:500;font-size:max(.86em,13px);line-height:1.25;text-shadow:0 1px 3px rgba(0,0,0,.55),0 2px 9px rgba(0,0,0,.6)}
-.transcript p{margin-top:10px;max-width:75ch}
 
 /* Huella de carbono: calculadora real */
 .calc-tabs button{flex:1;border:0;background:none;cursor:pointer;padding:14px 8px;font:700 .9rem var(--fb);color:var(--text-2);transition:color .2s,box-shadow .2s}
@@ -1110,13 +1103,11 @@ html[data-paleta=sitio] .hero-top{padding-top:132px}
   .video-stage.is-playing .vf-b{transform:translateX(29px) scale(.74)}
   .video-stage.is-playing .vf-c{transform:translate(-69px,-122px) scale(.74)}
 }
-.video-stage+.transcript{width:min(980px,100% - 400px);margin-top:56px}
 @media (max-width:1080px){
   .video-stage{width:min(920px,100% - 32px);display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
   .video-stage .video-frame{grid-column:1/-1}
   .video-stage .vf,.video-stage.is-playing .vf{position:relative;inset:auto;width:auto;transform:none;display:flex;flex-direction:column}
   .vf-go{margin-top:auto}
-  .video-stage+.transcript{width:min(920px,100% - 32px);margin-top:20px}
 }
 @media (max-width:700px){.video-stage{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.vf,.vf-go i,html[data-paleta=sitio] .nav .nav-links{transition:none}}
