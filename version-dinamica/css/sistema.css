@@ -522,7 +522,7 @@ html[data-paleta=sitio] .pact h2{max-width:none}
 .pact-h p{max-width:54ch;margin:0;font-size:var(--t-body);line-height:1.55;color:rgba(255,255,255,.8)}
 .pact-h a{color:#fff;font-weight:600;white-space:nowrap;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:.35em}
 .gar{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-.gar li{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start;padding:10px 10px 24px;border-radius:var(--r);background:#031D3B;transform:translateY(calc((1 - var(--g)) * (60px + var(--n) * 46px))) scale(calc(.86 + .14 * var(--g)))}
+.gar li{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start;padding:10px 10px 24px;border-radius:var(--r);background:#042448;transform:translateY(calc((1 - var(--g)) * (60px + var(--n) * 46px))) scale(calc(.86 + .14 * var(--g)))}
 .gar h3{color:#fff;margin:18px 10px 0;font-size:1.0625rem;line-height:1.3;text-wrap:balance}
 .gar li p{margin:8px 10px 0;font-size:.875rem;line-height:1.5;color:rgba(255,255,255,.78);text-wrap:pretty}
 .gv{display:block;width:100%;aspect-ratio:200/132;border-radius:var(--r-in);background:#fff;overflow:hidden}
@@ -864,4 +864,4 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:600px){.mob-s{font-size:7cqw}.ms3{font-size:.9em}.ms3 .ms-c{padding-inline:.7em}.ms3 .ms-c>div{min-width:0}.ms-c i{padding-inline:.5em}.sys-band .sys-steps .st>span{text-wrap:pretty}}
 
 /* Quiénes somos: tarjetas en el mismo azul oscuro de las garantías */
-html[data-paleta=sitio] .about .tcard,html[data-paleta=sitio] .about .tcard:hover{background:#031D3B;border-color:transparent}
+html[data-paleta=sitio] .about .tcard,html[data-paleta=sitio] .about .tcard:hover{background:#042448;border-color:transparent}
