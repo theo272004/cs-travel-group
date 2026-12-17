@@ -148,7 +148,6 @@
     return svg;
   };
   const onFor = els => n => els.forEach((x, k) => x.classList.toggle('on', k < n));
-  const chain = els => els.slice(1).map((el, k) => [els[k], el, k]);
 
   // la ruta de una solicitud
   const route = $('.route');
@@ -162,28 +161,23 @@
         : [...ins.map(c => [c, t[0], 0]), [t[0], t[1], 1], [t[1], t[2], 2], ...mids.map(c => [t[2], c, 3]), ...mids.map(c => [c, last, 4])]
     });
   }
-  // garantías: cada renglón del documento se conecta con su compromiso
-  const gnet = $('.net-g');
-  if (gnet) {
-    const doc = $('.gdoc', gnet), rows = $$('.gdoc li', gnet), cards = $$('.glist>li', gnet), bend = [.5, .5, .26, .5, .74];
-    const a = onFor(rows), b = onFor(cards);
-    wires({ root: gnet, N: 5, light: n => { a(n); b(n); }, links: v => v ? chain([doc, ...cards]) : cards.map((c, k) => [[doc, rows[k]], c, k, bend[k]]) });
-  }
-  /* ---------- Servicios: cada escena pasa una vez, al verse; las flechas mueven una tarjeta */
-  const track = $('.svc-track');
-  if (track) {
-    const cards = $$('.sv', track), [prev, next] = $$('.svc-nav button');
-    const seenIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seenIO.unobserve(e.target); } }), { threshold: .55 });
-    cards.forEach(c => seenIO.observe($('.sc', c)));
-    const go = d => track.scrollBy({ left: d * (cards[1].offsetLeft - cards[0].offsetLeft), behavior: reduce ? 'auto' : 'smooth' });
-    const ends = () => { prev.disabled = track.scrollLeft < 8; next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 8; };
-    prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
-    track.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); ends();
-    const ben = $('.benef', track), box = ben.parentElement;
-    if (!reduce && matchMedia('(hover:hover)').matches) {
-      box.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); ben.classList.add('sigue'); ben.style.setProperty('--rx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); ben.style.setProperty('--ry', ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
-      box.addEventListener('pointerleave', () => { ben.classList.remove('sigue'); ben.style.removeProperty('--rx'); ben.style.removeProperty('--ry'); });
-    }
+  /* ---------- Garantías: la hoja se imprime una vez y el marcador subraya cada compromiso */
+  const print = $('.print');
+  if (print) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { print.classList.add('in'); o.disconnect(); } }, { rootMargin: '0px 0px -35% 0px' }).observe(print);
+
+  /* ---------- Servicios: los cinco siempre a la vista; flechas, puntos o un clic traen uno al centro */
+  const cf = $('.cf');
+  if (cf) {
+    const cards = $$('.cf-c', cf), dots = $$('.cf-dots button', cf), [prev, next] = $$('.cf-ar', cf), n = cards.length;
+    let mid = 2;
+    const go = k => {
+      mid = (k + n) % n;
+      cards.forEach((c, i) => { c.dataset.d = (i - mid + n + 2) % n - 2; });
+      dots.forEach((d, i) => i === mid ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
+    };
+    prev.addEventListener('click', () => go(mid - 1)); next.addEventListener('click', () => go(mid + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    cards.forEach((c, i) => c.addEventListener('click', () => { if (i !== mid) go(i); }));
   }
 
   /* ---------- Entradas con recorte y luz que sigue al mouse en los testimonios */
