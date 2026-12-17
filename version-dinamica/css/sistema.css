@@ -640,9 +640,10 @@ html[data-paleta=sitio] .svcs h2{color:#fff}
 .rp{stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:.22 2;stroke-dashoffset:.24;animation:rp 4.8s linear calc(var(--k) * .72s) infinite both}
 @keyframes rp{0%{stroke-dashoffset:.24;opacity:1}17%{stroke-dashoffset:-1.02;opacity:1}17.1%,100%{stroke-dashoffset:-1.02;opacity:0}}
 /* ---------- Cierre: la tarjeta sale de detrás de la foto de los testimonios */
-.voices{z-index:2;box-shadow:0 26px 60px -8px rgba(3,27,52,.5)}
-.final{position:relative;z-index:1;perspective:1500px}
-html[data-paleta=sitio] .final-in{transform-origin:50% 0;transform:translateY(calc((var(--g) - 1) * 96%)) rotateX(calc((1 - var(--g)) * -34deg)) scale(calc(.8 + .2 * var(--g)));box-shadow:0 calc((1 - var(--g)) * 50px) 80px rgba(3,27,52,calc((1 - var(--g)) * .35))}
+.voices{z-index:2;box-shadow:0 10px 26px -6px rgba(3,27,52,.45)}
+.final{position:relative;z-index:1}
+/* como un papel debajo de otro: recta y siempre del mismo tamaño */
+html[data-paleta=sitio] .final-in{transform:translateY(calc((var(--g) - 1) * 100%));box-shadow:none;will-change:transform}
 
 /* ---------- Pie: todo a lo ancho, sobre una misma retícula de seis columnas */
 .foot{padding:clamp(64px,6vw,96px) 0 0;background:#031B34;color:rgba(255,255,255,.72);font-size:1rem;overflow:hidden;overflow:clip}
