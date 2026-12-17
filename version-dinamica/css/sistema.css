@@ -9,11 +9,11 @@
      5 .tlink      enlace subrayado con flecha: todo lo que lleva a otra página.
    Tarjetas: un solo radio (24; 14 lo que va adentro) y dos superficies:
      blanca con sombra sobre fondo claro; .glass sobre foto o azul.
-   Ancho: 1320 px. Aire entre secciones: --sec.
+   Ancho: 1520 px (intermedio). Aire entre secciones: --sec.
    Movimiento: solo transform, opacity y clip-path; una curva (--ease).
    ===================================================================== */
 :root{
-  --max:1320px;
+  --max:1520px;
   --t-h1:clamp(2.3rem,4.5vw,4rem); --t-h2:clamp(1.85rem,3.1vw,2.75rem); --t-h3:1.25rem;
   --t-lead:1.125rem; --t-body:1rem; --t-small:.875rem;
   --sec:clamp(72px,8.4vw,124px); --head:clamp(36px,4.4vw,60px); --gap:20px; --r:24px; --r-in:14px; --r-md:24px; --r-lg:24px; --r-sm:14px;
@@ -758,3 +758,7 @@ html[data-paleta=sitio] .final-in{transform-origin:50% 0;transform:translateY(ca
 .carbon .feat-intro p.reveal:not(.eyebrow){width:100%;max-width:none;text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:wrap}
 .carbon .honest b{text-align:left}
 .carbon .calc-src{text-align:justify;text-wrap:wrap}
+
+/* ---------- Ancho intermedio: recuadros de Quiénes somos a la misma altura y logo de la camisa completo en el cierre */
+@media (min-width:1100px){.tcard>p{min-height:4.65em}}
+@media (min-width:1001px){.fin-ph img{object-position:50% 46%}}
