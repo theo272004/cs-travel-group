@@ -36,7 +36,7 @@
     if (e.target.matches('[data-count]')) count(e.target);
     io.unobserve(e.target);
   }), { threshold: .2, rootMargin: '0px 0px -6% 0px' });
-  $$('.reveal').forEach((el, k) => { el.style.setProperty('--rd', (k % 3) * 90 + 'ms'); io.observe(el); });
+  $$('.reveal').forEach((el, k) => { el.style.setProperty('--rd', (k % 3) * 170 + 'ms'); io.observe(el); });
   $$('.split').forEach(el => io.observe(el));
   $$('[data-count]').forEach(el => io.observe(el));
   // el titular del hero entra de una vez
@@ -214,7 +214,7 @@
     const run = () => {
       clearInterval(turn); cf.classList.remove('auto');
       if (reduce || hold.size || innerWidth <= 800) return;
-      void cf.offsetWidth; cf.classList.add('auto'); turn = setInterval(tick, 2800);
+      void cf.offsetWidth; cf.classList.add('auto'); turn = setInterval(tick, 6500);
     };
     const stop = (why, on) => { on ? hold.add(why) : hold.delete(why); run(); };
     cf.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) stop('foco', true); });
@@ -646,7 +646,7 @@ document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('
       if (!small.matches || !seen || touching || document.hidden || now < next || now < quiet) return;
       // al llegar al final vuelve de a una, no de golpe
       if (at + dir < 0 || at + dir >= items.length) dir = -dir;
-      next = now + 4500; go(at + dir);
+      next = now + 7500; go(at + dir);
     }, 300);
   });
 })();

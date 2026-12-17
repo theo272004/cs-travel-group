@@ -1112,3 +1112,40 @@ html[data-paleta=sitio] .hero-top{padding-top:132px}
 @media (prefers-reduced-motion:reduce){.vf,.vf-go i,html[data-paleta=sitio] .nav .nav-links{transition:none}}
 /* el botón va abajo para no tapar las caras, y por encima del velo */
 .video-stage .video-play{inset:75% 0 auto;margin:0 auto;translate:0 -50%;z-index:1}
+
+/* ===== Ajustes de laptop y de apariciones (dic 2026) ===== */
+/* Laptop (1081–1600 px): más aire a los lados y piezas más pequeñas, para que no se vea apretado */
+@media (min-width:1081px){
+  :root{--max:min(1240px,100vw - 240px)}
+  .wrap{width:var(--max)}
+  .review{width:var(--max)}
+  html[data-paleta=sitio] .nav-in{padding-inline:clamp(28px,4vw,64px)}
+  html[data-paleta=sitio] .hero-copy{width:min(1100px,100% - 160px)}
+}
+@media (min-width:1081px) and (max-width:1600px){
+  h2{font-size:clamp(1.9rem,3.3vw,2.8rem)}
+  html[data-paleta=sitio] .hero-copy h1{font-size:clamp(2.4rem,4.4vw,3.9rem)}
+  .hb{gap:12px}.hb li{padding:14px 18px}.hb strong{font-size:1.12rem}.hb span{font-size:.82rem}
+  /* tarjetas de perfil sobre el video: más pequeñas y sin tapar tanto */
+  .video-stage{width:min(880px,100% - 500px)}
+  .vf{width:216px;padding:15px;border-radius:20px}
+  .vf h3{font-size:1.05rem}
+  .vf p{margin:8px 0 12px;font-size:.78rem;line-height:1.45}
+  .vf-go{height:38px;font-size:.8rem;padding-left:14px}
+  .vf-go i{width:28px;height:28px;background-size:12px}
+  .vf-a{left:-160px}.vf-b{right:-160px}.vf-c{left:-125px;bottom:-30px}
+  .cf-list{height:clamp(320px,44svh,420px)}
+}
+
+/* Tarjetas de vidrio del panel (el “ticket”): salen de a poquito desde un lado del panel */
+@media (min-width:801px) and (prefers-reduced-motion:no-preference){
+  html[data-paleta=sitio] .tile-main .hv-glass{transition:opacity .9s var(--ease),translate 1.1s var(--ease)}
+  html[data-paleta=sitio] .tile-main .hv-left{translate:calc((1 - var(--hv,0)) * 90px) 0}
+  html[data-paleta=sitio] .tile-main .hv-right{translate:calc((1 - var(--hv,0)) * -90px) 0;transition-delay:.18s}
+}
+
+/* Apariciones más suaves: menos recorrido, más tiempo, y escalonadas */
+.reveal{transform:translateY(14px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease);transition-delay:var(--rd,0ms)}
+.vcard.reveal{transform:translateY(18px) scale(.985);transition-duration:1.5s}
+.vcard.reveal.in{transform:none}
+.vtrack{scroll-behavior:smooth}

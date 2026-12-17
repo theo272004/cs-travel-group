@@ -563,7 +563,7 @@ html[data-paleta=sitio] .svcs h2{color:#fff}
 .cf-c[data-d="0"]>img{transform:scale(1.1);transition:transform 6s linear}
 .cf-ar{background:rgba(255,255,255,.12);color:#fff}.cf-ar:hover{background:rgba(255,255,255,.24)}
 /* cerrado: un mazo con las otras cuatro asomadas detrás; al llegar (.abre) se reparten */
-.cf-c{--k:0;--a:0;will-change:transform;transition:transform .95s cubic-bezier(.22,1,.36,1)}
+.cf-c{--k:0;--a:0;will-change:transform;transition:transform 1.5s cubic-bezier(.22,1,.36,1)}
 .cf-c[data-d="-1"]{--k:-1;--a:1}.cf-c[data-d="1"]{--k:1;--a:1}.cf-c[data-d="-2"]{--k:-2;--a:2}.cf-c[data-d="2"]{--k:2;--a:2}
 .cf-tx{transition:opacity .5s}
 .cf:not(.abre) .cf-c:not([data-d="0"]) .cf-tx{opacity:0}
@@ -580,7 +580,7 @@ html[data-paleta=sitio] .svcs h2{color:#fff}
 .cf-dots button::before{width:10px;height:10px;border-radius:10px;background:rgba(255,255,255,.3);transition:width .5s cubic-bezier(.22,1,.36,1),background-color .3s}
 .cf-dots button:hover::before{background-color:rgba(255,255,255,.6)}
 .cf-dots button[aria-current]::before{width:44px;background:linear-gradient(var(--accent),var(--accent)) 0/100% 100% no-repeat rgba(255,255,255,.3)}
-.cf.auto .cf-dots button[aria-current]::before{animation:cf-va 2.8s linear both}
+.cf.auto .cf-dots button[aria-current]::before{animation:cf-va 6.5s linear both}
 @keyframes cf-va{from{background-size:0 100%}to{background-size:100% 100%}}
 .svcs :focus-visible{outline-color:var(--accent)}
 
