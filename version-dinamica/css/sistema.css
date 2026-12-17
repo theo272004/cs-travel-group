@@ -408,3 +408,6 @@ html[data-paleta=sitio] .final h2{font-size:var(--t-h2);color:#fff;margin-inline
   .rc{margin-inline:-8px}
 }
 @media (max-width:480px){.pact>.center:last-child .tlink{display:inline;line-height:2;background:none;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:.35em}.pact>.center:last-child .arr{display:none}}
+html[data-paleta=sitio] .hero-top .hs-alt .btn-ic{width:48px;padding:0;justify-content:center}
+/* celular: en la portada ya hay tres formas de contacto; el chat aparece al bajar */
+@media (max-width:800px){body:has(.nav.on-photo) .talk-fab{visibility:hidden}}
