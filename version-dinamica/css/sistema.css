@@ -740,9 +740,10 @@ html[data-paleta=sitio] .final-in{transform:translateY(calc((var(--g) - 1) * 100
 @keyframes hb-foto{from{transform:scale(1.1)}to{transform:scale(1)}}
 @media (min-width:1101px){
   html[data-paleta=sitio] .hero-copy .hsearch{animation:hs-abre 1.25s cubic-bezier(.22,1,.36,1) .45s both}
-  .hsearch>*{animation:hs-campo .7s var(--ease) 1s both}
+  .hsearch>*{animation:hs-campo .8s var(--ease) .65s both}
 }
-@keyframes hs-abre{from{clip-path:inset(0 47% round 60px)}99%{clip-path:inset(0 0 round 60px)}to{clip-path:inset(-120px round 60px)}}
+/* aparece ya como barra (nunca como círculo) y termina de abrirse hacia los lados */
+@keyframes hs-abre{from{opacity:0;clip-path:inset(0 26% round 60px)}30%{opacity:1}99%{clip-path:inset(0 0 round 60px)}to{opacity:1;clip-path:inset(-120px round 60px)}}
 @keyframes hs-campo{from{opacity:0;translate:0 12px}}
 @media (prefers-reduced-motion:reduce){.hero-bg img,html[data-paleta=sitio] .hero-copy .hsearch,.hsearch>*{animation:none}}
 
@@ -763,3 +764,21 @@ html[data-paleta=sitio] .final-in{transform:translateY(calc((var(--g) - 1) * 100
 /* ---------- Ancho intermedio: recuadros de Quiénes somos a la misma altura y logo de la camisa completo en el cierre */
 @media (min-width:1100px){.tcard>p{min-height:4.65em}}
 @media (min-width:1001px){.fin-ph img{object-position:50% 46%}}
+
+/* ---------- Trustpilot de la portada: blanco sólido, no vidrio */
+html[data-paleta=sitio] .hero-top .tp-slot{background:#fff;border-color:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-paleta=sitio] .hero-top .tp-slot,html[data-paleta=sitio] .hero-top .tp-slot *{color:var(--primary)}
+html[data-paleta=sitio] .hero-top .tp-slot .tp-logo{border-color:var(--border)}
+html[data-paleta=sitio] .hero-top .tp-slot:hover{background:var(--sky-soft);border-color:var(--sky-soft)}
+/* y los botones de al lado: blancos, con calendario y WhatsApp */
+html[data-paleta=sitio] .hero-top .hs-alt .btn-glass{gap:10px;color:var(--primary);background:#fff;border-color:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 10px 26px rgba(1,14,32,.26);transition:background-color .25s,transform .35s var(--ease),box-shadow .35s var(--ease)}
+html[data-paleta=sitio] .hero-top .hs-alt .btn-glass:hover{color:var(--primary);background:var(--sky-soft);border-color:var(--sky-soft);transform:translateY(-2px);box-shadow:0 16px 32px rgba(1,14,32,.34)}
+.hs-alt .cal{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hs-alt .cal .ck{stroke:var(--primary-light);stroke-width:2.4;stroke-dasharray:10;transition:stroke-dashoffset .45s var(--ease)}
+.hs-alt a:hover .cal .ck{animation:cal-ck .6s var(--ease)}
+@keyframes cal-ck{from{stroke-dashoffset:10}to{stroke-dashoffset:0}}
+/* Trustpilot de los testimonios, igual */
+.review .tp-btn{color:var(--primary);background:#fff;border-color:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+.review .tp-btn:hover{background:var(--sky-soft);border-color:var(--sky-soft)}
+/* la foto de los testimonios no se puede correr dentro de su marco */
+.voices{overflow:clip}
