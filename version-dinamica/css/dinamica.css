@@ -1085,9 +1085,6 @@ html[data-paleta=sitio] .hero-top{padding-top:132px}
 .vf{position:absolute;z-index:2;opacity:1;width:290px;padding:20px 20px 20px;border-radius:24px;background:#fff;border:1px solid var(--border);box-shadow:0 1px 2px rgba(6,43,85,.06),0 18px 44px rgba(6,43,85,.18);color:var(--text);
   transition:transform .7s var(--ease),opacity .4s,border-color .2s,box-shadow .2s}
 .vf:hover,.vf:focus-visible{border-color:var(--accent);box-shadow:0 1px 2px rgba(6,43,85,.06),0 24px 54px rgba(6,43,85,.24)}
-.vf-top{display:flex;align-items:center;gap:12px}
-.vf-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--primary)}
-.vf-ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .vf h3{font:800 1.22rem/1.2 var(--fh);letter-spacing:-.02em;color:var(--primary)}
 .vf p{margin:12px 0 16px;font-size:.88rem;line-height:1.5;color:var(--text-2)}
 .vf-go{display:flex;align-items:center;justify-content:space-between;gap:10px;height:44px;padding:0 6px 0 18px;border-radius:999px;background:var(--accent);font-size:.9rem;font-weight:700;color:var(--primary);transition:background-color .2s}
@@ -1105,13 +1102,13 @@ html[data-paleta=sitio] .hero-top{padding-top:132px}
   .video-stage:not(.seen) .vf-b{transform:translateX(-170px) scale(.8)}
 }
 /* al reproducir se echan a los lados y dejan libre el video; al pausar vuelven */
-.video-stage.is-playing .vf-a{transform:translateX(-40px) scale(.74)}
-.video-stage.is-playing .vf-b{transform:translateX(40px) scale(.74)}
+.video-stage.is-playing .vf-a{transform:translateX(-8px) scale(.74)}
+.video-stage.is-playing .vf-b{transform:translateX(8px) scale(.74)}
 .video-stage.is-playing .vf-c{transform:translate(-80px,-104px) scale(.74)}
 @media (min-width:1400px){
-  .video-stage.is-playing .vf-a{transform:translateX(-74px) scale(.74)}
-  .video-stage.is-playing .vf-b{transform:translateX(74px) scale(.74)}
-  .video-stage.is-playing .vf-c{transform:translateX(-114px) scale(.74)}
+  .video-stage.is-playing .vf-a{transform:translateX(-29px) scale(.74)}
+  .video-stage.is-playing .vf-b{transform:translateX(29px) scale(.74)}
+  .video-stage.is-playing .vf-c{transform:translate(-69px,-122px) scale(.74)}
 }
 .video-stage+.transcript{width:min(980px,100% - 400px);margin-top:56px}
 @media (max-width:1080px){

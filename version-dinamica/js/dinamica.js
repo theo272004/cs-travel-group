@@ -227,6 +227,7 @@
   const vPlaying = on => { vEl.controls = on; vFrame.classList.toggle('playing', on); vStage.classList.toggle('is-playing', on); };
   vBtn.addEventListener('click', () => {
     vEl.preload = 'auto';
+    if (vEl.currentTime < .1) vEl.volume = .5; // siempre arranca a medio volumen
     vEl.play().catch(() => {});
   });
   vEl.addEventListener('play', () => vPlaying(true));
