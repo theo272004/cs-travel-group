@@ -487,7 +487,7 @@ html[data-paleta=sitio] .svcs h2{max-width:none}
 }
 
 /* ---------- Garantías: una franja corta; la línea recorre los cinco compromisos */
-.pact.dark,html[data-paleta=sitio] .pact.dark{padding:56px 0 60px;background:var(--primary)}
+.pact.dark,html[data-paleta=sitio] .pact.dark{padding:28px 0 60px;background:var(--primary)}
 .pact-h{display:flex;align-items:center;justify-content:space-between;gap:24px 64px}
 html[data-paleta=sitio] .pact h2{max-width:none;font-size:var(--t-h2)}
 .pact-h p{max-width:54ch;margin:0;font-size:var(--t-body);line-height:1.55;color:rgba(255,255,255,.78)}
@@ -502,10 +502,8 @@ html[data-paleta=sitio] .pact h2{max-width:none;font-size:var(--t-h2)}
 .gar h3,.gar li p{opacity:.3}
 .gar.in h3,.gar.in li p{opacity:1;transition:opacity .6s calc(var(--n) * .5s)}
 
-/* ---------- Portal sobre azul: la luz viene de arriba y la ventana se endereza al llegar */
-html[data-paleta=sitio] .portal{padding-bottom:0}
-.sys-band{background:linear-gradient(180deg,#0D4A8A,var(--primary) 55%,#04203F);color:#fff;overflow:hidden}
-.sys-band .wrap.sys{border-radius:0;background:none;padding-top:56px;padding-bottom:52px}
+/* ---------- Portal: solo el recuadro va en azul, igual que las garantías; la ventana se endereza al llegar */
+.sys-band .wrap.sys{border-radius:var(--r);background:var(--primary);color:#fff}
 .sys-band .sys-frame{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 50px 90px -20px rgba(1,12,28,.75),0 18px 36px rgba(1,12,28,.35)}
 .sys-band .ap-side{background:#fff;border-right:1px solid var(--border)}
 .sys-band .ap-side li{color:var(--text-2)}
@@ -527,8 +525,35 @@ html[data-paleta=sitio] .portal{padding-bottom:0}
   .gar{margin-inline:-20px;padding-inline:20px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
   .gar::-webkit-scrollbar{display:none}
   .gar li{flex:0 0 min(70vw,270px);scroll-snap-align:start}
+  .sys-band .wrap.sys{padding:16px 16px 12px}
+  .sys-band .sys-frame{border-radius:var(--r-in)}
   .sys-band .sys-steps li.on button{background:rgba(255,255,255,.08);box-shadow:none}
   .sys-band .sys-steps .sn{background:rgba(255,255,255,.12);color:#fff}
   .sys-band .sys-steps li.on .sn{background:var(--accent);color:var(--primary)}
 }
 @media (prefers-reduced-motion:reduce){.gar li::after{transform:none}.gar h3,.gar li p{opacity:1}.gar.in *,.gar.in li::after{transition:none}}
+
+/* ---------- Quiénes somos en azul: forma un solo bloque con las garantías */
+.about.dark,html[data-paleta=sitio] .about.dark{background:var(--primary)}
+main .about.dark .eyebrow.eyebrow{color:var(--accent)}
+.about.dark .about-cols{color:rgba(255,255,255,.82)}
+.about.dark .tcard{background:rgba(255,255,255,.09)}
+.about.dark .tcard:hover{background:rgba(255,255,255,.14)}
+.about.dark .tcard h3{color:#fff}
+.about.dark .tcard>p{color:rgba(255,255,255,.78)}
+.about.dark .tcard .inl{color:#fff}
+.about.dark .regs>div{border-color:rgba(255,255,255,.2)}
+.about.dark .regs dt{color:rgba(255,255,255,.7)}
+.about.dark .regs dd{color:#fff}
+
+/* ---------- Ruta: título y texto más grandes */
+html[data-paleta=sitio] main .flow h2{max-width:none;font-size:clamp(2.2rem,4.6vw,4rem);line-height:1.08}
+.flow .flow-sub{max-width:48ch;margin-top:22px;font-size:clamp(1.1875rem,1.7vw,1.5rem);line-height:1.5}
+@media (min-width:1100px){.flow{padding:clamp(48px,7vh,88px) 0}.route{margin-top:52px}}
+.rc b{font-size:1.25rem}.rc small{font-size:1rem}
+@media (min-width:1100px){.flow{padding:clamp(56px,9vh,108px) 0}}
+@media (min-width:1100px) and (max-width:1279px){.rc b{font-size:1.0625rem}.rc small{font-size:.9375rem}}
+.sys-band .wrap.sys{overflow:hidden;overflow:clip}
+.sys-steps .st b{text-wrap:balance}
+#garantias{scroll-margin-top:28px}
+@media (min-width:1100px){.rs-4 .rc{margin-inline:-34px}}
