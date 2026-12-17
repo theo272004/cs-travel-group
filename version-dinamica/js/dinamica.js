@@ -206,19 +206,14 @@
     };
     prev.addEventListener('click', () => { go(mid - 1); run(); }); next.addEventListener('click', () => { go(mid + 1); run(); });
     dots.forEach((d, i) => d.addEventListener('click', () => { go(i); run(); }));
-    cards.forEach((c, i) => c.addEventListener('click', () => { if (i !== mid) { go(i); run(); } }));
+    cards.forEach((c, i) => c.addEventListener('click', () => { if (innerWidth > 800 && i !== mid) { go(i); run(); } }));
     const list = $('.cf-list', cf), hold = new Set(['fuera', 'mazo']);
     cards.forEach((c, i) => c.style.setProperty('--i', i));
     let turn = 0, rest = 0;
-    const tick = () => {
-      if (innerWidth > 800) return go(mid + 1);
-      const at = cards.findIndex(c => c.offsetLeft - 20 >= list.scrollLeft - 8);
-      const end = list.scrollLeft + list.clientWidth >= list.scrollWidth - 8;
-      list.scrollTo({ left: end ? 0 : cards[(at + 1) % n].offsetLeft - 20, behavior: 'smooth' });
-    };
+    const tick = () => { if (innerWidth > 800) go(mid + 1); }; // en celular lo lleva el carrusel de dedo, al final del archivo
     const run = () => {
       clearInterval(turn); cf.classList.remove('auto');
-      if (reduce || hold.size) return;
+      if (reduce || hold.size || innerWidth <= 800) return;
       void cf.offsetWidth; cf.classList.add('auto'); turn = setInterval(tick, 2800);
     };
     const stop = (why, on) => { on ? hold.add(why) : hold.delete(why); run(); };
@@ -235,7 +230,7 @@
     if (reduce) cf.classList.add('abre');
     else new IntersectionObserver(([e]) => {
       if (e.isIntersecting) { if (!cf.classList.contains('abre')) spread(true); }
-      else if (e.boundingClientRect.top > 0) spread(false);
+      else if (e.boundingClientRect.top > 0 && innerWidth > 800) spread(false); // en celular se abre una sola vez
     }, { rootMargin: '0px 0px -42% 0px' }).observe(cf);
     new IntersectionObserver(([e]) => stop('fuera', !e.isIntersecting), { threshold: .1 }).observe(cf);
   }
@@ -258,11 +253,16 @@
       if (Math.abs(dx) > 5) { dragged = true; el.classList.add('drag'); }
       el.scrollLeft = s0 - dx;
     });
-    addEventListener('pointerup', () => { if (!down) return; down = false; el.classList.remove('drag'); setTimeout(() => dragged = false, 0); });
+    addEventListener('pointerup', () => { if (!down) return; down = false; setTimeout(() => dragged = false, 0);
+      if (!el.classList.contains('drag')) return;
+      // al soltar llega suave a la tarjeta más cercana
+      const c0 = el.children[0].offsetLeft, to = [...el.children].map(c => c.offsetLeft - c0).reduce((m, x) => Math.abs(x - el.scrollLeft) < Math.abs(m - el.scrollLeft) ? x : m);
+      el.scrollTo({ left: to, behavior: 'smooth' }); setTimeout(() => el.classList.remove('drag'), 450);
+    });
     el.addEventListener('click', e => { if (dragged) { e.preventDefault(); e.stopPropagation(); } }, true);
     el.addEventListener('dragstart', e => e.preventDefault());
   };
-  dragScroll($('.vtrack'));
+  ['.vtrack', '.gar', '.cf-list'].forEach(s => dragScroll($(s)));
 
   /* ---------- Video de bienvenida */
   const vFrame = $('.video-frame'), vEl = $('.video-el'), vBtn = $('.video-play'), vStage = $('.video-stage');
@@ -605,35 +605,50 @@ document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('
   show(0);
 })();
 
-/* ---------- Garantías en celular: carrusel con puntos que pasa solo */
+/* ---------- Carruseles de dedo en celular (garantías, servicios y comentarios): puntos, pasan solos y nunca pelean con el dedo */
 (() => {
-  const list = document.querySelector('.gar');
-  if (!list) return;
-  const items = [...list.children], dots = document.createElement('div'), small = matchMedia('(max-width:800px)');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  dots.className = 'gar-dots';
-  let at = -1, seen = false, rest = 0;
-  const go = i => list.scrollTo({ left: items[i].offsetLeft - items[0].offsetLeft, behavior: calm ? 'auto' : 'smooth' });
-  const btns = items.map((li, i) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.setAttribute('aria-label', li.querySelector('h3').textContent);
-    b.addEventListener('click', () => { rest = Date.now() + 9000; go(i); });
-    dots.append(b); return b;
+  const small = matchMedia('(max-width:800px)'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // mientras alguien toca o desplaza la página, nada se mueve solo
+  let touching = false, quiet = 0;
+  const wait = ms => { quiet = Math.max(quiet, Date.now() + ms); };
+  addEventListener('touchstart', () => { touching = true; }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(t => addEventListener(t, e => { touching = e.touches.length > 0; wait(1500); }, { passive: true }));
+  addEventListener('scroll', () => wait(900), { passive: true });
+
+  ['.gar', '.cf-list', '.vtrack'].forEach(sel => {
+    const list = document.querySelector(sel);
+    if (!list) return;
+    const items = [...list.children], dots = document.createElement('div');
+    dots.className = 'gar-dots';
+    let at = -1, dir = 1, seen = false, next = 0;
+    const left = li => li.offsetLeft - items[0].offsetLeft;
+    const go = i => list.scrollTo({ left: left(items[i]), behavior: calm ? 'auto' : 'smooth' });
+    const btns = items.map((li, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('aria-label', li.querySelector('h3, figcaption b').textContent);
+      b.addEventListener('click', () => { next = Date.now() + 8000; go(i); });
+      dots.append(b); return b;
+    });
+    list.after(dots);
+    const mark = () => {
+      const off = li => Math.abs(left(li) - list.scrollLeft);
+      const i = items.reduce((m, li, n) => off(li) < off(items[m]) ? n : m, 0);
+      if (i === at) return;
+      at = i;
+      items.forEach((li, n) => li.classList.toggle('ve', n === i));
+      btns.forEach((b, n) => n === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+    };
+    list.addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark();
+    ['touchstart', 'pointerdown'].forEach(t => list.addEventListener(t, () => { next = Date.now() + 8000; }, { passive: true }));
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) next = Math.max(next, Date.now() + 3000); }, { threshold: .6 }).observe(list);
+    if (!calm) setInterval(() => {
+      const now = Date.now();
+      if (!small.matches || !seen || touching || document.hidden || now < next || now < quiet) return;
+      // al llegar al final vuelve de a una, no de golpe
+      if (at + dir < 0 || at + dir >= items.length) dir = -dir;
+      next = now + 4500; go(at + dir);
+    }, 300);
   });
-  list.after(dots);
-  const mark = () => {
-    const x = li => Math.abs(li.offsetLeft - items[0].offsetLeft - list.scrollLeft);
-    const i = items.reduce((m, li, n) => x(li) < x(items[m]) ? n : m, 0);
-    if (i === at) return;
-    at = i;
-    items.forEach((li, n) => li.classList.toggle('ve', n === i));
-    btns.forEach((b, n) => n === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
-  };
-  list.addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark();
-  // al tocarlo se queda quieto un rato para poder leer
-  ['touchstart', 'pointerdown'].forEach(t => list.addEventListener(t, () => { rest = Date.now() + 9000; }, { passive: true }));
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) rest = Math.max(rest, Date.now() + 2500); }, { threshold: .5 }).observe(list);
-  if (!calm) setInterval(() => { if (seen && small.matches && !document.hidden && Date.now() > rest) go((at + 1) % items.length); }, 4500);
 })();
 
 /* ---------- El botón flotante no tapa los botones del cierre en celular */

@@ -865,3 +865,42 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 /* Quiénes somos: tarjetas en el mismo azul oscuro de las garantías */
 html[data-paleta=sitio] .about .tcard,html[data-paleta=sitio] .about .tcard:hover{background:#042448;border-color:transparent}
+
+/* carrusel de servicios en celular: sin giros, la última tarjeta también llega al borde y no se desliza hasta abrirse */
+@media (max-width:800px){
+  .cf-list{padding-inline:20px calc(24vw - 20px);overscroll-behavior-x:contain}
+  .gar{overscroll-behavior-x:contain}
+  .cf-c,.cf-c[data-d]{will-change:auto}
+  .cf:not(.abre) .cf-list{overflow-x:hidden}
+  .cf:not(.abre) .cf-c,.cf:not(.abre) .cf-c[data-d]{transform:translateX(calc(var(--i) * (-76vw - 4px))) scale(calc(1 - var(--i) * .04))}
+  .cf .gar-dots{margin-top:6px}
+}
+/* pasos del portal: el número queda centrado con su título, abierto o cerrado */
+@media (max-width:1080px){
+  .sys-band .sys-steps .st b{display:flex;align-items:center;min-height:30px;line-height:1.25}
+  .sys-band .sys-steps .st>span,.sys-band .sys-steps li.on .st>span{margin-top:0}
+}
+@media (max-width:380px){.sys-band .sys-steps button{gap:12px;padding-inline:10px}.sys-band .sys-steps .st b{font-size:.875rem}}
+@media (max-width:600px){.sys-band .sys-steps{min-height:296px}}
+
+/* la tarjeta del cierre nunca asoma por encima de los comentarios */
+.final{clip-path:inset(0)}
+.gar.drag,.cf-list.drag,.wrap.vtrack.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+@media (max-width:800px){
+  /* tres datos en una fila corta */
+  .stats{padding:26px 0}
+  .stats-in{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0}
+  .stat{gap:2px;flex:1;padding-inline:8px}
+  .stats-in{display:flex}
+  .stat+.stat{border-left:1px solid var(--border)}
+  .stat b,html[data-paleta=sitio] .stat b span{font-size:1.0625rem}
+  .stat>span{font-size:.75rem;line-height:1.3}
+  /* comentarios: el siguiente se asoma, se deslizan y tienen puntos */
+  .wrap.vtrack{-webkit-mask:none;mask:none;padding-inline:20px calc(18vw - 20px);overscroll-behavior-x:contain}
+  .vcard,.vcard.reveal{width:82vw;opacity:1;transform:none;padding:22px;gap:20px}
+  .vcard blockquote{font-size:1rem;line-height:1.55}
+  .voices .gar-dots{margin:10px 0 0}
+  .voices .review{margin-top:14px}
+}
+/* en celular o ventana angosta, pasar el mouse no corre la tarjeta */
+@media (max-width:800px){.cf.abre .cf-c,.cf.abre .cf-c[data-d],.cf.abre .cf-c:not([data-d="0"]):hover{transform:none}}
