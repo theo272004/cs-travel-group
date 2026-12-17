@@ -89,8 +89,8 @@
       // al final también queda el portal en el centro (la galería tiene filas extra arriba y abajo)
       grid.style.setProperty('--cx', (vw / 2 - gcx - dx).toFixed(1) + 'px');
       grid.style.setProperty('--cy', (vh / 2 - gcy - dy).toFixed(1) + 'px');
-      // cuánto sube la galería después, para que se vean las filas de abajo
-      driftMax = Math.max(0, grid.offsetHeight - (main.offsetTop + h / 2) - vh / 2 + 40);
+      // cuánto sube la galería después; la última fila queda cortada por el borde, sin franja blanca debajo
+      driftMax = Math.max(0, grid.offsetHeight - (main.offsetTop + h / 2) - vh / 2 - h * .3);
       setDelays(); return;
     }
     // que el borde de arriba del panel quede justo debajo de los botones del hero
@@ -161,10 +161,7 @@
   /* ---------- Bucle de scroll */
   const explode = $('.explode'), stage = $('.explode-stage'), heroCopy = $('.hero-copy');
   const flowMap = $('.flow-map'), steps = $$('.steps li');
-  const stks = $$('.stk');
-  const bar = $('.progress');
-  const heroTop = $('.hero-top');
-  const darks = $$(document.documentElement.dataset.paleta === 'sitio' ? '.dark, .stats, .final-in' : '.explode, .logos, .dark, .stats, .final-in');
+  const bar = $('.progress'), heroTop = $('.hero-top');
 
   const prog = (el, start = 0, extra = 0) => {
     const r = el.getBoundingClientRect();
@@ -178,17 +175,15 @@
     // Primero todas las lecturas de layout, después todas las escrituras.
     const y = scrollY, vh = innerHeight, narrow = innerWidth < 800;
     const maxY = document.documentElement.scrollHeight - vh;
-    // menú oscuro sobre secciones oscuras
-    const onDark = darks.some(d => { const r = d.getBoundingClientRect(); return r.top < 40 && r.bottom > 40; });
     const pe = prog(explode);
+    // menú transparente mientras está encima de la foto de la portada
+    const overPhoto = !!heroTop && heroTop.getBoundingClientRect().bottom > 80;
     const rv = vFrame.getBoundingClientRect();
     const rf = flowMap ? flowMap.getBoundingClientRect() : null;
-    // menú oscuro mientras está encima de la foto de la portada
-    const photoUnderNav = heroTop && heroTop.getBoundingClientRect().bottom > 40;
 
     bar.style.setProperty('--sp', (y / maxY).toFixed(4));
     nav.classList.toggle('scrolled', y > 10);
-    nav.classList.toggle('on-dark', onDark || photoUnderNav);
+    nav.classList.toggle('on-photo', overPhoto);
     if (reduce) return;
 
     // galería
@@ -214,13 +209,6 @@
       flowMap.style.setProperty('--fl', fl.toFixed(4));
       steps.forEach((s, k) => s.classList.toggle('on', fl >= k / (steps.length - 1) - .02 || narrow && rf.top < vh * .8));
     }
-    // perfiles apilados: la tarjeta de atrás se encoge un poco cuando la siguiente la cubre
-    stks.forEach((c, k) => {
-      const nx = stks[k + 1]; if (!nx) return;
-      const a = c.getBoundingClientRect().top, b = nx.getBoundingClientRect().top;
-      const cover = clamp(1 - (b - a) / (c.offsetHeight || 1));
-      c.style.setProperty('--sc', (1 - cover * .05).toFixed(4));
-    });
   };
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   addEventListener('scroll', onScroll, { passive: true });

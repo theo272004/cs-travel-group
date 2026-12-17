@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script>try{var q=new URLSearchParams(location.search).get("paleta");document.documentElement.dataset.paleta=q||"sitio"}catch(e){}</script>
-<link rel="stylesheet" href="css/dinamica.css?v=33">
+<link rel="stylesheet" href="css/dinamica.css?v=37">
 </head>
 <body>
 
@@ -25,16 +25,18 @@
       <span>CS Travel <b>Group</b></span>
     </a>
     <nav class="nav-links" aria-label="Principal">
-      <a href="#top">Inicio</a>
+      <a href="#top" aria-current="page">Inicio</a>
       <a href="https://www.cstravelgroup.com/empresas">Empresas</a>
       <a href="https://www.cstravelgroup.com/medicos">Médicos</a>
       <a href="https://www.cstravelgroup.com/eventos">Eventos</a>
       <a href="https://www.cstravelgroup.com/soluciones-financieras">Soluciones financieras</a>
-      <span class="lang" aria-label="Idioma: español">ES</span>
       <a class="btn btn-y m-only" href="https://www.cstravelgroup.com/portal/">Portal</a>
+      <a class="btn btn-navy m-only" href="#" data-talk>Hablemos hoy</a>
     </nav>
     <div class="nav-cta">
+      <span class="lang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Español</span>
       <a class="btn btn-y" href="https://www.cstravelgroup.com/portal/">Portal</a>
+      <a class="btn btn-talk" href="#" data-talk>Hablemos hoy</a>
     </div>
     <button class="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
   </div>
@@ -59,8 +61,13 @@
         <label class="hs-f hs-pax"><span>Viajeros</span><input name="viajeros" type="number" min="1" max="500" value="1" inputmode="numeric"></label>
         <button class="btn btn-y hs-go" type="submit">Cotizar <i class="arr" aria-hidden="true"></i></button>
       </form>
-      <p class="hs-alt">¿Prefieres hablarlo? <a href="https://calendar.app.google.com/6rgAgC5TaWLNu6SZ7" target="_blank" rel="noopener">Agendar una llamada</a> · <a href="https://wa.me/573146103599?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%E2%80%A6" target="_blank" rel="noopener">Escribir por WhatsApp</a></p>
-      <p class="fine"><span>Sin mínimos de viajes</span><span>Más de 30 proveedores directos</span><span>Sede en Barranquilla, Colombia</span><span>Soporte 24/7</span></p>
+      <p class="hs-alt"><span>¿Prefieres hablarlo?</span> <a href="https://calendar.app.google.com/6rgAgC5TaWLNu6SZ7" target="_blank" rel="noopener">Agendar una llamada</a> <a href="https://wa.me/573146103599?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%E2%80%A6" target="_blank" rel="noopener">Escribir por WhatsApp</a></p>
+      <ul class="hb" aria-label="CS Travel Group en breve">
+        <li><strong>Sin mínimos</strong><span>de viajes</span></li>
+        <li><strong>Más de 30</strong><span>proveedores directos</span></li>
+        <li><strong>Sede en</strong><span>Barranquilla, Colombia</span></li>
+        <li><strong>Soporte</strong><span>24/7</span></li>
+      </ul>
       <a class="tp-slot" data-tp data-tp-review hidden target="_blank" rel="noopener"><span class="tp-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.7 7.3h7.8l-6.3 4.6 2.4 7.4L12 17.3l-6.6 4.5 2.4-7.4-6.3-4.6h7.8z"/></svg>Trustpilot</span> ¿Viajaste con nosotros? <b>Califícanos</b></a>
     </div>
 
@@ -70,22 +77,26 @@
   <div class="explode-stage">
     <div class="grid-wrap">
       <div class="xgrid">
-        <!-- fila extra de arriba -->
-        <figure class="tile ph"><img src="../fotos-equipo/equipo-20.webp" alt="Asesora de CS Travel Group" loading="lazy"></figure>
-        <figure class="tile ph"><img src="../fotos-equipo/equipo-07.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
-        <figure class="tile shot"><img src="assets/portal/seguimiento.webp" alt="Portal: seguimiento de un viaje" loading="lazy"></figure>
-        <figure class="tile ph"><img src="../fotos-equipo/equipo-04.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
-        <figure class="tile ph"><img src="../fotos-equipo/equipo-03.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
         <!-- fila 1 -->
-        <figure class="tile ph"><img src="../fotos-equipo/equipo-03.webp" alt="Equipo de CS Travel Group atendiendo un viaje" loading="lazy"></figure>
-        <figure class="tile shot"><img src="assets/portal/tablero.webp" alt="Portal: tablero con las solicitudes por estado" loading="lazy"></figure>
-        <figure class="tile ph"><img src="../fotos-equipo/equipo-07.webp" alt="Asesora de viajes revisando una reserva" loading="lazy"></figure>
-        <figure class="tile shot"><img src="assets/portal/aprobar.webp" alt="Portal: aprobar una cotización" loading="lazy"></figure>
-        <figure class="tile ph"><img src="../fotos-equipo/equipo-04.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
+        <figure class="tile ph"><img src="assets/galeria/equipo-16.webp" alt="Asesor de CS Travel Group" loading="lazy"></figure>
+        <figure class="tile ph"><img src="assets/galeria/equipo-20.webp" alt="Asesora de CS Travel Group" loading="lazy"></figure>
+        <figure class="tile ph"><img src="assets/galeria/equipo-07.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
+        <figure class="tile shot"><img src="assets/portal/seguimiento.webp" alt="Portal: seguimiento de un viaje" loading="lazy"></figure>
+        <figure class="tile ph"><img src="assets/galeria/equipo-04.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
+        <figure class="tile ph"><img src="assets/galeria/equipo-03.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
+        <figure class="tile ph"><img src="assets/galeria/equipo-06.webp" alt="Consulta de un viaje desde el celular" loading="lazy"></figure>
         <!-- fila 2 -->
+        <figure class="tile ph"><img src="assets/galeria/equipo-09.webp" alt="Equipo revisando un viaje en el celular y el portátil" loading="lazy"></figure>
+        <figure class="tile ph"><img src="assets/galeria/equipo-03.webp" alt="Equipo de CS Travel Group atendiendo un viaje" loading="lazy"></figure>
+        <figure class="tile shot"><img src="assets/portal/tablero.webp" alt="Portal: tablero con las solicitudes por estado" loading="lazy"></figure>
+        <figure class="tile ph"><img src="assets/galeria/equipo-11.webp" alt="Equipo celebrando un viaje cerrado" loading="lazy"></figure>
+        <figure class="tile shot"><img src="assets/portal/aprobar.webp" alt="Portal: aprobar una cotización" loading="lazy"></figure>
+        <figure class="tile ph"><img src="assets/galeria/equipo-14.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
+        <figure class="tile ph"><img src="assets/galeria/equipo-10.webp" alt="Reserva desde el portátil" loading="lazy"></figure>
+        <!-- fila 3 -->
+        <figure class="tile ph"><img src="assets/galeria/equipo-18.webp" alt="Asesor de viajes trabajando en el portátil" loading="lazy"></figure>
         <figure class="tile shot"><img src="assets/portal/solicitudes.webp" alt="Portal: solicitudes de la empresa" loading="lazy"></figure>
-        <figure class="tile ph"><img src="../fotos-equipo/equipo-20.webp" alt="Asesora de CS Travel Group" loading="lazy"></figure>
-        <!-- centro: el portal -->
+        <figure class="tile ph"><img src="assets/galeria/equipo-22.webp" alt="Asesora de CS Travel Group" loading="lazy"></figure>
         <figure class="tile tile-main shot"><div class="lp" role="img" aria-label="Panel de la plataforma de CS Travel Group: gasto en viajes, solicitudes por atender y estado de la operación">
           <div class="lp-in" aria-hidden="true">
             <aside class="lp-side">
@@ -178,29 +189,37 @@
         <div><b>Control del gasto</b><span>Viajeros, cotizaciones y facturas</span><span>en un solo lugar</span></div>
       </div>
         </figure>
-        <figure class="tile ph"><img src="../fotos-equipo/equipo-11.webp" alt="Dos asesoras de CS Travel Group" loading="lazy"></figure>
+        <figure class="tile ph"><img src="assets/galeria/equipo-08.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
         <div aria-hidden="true" class="tile ui ui-y">
           <p class="ui-k">Soporte</p>
           <p class="ui-big">24/7</p>
           <p class="ui-s">Antes, durante y después de cada viaje</p>
         </div>
-        <!-- fila 3 -->
-        <figure class="tile ph"><img src="../fotos-equipo/equipo-08.webp" alt="Atención por computador" loading="lazy"></figure>
+        <figure class="tile ph"><img src="assets/galeria/equipo-16.webp" alt="Asesor de CS Travel Group" loading="lazy"></figure>
+        <!-- fila 4 -->
+        <figure class="tile ph"><img src="assets/galeria/equipo-15.webp" alt="Cierre de un acuerdo con un cliente" loading="lazy"></figure>
+        <figure class="tile ph"><img src="assets/galeria/equipo-04.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
         <figure class="tile shot"><img src="assets/portal/seguimiento.webp" alt="Portal: seguimiento de un viaje finalizado" loading="lazy"></figure>
-        <figure class="tile ph"><img src="../fotos-equipo/equipo-11.webp" alt="Equipo celebrando un viaje cerrado" loading="lazy"></figure>
+        <figure class="tile ph"><img src="assets/galeria/equipo-07.webp" alt="Asesora y asesor de viajes" loading="lazy"></figure>
         <figure class="tile shot shot-phone"><img src="assets/portal/movil-aprobar.webp" alt="Portal en el celular" loading="lazy"></figure>
-        <figure class="tile ph"><img src="../fotos-equipo/equipo-08.webp" alt="Reserva desde el portátil" loading="lazy"></figure>
-        <!-- filas extra de abajo: van apareciendo al seguir bajando -->
-        <figure class="tile ph"><img src="../fotos-equipo/equipo-04.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
-        <figure class="tile ph"><img src="../fotos-equipo/equipo-20.webp" alt="Asesora de CS Travel Group" loading="lazy"></figure>
+        <figure class="tile ph"><img src="assets/galeria/equipo-19.webp" alt="Asesor de CS Travel Group" loading="lazy"></figure>
+        <figure class="tile ph"><img src="assets/galeria/equipo-02.webp" alt="Reserva desde el portátil" loading="lazy"></figure>
+        <!-- fila 5 -->
+        <figure class="tile ph"><img src="assets/galeria/equipo-01.webp" alt="Búsqueda de vuelos en el portátil" loading="lazy"></figure>
+        <figure class="tile ph"><img src="assets/galeria/equipo-21.webp" alt="Asesor de CS Travel Group" loading="lazy"></figure>
+        <figure class="tile ph"><img src="assets/galeria/equipo-20.webp" alt="Asesora de CS Travel Group" loading="lazy"></figure>
         <figure class="tile shot"><img src="assets/portal/tablero.webp" alt="Portal: tablero de solicitudes" loading="lazy"></figure>
-        <figure class="tile ph"><img src="../copia-sin-publicar/assets/images/foto-equipo-portatil.webp" alt="Reserva desde el portátil" loading="lazy"></figure>
+        <figure class="tile ph"><img src="assets/galeria/equipo-17.webp" alt="Cotización en el portátil" loading="lazy"></figure>
         <figure class="tile shot"><img src="assets/portal/solicitudes.webp" alt="Portal: solicitudes de la empresa" loading="lazy"></figure>
+        <figure class="tile ph"><img src="assets/galeria/equipo-11.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
+        <!-- fila 6 -->
+        <figure class="tile ph"><img src="assets/galeria/equipo-13.webp" alt="Trabajo en el portátil" loading="lazy"></figure>
         <figure class="tile shot"><img src="assets/portal/aprobar.webp" alt="Portal: aprobar una cotización" loading="lazy"></figure>
-        <figure class="tile ph"><img src="../fotos-equipo/equipo-03.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
-        <figure class="tile ph"><img src="../fotos-equipo/equipo-07.webp" alt="Asesora de viajes" loading="lazy"></figure>
-        <figure class="tile ph"><img src="../fotos-equipo/equipo-11.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
-        <figure class="tile ph"><img src="../fotos-equipo/equipo-08.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
+        <figure class="tile ph"><img src="assets/galeria/equipo-05.webp" alt="Apretón de manos con un cliente" loading="lazy"></figure>
+        <figure class="tile ph"><img src="assets/galeria/equipo-03.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
+        <figure class="tile ph"><img src="assets/galeria/equipo-23.webp" alt="Revisión de un viaje en el celular y el portátil" loading="lazy"></figure>
+        <figure class="tile ph"><img src="assets/galeria/equipo-08.webp" alt="Equipo de CS Travel Group" loading="lazy"></figure>
+        <figure class="tile ph"><img src="assets/galeria/equipo-12.webp" alt="Reserva desde el portátil" loading="lazy"></figure>
       </div>
     </div>
   </div>
@@ -214,28 +233,31 @@
     <h2 id="video-t" class="split">¿Con quién trabajamos?</h2>
     <p class="reveal">Bienvenidos a CS Travel Group. Somos el área de viajes de las empresas, pymes e instituciones de salud que no tienen una propia.</p>
   </div>
+  <div class="video-stage">
   <div class="video-frame">
-    <video class="video-el" src="../copia-sin-publicar/assets/video/bienvenida.mp4" poster="../copia-sin-publicar/assets/images/foto-equipo-portatil.webp" preload="none" playsinline crossorigin="anonymous"><track kind="subtitles" srclang="es" label="Español" src="assets/bienvenida.es.vtt" default><track kind="subtitles" srclang="en" label="English" src="assets/bienvenida.en.vtt"></video>
+    <video class="video-el" src="../copia-sin-publicar/assets/video/bienvenida.mp4" poster="assets/bienvenida.webp" preload="none" playsinline crossorigin="anonymous"><track kind="subtitles" srclang="es" label="Español" src="assets/bienvenida.es.vtt" default><track kind="subtitles" srclang="en" label="English" src="assets/bienvenida.en.vtt"></video>
     <button type="button" class="video-play" aria-label="Reproducir el video de bienvenida">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
       <span>Ver el video</span>
     </button>
   </div>
-  <details class="transcript"><summary>Leer la transcripción del video</summary><p>Bienvenidos a CS Travel Group. Construimos una infraestructura logística para hacer posible cada viaje, desde su planificación hasta cada detalle de su operación. Por eso trabajamos con una mirada integral: entender lo que cada cliente necesita y encargarnos de que todo esté conectado. Personas que conocen su operación, conocen a sus clientes y están ahí para responder. Ese es nuestro trabajo: construir la infraestructura para que nuestros clientes puedan concentrarse en lo que realmente importa, mientras nosotros nos encargamos del resto. Conozcan nuestro equipo, nuestro trabajo y todo lo que hacemos detrás de cada viaje. Bienvenidos a CS Travel Group.</p></details>
-  <div class="wrap stack">
-    <a class="stk" href="https://www.cstravelgroup.com/empresas" style="--i:0">
-      <div class="stk-txt"><p class="stk-k">Para empresas</p><h3>Tu área de viajes, sin tener que armarla</h3><p>Cotizamos, reservamos, facturamos y damos soporte a los viajes de tu equipo, sin mínimos y con control del gasto de cada viaje.</p><span class="stk-go">Conoce cómo funciona <i class="arr" aria-hidden="true"></i></span></div>
-      <div class="stk-img"><img src="assets/fotos/perfil-empresas.webp" alt="Dos ejecutivos caminando por el aeropuerto con su equipaje" width="1400" height="1050" loading="lazy"></div>
+    <a class="vf vf-a" href="https://www.cstravelgroup.com/empresas">
+      <h3>Empresas</h3>
+      <p>Cotizamos, reservamos, facturamos y damos soporte a los viajes de tu equipo, sin mínimos y con control del gasto de cada viaje.</p>
+      <span class="vf-go">Conoce cómo funciona <i aria-hidden="true"></i></span>
     </a>
-    <a class="stk" href="https://www.cstravelgroup.com/medicos" style="--i:1">
-      <div class="stk-txt"><p class="stk-k">Para médicos y clínicas</p><h3>La logística de tus pacientes, resuelta</h3><p>Nos encargamos del viaje de tus pacientes y acompañantes, ampliamos tu capacidad de respuesta y te devolvemos el tiempo que le dedicabas a eso.</p><span class="stk-go">Conoce el programa <i class="arr" aria-hidden="true"></i></span></div>
-      <div class="stk-img"><img src="assets/fotos/perfil-medicos.webp" alt="Médico conversando con su paciente en consulta" width="1400" height="1050" loading="lazy"></div>
+    <a class="vf vf-b" href="https://www.cstravelgroup.com/medicos">
+      <h3>Médicos y clínicas</h3>
+      <p>Nos encargamos del viaje de tus pacientes y acompañantes, ampliamos tu capacidad de respuesta y te devolvemos el tiempo que le dedicabas a eso.</p>
+      <span class="vf-go">Conoce el programa <i aria-hidden="true"></i></span>
     </a>
-    <a class="stk" href="https://www.cstravelgroup.com/eventos" style="--i:2">
-      <div class="stk-txt"><p class="stk-k">Para eventos</p><h3>Bodas, conciertos y staff, en un solo plan</h3><p>Viajes de boda para los novios y sus invitados, viajes a conciertos y la logística de viaje del staff de tus eventos.</p><span class="stk-go">Cotiza tu evento <i class="arr" aria-hidden="true"></i></span></div>
-      <div class="stk-img"><img src="assets/fotos/perfil-eventos.webp" alt="Invitados brindando en una celebración de destino" width="1400" height="1050" loading="lazy"></div>
+    <a class="vf vf-c" href="https://www.cstravelgroup.com/eventos">
+      <h3>Eventos</h3>
+      <p>Viajes de boda para los novios y sus invitados, viajes a conciertos y la logística de viaje del staff de tus eventos.</p>
+      <span class="vf-go">Cotiza tu evento <i aria-hidden="true"></i></span>
     </a>
   </div>
+  <details class="transcript"><summary>Leer la transcripción del video</summary><p>Bienvenidos a CS Travel Group. Construimos una infraestructura logística para hacer posible cada viaje, desde su planificación hasta cada detalle de su operación. Por eso trabajamos con una mirada integral: entender lo que cada cliente necesita y encargarnos de que todo esté conectado. Personas que conocen su operación, conocen a sus clientes y están ahí para responder. Ese es nuestro trabajo: construir la infraestructura para que nuestros clientes puedan concentrarse en lo que realmente importa, mientras nosotros nos encargamos del resto. Conozcan nuestro equipo, nuestro trabajo y todo lo que hacemos detrás de cada viaje. Bienvenidos a CS Travel Group.</p></details>
 </section>
 
 <!-- ============================== Quiénes somos (antes “Control total”) -->
@@ -281,6 +303,7 @@
 <section class="dark services" id="servicios">
   <div class="wrap">
     <h2 class="split">Un servicio para cada solicitud,<br>con un solo equipo detrás</h2>
+    <p class="svc-lead reveal">Desde los viajes de tu empresa y de tus pacientes hasta tu boda en destino o tu concierto. Con acompañamiento y las mismas garantías en todos.</p>
     <div class="tabs reveal" role="tablist" aria-label="Servicios">
       <button role="tab" aria-selected="true" data-i="0">Viajes corporativos</button>
       <button role="tab" aria-selected="false" data-i="1">Eventos y wedding trips</button>
@@ -546,13 +569,13 @@
   <div class="talk-box">
     <button class="talk-x" type="button" aria-label="Cerrar" data-close>×</button>
     <h3 id="talk-t">¿Cómo prefieres hablar con nosotros?</h3>
-    <a class="talk-opt main" href="https://wa.me/573146103599?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%E2%80%A6" target="_blank" rel="noopener"><i>💬</i><div><b>Escribir por WhatsApp</b><span>+57 314 610 3599</span></div></a>
-    <a class="talk-opt" href="https://calendar.app.google.com/6rgAgC5TaWLNu6SZ7" target="_blank" rel="noopener"><i>📅</i><div><b>Agendar una llamada</b><span>Elige el día y la hora que prefieras.</span></div></a>
-    <button class="talk-opt" type="button" id="talkMail"><i>✉️</i><div><b>Escribir por correo</b><span>reservas@cstravelgroup.com · toca para copiar</span></div></button>
-    <a class="talk-opt" href="https://www.cstravelgroup.com/contacto"><i>📝</i><div><b>Dejar mis datos</b><span>Nombre y teléfono, y te contactamos.</span></div></a>
+    <a class="talk-opt main" href="https://wa.me/573146103599?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%E2%80%A6" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></i><div><b>Escribir por WhatsApp</b><span>+57 314 610 3599</span></div></a>
+    <a class="talk-opt" href="https://calendar.app.google.com/6rgAgC5TaWLNu6SZ7" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></i><div><b>Agendar una llamada</b><span>Elige el día y la hora que prefieras.</span></div></a>
+    <button class="talk-opt" type="button" id="talkMail"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><div><b>Escribir por correo</b><span>reservas@cstravelgroup.com · toca para copiar</span></div></button>
+    <a class="talk-opt" href="https://www.cstravelgroup.com/contacto"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14M7 16l1-4 8-8 3 3-8 8z"/></svg></i><div><b>Dejar mis datos</b><span>Nombre y teléfono, y te contactamos.</span></div></a>
   </div>
 </div>
-<a class="talk-fab" href="#" data-talk><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Hablemos hoy</a>
-<script src="js/dinamica.js?v=20" defer></script>
+<a class="talk-fab" href="#" data-talk aria-label="Hablemos hoy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Hablemos hoy</span></a>
+<script src="js/dinamica.js?v=22" defer></script>
 </body>
 </html>
