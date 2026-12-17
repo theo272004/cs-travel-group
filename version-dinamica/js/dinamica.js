@@ -101,34 +101,109 @@
     setDelays();
   };
 
-  /* ---------- Servicios: pestañas + carrusel */
-  const track = $('.svc-track'), cards = $$('.svc'), tabs = $$('.tabs button'), desc = $('.svc-desc');
+  /* ---------- Servicios: paneles que se abren (en celular, tarjetas que se deslizan) */
+  const panels = $('.panels'), cards = $$('.pn');
   let cur = 0;
-  const select = (i, scroll = true) => {
+  const select = i => {
     cur = (i + cards.length) % cards.length;
-    cards.forEach((c, k) => c.classList.toggle('on', k === cur));
-    tabs.forEach((t, k) => t.setAttribute('aria-selected', k === cur));
-    desc.style.opacity = 0;
-    setTimeout(() => { desc.textContent = cards[cur].dataset.desc; desc.style.opacity = 1; }, 180);
-    if (scroll) {
-      const pad = parseFloat(getComputedStyle(track).paddingLeft);
-      track.scrollTo({ left: cards[cur].offsetLeft - pad, behavior: reduce ? 'auto' : 'smooth' });
-    }
+    cards.forEach((c, k) => {
+      c.classList.toggle('on', k === cur);
+      $('.pn-open', c).setAttribute('aria-expanded', k === cur);
+    });
+    if (panels.scrollWidth > panels.clientWidth + 4) panels.scrollTo({ left: cards[cur].offsetLeft - cards[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
   };
-  tabs.forEach((t, k) => t.addEventListener('click', () => select(k)));
+  cards.forEach((c, k) => $('.pn-open', c).addEventListener('click', () => select(k)));
   $('.arw.prev').addEventListener('click', () => select(cur - 1));
   $('.arw.next').addEventListener('click', () => select(cur + 1));
-  cards.forEach((c, k) => c.addEventListener('click', e => { if (!e.target.closest('a') && !dragged) select(k); }));
-  let st;
-  track.addEventListener('scroll', () => {
-    clearTimeout(st);
-    st = setTimeout(() => {
-      const pad = parseFloat(getComputedStyle(track).paddingLeft);
-      let best = 0, bd = Infinity;
-      cards.forEach((c, k) => { const d = Math.abs(c.offsetLeft - pad - track.scrollLeft); if (d < bd) { bd = d; best = k; } });
-      if (best !== cur) select(best, false);
-    }, 120);
-  }, { passive: true });
+
+  /* ---------- Garantías: cada compromiso que se lee queda marcado en el voucher */
+  const pacts = $$('.pact-list>li'), marks = $$('.vch li'), vch = $('.vch');
+  const pactIO = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const n = pacts.indexOf(e.target);
+    pacts.forEach((p, k) => p.classList.toggle('on', k === n));
+    marks.forEach((m, k) => m.classList.toggle('ok', k <= n));
+    vch.classList.toggle('done', n === pacts.length - 1);
+  }), { rootMargin: '-42% 0px -42% 0px' });
+  pacts.forEach(p => pactIO.observe(p));
+
+  /* ---------- Ruta de una solicitud: líneas medidas sobre las piezas, se dibujan por tramos y luego un punto las recorre */
+  const route = $('.route');
+  if (route) {
+    const svg = $('.rt-lines', route), NS = 'http://www.w3.org/2000/svg';
+    const ins = $$('.rt-in span', route), li = $$('.rs', route), tiles = $$('.rt-tile', route), mids = $$('.rs-4 .rt-chips span', route);
+    const t = [tiles[0], tiles[1], tiles[2]], last = tiles[3], cap = n => $('.rc', li[n]);
+    const box = el => { let x = 0, y = 0, e = el; while (e && e !== route) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { x, y, w: el.offsetWidth, h: el.offsetHeight }; };
+    const elbow = (a, b, vert) => {
+      const A = box(a), B = box(b), R = 16;
+      let p = vert ? [A.y + A.h, A.x + A.w / 2, B.y, B.x + B.w / 2] : [A.x + A.w, A.y + A.h / 2, B.x, B.y + B.h / 2];
+      const [m1, c1, m2, c2] = p, mid = (m1 + m2) / 2, d = Math.abs(c2 - c1), r = Math.min(R, d / 2, Math.abs(m2 - m1) / 2), s = Math.sign(c2 - c1), xy = (m, c) => vert ? `${c} ${m}` : `${m} ${c}`;
+      return d < 1 ? `M${xy(m1, c1)}L${xy(m2, c1)}` : `M${xy(m1, c1)}L${xy(mid - r, c1)}Q${xy(mid, c1)} ${xy(mid, c1 + s * r)}L${xy(mid, c2 - s * r)}Q${xy(mid, c2)} ${xy(mid + r, c2)}L${xy(m2, c2)}`;
+    };
+    let running = [], built = false, seen = false;
+    const N = 5, TOTAL = 7000;
+    const draw = () => {
+      const vert = innerWidth < 1100;
+      const links = vert
+        ? [...ins.map(c => [c, t[0], 0]), [cap(0), t[1], 1], [cap(1), t[2], 2], [cap(2), $('.rn', li[3]), 3], ...mids.map(c => [cap(3), c, 3]), ...mids.map(c => [c, last, 4])]
+        : [...ins.map(c => [c, t[0], 0]), [t[0], t[1], 1], [t[1], t[2], 2], ...mids.map(c => [t[2], c, 3]), ...mids.map(c => [c, last, 4])];
+      running.forEach(a => a.cancel()); running = [];
+      svg.replaceChildren();
+      svg.setAttribute('viewBox', `0 0 ${route.offsetWidth} ${route.offsetHeight}`);
+      const add = (tag, cls, at) => { const e = document.createElementNS(NS, tag); e.setAttribute('class', cls); for (const k in at) e.setAttribute(k, at[k]); svg.append(e); return e; };
+      const ds = links.map(([a, b, s]) => [elbow(a, b, vert), s]);
+      ds.forEach(([d]) => add('path', 'rb', { d }));
+      ds.forEach(([d, s]) => add('path', 'rl', { d, pathLength: 1, 'data-k': s }));
+      if (!reduce) ds.forEach(([d, s]) => {
+        const c = add('circle', 'rd', { r: 5 }); c.style.offsetPath = `path("${d}")`;
+        const a = s / N, b = (s + .62) / N;
+        running.push(c.animate([
+          { offset: 0, offsetDistance: '0%', opacity: 0 }, { offset: a, offsetDistance: '0%', opacity: 0, easing: 'cubic-bezier(.45,0,.3,1)' },
+          { offset: a + .012, offsetDistance: '4%', opacity: 1, easing: 'cubic-bezier(.45,0,.3,1)' }, { offset: b, offsetDistance: '100%', opacity: 1 }, { offset: Math.min(b + .012, 1), offsetDistance: '100%', opacity: 0 }, { offset: 1, offsetDistance: '100%', opacity: 0 }
+        ], { duration: TOTAL, iterations: Infinity }));
+      });
+      // cada pieza recibe el punto con un pulso
+      if (!reduce) [[t[0]], [t[1]], [t[2]], mids, [last]].forEach((els, s) => els.forEach(el => {
+        const b = (s + .62) / N;
+        running.push(el.animate([{ offset: 0, scale: '1' }, { offset: b, scale: '1' }, { offset: b + .025, scale: '1.035' }, { offset: Math.min(b + .07, 1), scale: '1' }, { offset: 1, scale: '1' }], { duration: TOTAL, iterations: Infinity, easing: 'ease-in-out' }));
+      }));
+      running.forEach(a => a.pause());
+      light(built ? N : 0);
+      if (built && seen) running.forEach(a => a.play());
+    };
+    const light = n => {
+      $$('.rl', svg).forEach(p => p.classList.toggle('on', +p.dataset.k < n));
+      li.forEach((x, k) => x.classList.toggle('on', k < n));
+    };
+    const build = async () => {
+      for (let n = 1; n <= N; n++) {
+        $$(`.rl[data-k="${n - 1}"]`, svg).forEach(p => p.classList.add('on'));
+        await new Promise(r => setTimeout(r, 430));
+        li[n - 1].classList.add('on');
+        await new Promise(r => setTimeout(r, 330));
+      }
+      built = true; light(N);
+      setTimeout(() => { if (seen) running.forEach(a => a.play()); }, 700);
+    };
+    let started = false;
+    if (reduce) built = true;
+    draw();
+    document.fonts?.ready.then(draw);
+    let rz, lastW = innerWidth; addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rz); rz = setTimeout(draw, 150); });
+    new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting;
+      if (seen && !started && !reduce) { started = true; build(); }
+      else if (built) running.forEach(a => seen ? a.play() : a.pause());
+    }, { rootMargin: '-25% 0px -25% 0px' }).observe(route);
+  }
+
+  /* ---------- Entradas con recorte y luz que sigue al mouse en los testimonios */
+  const clipIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); clipIO.unobserve(e.target); } }), { threshold: .25 });
+  $$('.clip-in').forEach(el => clipIO.observe(el));
+  $$('.vcard').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
+  }));
 
   /* ---------- Arrastrar con el mouse en los carruseles */
   let dragged = false;
@@ -144,15 +219,22 @@
     el.addEventListener('click', e => { if (dragged) { e.preventDefault(); e.stopPropagation(); } }, true);
     el.addEventListener('dragstart', e => e.preventDefault());
   };
-  dragScroll(track); dragScroll($('.vtrack'));
+  dragScroll($('.vtrack'));
 
   /* ---------- Video de bienvenida */
-  const vFrame = $('.video-frame'), vEl = $('.video-el'), vBtn = $('.video-play');
+  const vFrame = $('.video-frame'), vEl = $('.video-el'), vBtn = $('.video-play'), vStage = $('.video-stage');
+  // al reproducir, las tarjetas se echan a los lados; al pausar vuelven, con el botón amarillo
+  const vPlaying = on => { vEl.controls = on; vFrame.classList.toggle('playing', on); vStage.classList.toggle('is-playing', on); };
   vBtn.addEventListener('click', () => {
-    vEl.controls = true; vEl.preload = 'auto';
-    vEl.play().then(() => vFrame.classList.add('playing')).catch(() => { vFrame.classList.add('playing'); });
+    vEl.preload = 'auto';
+    vEl.play().catch(() => {});
   });
-  vEl.addEventListener('ended', () => { vFrame.classList.remove('playing'); vEl.controls = false; vEl.load(); });
+  vEl.addEventListener('play', () => vPlaying(true));
+  // al mover la barra de tiempo el navegador también avisa una pausa: solo cuenta si sigue pausado
+  vEl.addEventListener('pause', () => setTimeout(() => { if (vEl.paused && !vEl.seeking) vPlaying(false); }, 120));
+  vEl.addEventListener('ended', () => { vPlaying(false); vEl.load(); });
+  // las tarjetas salen del video la primera vez que se ve
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { vStage.classList.add('seen'); o.disconnect(); } }), { threshold: .35 }).observe(vFrame);
   // pausa si sale de la pantalla
   new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && !vEl.paused) vEl.pause(); }), { threshold: .15 }).observe(vFrame);
 
@@ -160,7 +242,10 @@
 
   /* ---------- Bucle de scroll */
   const explode = $('.explode'), stage = $('.explode-stage'), heroCopy = $('.hero-copy');
-  const flowMap = $('.flow-map'), steps = $$('.steps li');
+  // lo que depende del scroll persigue su destino en vez de saltar con cada giro de la rueda
+  const soft = {};
+  const chase = (k, v) => { const a = k in soft ? soft[k] : v, n = a + (v - a) * .16; soft[k] = Math.abs(v - n) < .0004 ? v : n; if (soft[k] !== v) onScroll(); return soft[k]; };
+  const pars = $$('.about-ph, .voices-bg');
   const bar = $('.progress'), heroTop = $('.hero-top');
 
   const prog = (el, start = 0, extra = 0) => {
@@ -175,11 +260,11 @@
     // Primero todas las lecturas de layout, después todas las escrituras.
     const y = scrollY, vh = innerHeight, narrow = innerWidth < 800;
     const maxY = document.documentElement.scrollHeight - vh;
-    const pe = prog(explode);
+    const peNow = prog(explode), pe = reduce ? peNow : chase('pe', peNow);
     // menú transparente mientras está encima de la foto de la portada
     const overPhoto = !!heroTop && heroTop.getBoundingClientRect().bottom > 80;
     const rv = vFrame.getBoundingClientRect();
-    const rf = flowMap ? flowMap.getBoundingClientRect() : null;
+    const drift = pars.map(b => [b, b.getBoundingClientRect()]);
 
     bar.style.setProperty('--sp', (y / maxY).toFixed(4));
     nav.classList.toggle('scrolled', y > 10);
@@ -198,17 +283,15 @@
     stage.style.setProperty('--e', (pz < .5 ? 4 * pz * pz * pz : 1 - Math.pow(-2 * pz + 2, 3) / 2).toFixed(4));
     heroCopy.classList.toggle('off', pz > .42);
     const pd = clamp((pe - Z) / (1 - Z));
+    // la galería se disuelve abajo en el blanco de la sección que sigue
+    stage.style.setProperty('--fade', clamp(pd * 1.8).toFixed(3));
     grid.style.setProperty('--dy', (-driftMax * (pd < .5 ? 2 * pd * pd : 1 - Math.pow(-2 * pd + 2, 2) / 2)).toFixed(1) + 'px');
+
+    // dos fotos se mueven apenas dentro de su marco
+    drift.forEach(([box, r], n) => box.style.setProperty('--par', chase('par' + n, clamp((vh - r.top) / (vh + r.height))).toFixed(4)));
 
     // el video crece al entrar
     vFrame.style.setProperty('--vs', clamp((vh - rv.top) / (vh * .75)).toFixed(4));
-
-    // flujo
-    if (rf) {
-      const fl = clamp((vh * .85 - rf.top) / (vh * .5));
-      flowMap.style.setProperty('--fl', fl.toFixed(4));
-      steps.forEach((s, k) => s.classList.toggle('on', fl >= k / (steps.length - 1) - .02 || narrow && rf.top < vh * .8));
-    }
   };
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   addEventListener('scroll', onScroll, { passive: true });
