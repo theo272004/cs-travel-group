@@ -31,80 +31,12 @@
   see($$('.reveal,.split,.clip-in'), 'in', { threshold: .15, rootMargin: '0px 0px -5% 0px' });
   see($$('[data-on]'), 'on', { threshold: .35 });
   requestAnimationFrame(() => $('.ph .split')?.classList.add('in'));
-  // listas cuyos dibujos se arman uno tras otro (en celular, cada uno al llegar a él)
-  $$('[data-fila]').forEach(ul => {
-    if (innerWidth <= 800) { see([...ul.children], 'on', { threshold: .5 }); return; }
-    new IntersectionObserver(([e], o) => {
-      if (!e.isIntersecting) return; o.disconnect();
-      [...ul.children].forEach((li, i) => setTimeout(() => li.classList.add('on'), reduce ? 0 : i * 420));
-    }, { threshold: .3 }).observe(ul);
-  });
-
   /* ---------- Menú */
   const nav = $('#nav'), burger = $('.burger'), dark = $('[data-oscura]');
   burger.addEventListener('click', () => burger.setAttribute('aria-expanded', nav.classList.toggle('open')));
   $$('.nav-links a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); }));
 
-  /* ---------- Conectores medidos sobre las piezas: se dibujan una vez, por tramos.
-     links() devuelve [desde, hasta, tramo, vertical, clase] */
-  const wires = ({ root, links, light, N, step = 700 }) => {
-    const svg = $('.rt-lines', root), NS = 'http://www.w3.org/2000/svg';
-    const box = el => { let x = 0, y = 0, e = el; while (e && e !== root) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { x, y, w: el.offsetWidth, h: el.offsetHeight }; };
-    const elbow = (a, b, vert) => {
-      const A = box(a), B = box(b), back = !vert && B.x < A.x;
-      const [m1, c1, m2, c2] = vert ? [A.y + A.h, A.x + A.w / 2, B.y, B.x + B.w / 2] : [back ? A.x : A.x + A.w, A.y + A.h / 2, back ? B.x + B.w : B.x, B.y + B.h / 2];
-      const mid = (m1 + m2) / 2, d = Math.abs(c2 - c1), u = Math.sign(m2 - m1), s = Math.sign(c2 - c1);
-      const r = Math.min(16, d / 2, Math.abs(mid - m1)), xy = (m, c) => vert ? `${c} ${m}` : `${m} ${c}`;
-      return d < 8 ? `M${xy(m1, c2)}L${xy(m2, c2)}` : `M${xy(m1, c1)}L${xy(mid - u * r, c1)}Q${xy(mid, c1)} ${xy(mid, c1 + s * r)}L${xy(mid, c2 - s * r)}Q${xy(mid, c2)} ${xy(mid + u * r, c2)}L${xy(m2, c2)}`;
-    };
-    let at = reduce ? N : 0, started = reduce;
-    const lit = () => $$('.rl', svg).forEach(p => p.classList.toggle('on', +p.dataset.k < at));
-    const draw = () => {
-      svg.replaceChildren(); svg.setAttribute('viewBox', `0 0 ${root.offsetWidth} ${root.offsetHeight}`);
-      const add = (cls, d, k) => { const e = document.createElementNS(NS, 'path'); e.setAttribute('class', cls); e.setAttribute('d', d); if (k !== undefined) { e.setAttribute('pathLength', 1); e.dataset.k = k; } svg.append(e); };
-      const ds = links().map(([a, b, k, v, c = '']) => [elbow(a, b, v), k, c]);
-      ds.forEach(([d]) => add('rb', d)); ds.forEach(([d, k, c]) => add('rl ' + c, d, k)); lit();
-    };
-    draw(); light(at);
-    document.fonts?.ready.then(draw);
-    let size = '';
-    new ResizeObserver(() => { const s = root.offsetWidth + 'x' + root.offsetHeight; if (s !== size) { size = s; draw(); } }).observe(root);
-    new IntersectionObserver(async ([e]) => {
-      if (!e.isIntersecting || started) return; started = true;
-      for (let n = 1; n <= N; n++) { at = n; lit(); await new Promise(r => setTimeout(r, step * .55)); light(n); await new Promise(r => setTimeout(r, step * .45)); }
-    }, { threshold: .3 }).observe(root);
-  };
-
-  // Empresas: el organigrama se completa con el área de viajes
-  const org = $('.org');
-  if (org) {
-    const top = $('.uno .org-n', org), areas = $$('.org-f:not(.uno) .org-n', org), hole = $('.org-v', org), kids = $$('.org-s', org);
-    wires({
-      root: org, N: 3, step: 900,
-      links: () => [...areas.map(a => [top, a, 0, true]), [top, hole, 1, true, 'ya'], ...kids.map(k => [hole, k, 2, true, 'ya'])],
-      light: n => { top.classList.add('on'); areas.forEach(a => a.classList.toggle('on', n > 0)); hole.classList.toggle('on', n > 1); kids.forEach(k => k.classList.toggle('on', n > 2)); }
-    });
-  }
-  // Eventos: desde cada ciudad, todos llegan
-  const conv = $('.conv');
-  if (conv) {
-    const inv = $('.inv', conv), from = $$('.conv-c>div', conv), num = $('.inv-n', conv), bar = $('.inv-b', conv);
-    const all = from.map(f => +f.dataset.v), total = all.reduce((a, b) => a + b, 0);
-    let shown = 0, raf = 0;
-    wires({
-      root: conv, N: from.length, step: 620,
-      links: () => from.map((f, k) => innerWidth > 800 ? [f, inv, k, false] : k < 3 ? [f, inv, k, true] : [inv, f, k, true]),
-      light: n => {
-        from.forEach((f, k) => f.classList.toggle('on', k < n));
-        const to = all.slice(0, n).reduce((a, b) => a + b, 0), a = shown, t0 = performance.now();
-        bar.style.setProperty('--b', to / total); cancelAnimationFrame(raf); shown = to;
-        const tick = t => { const p = reduce ? 1 : clamp((t - t0) / 420); num.textContent = Math.round(a + (to - a) * p); if (p < 1) raf = requestAnimationFrame(tick); };
-        tick(t0);
-      }
-    });
-  }
-
-  /* ---------- Pestañas: dos soluciones (Empresas), líneas y planes (Eventos) */
+  /* ---------- Pestañas: dos soluciones (Empresas) y listas que se abren con su foto */
   const duo = $('.duo-t');
   if (duo) {
     const tabs = $$('button', duo), pans = $$('.duo-p');
@@ -112,22 +44,13 @@
       tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
       pans.forEach((p, k) => {
         p.classList.toggle('ve', k === i);
-        const li = $$('.st4>li', p); li.forEach(x => x.classList.remove('on'));
-        if (k === i) li.forEach((x, n) => setTimeout(() => { if (p.classList.contains('ve')) x.classList.add('on'); }, reduce ? 0 : 120 + n * 380));
       });
     };
     tabs.forEach((t, i) => {
       t.addEventListener('click', () => go(i));
       t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = (i + 1) % 2; go(n); tabs[n].focus(); } });
     });
-    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); go(tabs.findIndex(t => t.getAttribute('aria-selected') === 'true')); } }, { threshold: .15 }).observe($('.duo'));
   }
-  const doors = $$('.puertas li');
-  doors.forEach(d => {
-    const open = () => doors.forEach(x => { x.classList.toggle('ab', x === d); $('button', x).setAttribute('aria-expanded', x === d); });
-    $('button', d).addEventListener('click', open);
-    if (matchMedia('(hover:hover)').matches) d.addEventListener('mouseenter', () => { if (innerWidth > 800) open(); });
-  });
   const plans = $$('.plan-i'), views = $$('.plan-v>div');
   if (plans.length) {
     const type = $('#evf select[name=tipo]');
@@ -136,8 +59,7 @@
       views.forEach((v, k) => v.classList.toggle('on', k === i));
     };
     // el plan que eliges queda puesto en el formulario de la portada
-    plans.forEach((p, i) => $('button', p).addEventListener('click', () => { go(i); type.selectedIndex = i; }));
-    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); go(plans.findIndex(p => p.classList.contains('ab'))); } }, { threshold: .35 }).observe($('.plan-v'));
+    plans.forEach((p, i) => $('button', p).addEventListener('click', () => { go(i); if (type) type.selectedIndex = i; }));
   }
 
   /* ---------- Calculadora de retorno (Empresas)
@@ -175,33 +97,21 @@
     });
   }
 
-  /* ---------- Itinerario de la portada de Médicos */
-  $$('.med-i li').forEach((li, i) => setTimeout(() => li.classList.add('on'), reduce ? 0 : 1000 + i * 650));
-
-  /* ---------- Scroll: barra, menú, camino del paciente y piezas que crecen */
-  const bar = $('.progress'), hilo = $('.hilo'), grow = $$('[data-grow]'), now = new Map();
-  const line = hilo && $('.h1', hilo), dot = hilo && $('.hilo-p', hilo), stops = hilo ? $$('.hilo-l li', hilo) : [], pts = hilo ? $$('.hp', hilo) : [];
-  const len = line ? line.getTotalLength() : 0;
+  /* ---------- Scroll: barra, menú y piezas que crecen */
+  const bar = $('.progress'), grow = $$('[data-grow]'), now = new Map();
   let busy = false;
   const frame = () => {
     busy = false; let more = false;
-    const vh = innerHeight, small = innerWidth <= 800;
+    const vh = innerHeight;
     const soft = (k, to, f) => { const a = now.get(k) ?? to, v = Math.abs(to - a) < .0008 ? to : a + (to - a) * f; now.set(k, v); if (v !== to) more = true; return v; };
     const over = !!dark && dark.getBoundingClientRect().bottom > 80;
     const goals = reduce ? [] : grow.map(el => {
       const top = el.matches('.final-in') ? el.parentElement.getBoundingClientRect().top + el.offsetTop : el.getBoundingClientRect().top;
       return [el, 1 - Math.pow(1 - clamp((vh - top) / (vh * (parseFloat(el.dataset.grow) || .8))), 1.5)];
     });
-    const hr = hilo && (small ? $('.hilo-l', hilo) : hilo).getBoundingClientRect(), lb = line && line.ownerSVGElement.getBoundingClientRect();
     bar.style.setProperty('--sp', (scrollY / Math.max(1, document.documentElement.scrollHeight - vh)).toFixed(4));
     nav.classList.toggle('scrolled', scrollY > 10); nav.classList.toggle('on-photo', over);
     goals.forEach(([el, to]) => el.style.setProperty('--g', soft(el, to, .13).toFixed(4)));
-    if (hilo) {
-      const p = soft('hilo', reduce ? 1 : small ? clamp((vh * .72 - hr.top) / hr.height) : clamp((vh * .3 - hr.top) / (hr.height - vh * .85)), .14);
-      hilo.style.setProperty('--p', p.toFixed(4));
-      if (!small && !reduce) { const q = line.getPointAtLength(p * len); dot.style.transform = `translate(${q.x * lb.width / 1200}px,${q.y * lb.height / 150}px)`; }
-      [stops, pts].forEach(l => l.forEach((s, i) => s.classList.toggle('on', p >= (i + (small ? .3 : .45)) / 6)));
-    }
     if (more) ask();
   };
   const ask = () => { if (!busy) { busy = true; requestAnimationFrame(frame); } };
