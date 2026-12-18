@@ -51,12 +51,13 @@
       t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = (i + 1) % 2; go(n); tabs[n].focus(); } });
     });
   }
-  const plans = $$('.plan-i'), views = $$('.plan-v>div');
+  const plans = $$('.plan-i'), views = $$('.plan-v:not(.mapa)>div'), mapa = $('.mapa');
   if (plans.length) {
     const type = $('#evf select[name=tipo]');
     const go = i => {
       plans.forEach((p, k) => { p.classList.toggle('ab', k === i); $('button', p).setAttribute('aria-expanded', k === i); });
       views.forEach((v, k) => v.classList.toggle('on', k === i));
+      if (mapa) { mapa.dataset.paso = i; $$('.mapa-q span', mapa).forEach((s, k) => s.classList.toggle('on', k === i)); }
     };
     // el plan que eliges queda puesto en el formulario de la portada
     plans.forEach((p, i) => $('button', p).addEventListener('click', () => { go(i); if (type) type.selectedIndex = i; }));

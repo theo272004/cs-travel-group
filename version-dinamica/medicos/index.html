@@ -13,7 +13,7 @@
 <script>document.documentElement.dataset.paleta="sitio"</script>
 <link rel="stylesheet" href="../css/dinamica.css?v=44">
 <link rel="stylesheet" href="../css/sistema.css?v=22">
-<link rel="stylesheet" href="../css/paginas.css?v=1">
+<link rel="stylesheet" href="../css/paginas.css?v=3">
 </head>
 <body>
 
@@ -56,7 +56,7 @@
       <p class="lead">Somos el área de viajes de tu consulta. Coordinamos vuelos, hospedaje, traslados y asistencia de tus pacientes nacionales e internacionales, bajo tu marca. Tú ganas tiempo, tu servicio se vuelve más completo y tu consulta recibe un retorno.</p>
       <div class="acts"><a class="btn btn-y" href="https://calendar.app.google/6rgAgC5TaWLNu6SZ7" target="_blank" rel="noopener">Agendar una llamada de 20 minutos <i class="arr"></i></a><a class="btn btn-glass" href="https://wa.me/573146103599?text=Hola%2C%20soy%20m%C3%A9dico%20y%20quiero%20informaci%C3%B3n%20sobre%20el%20Programa%20de%20M%C3%A9dicos%20Aliados." target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
     </div>
-    <div class="ph-cel"><img src="../assets/mockups/cel-medicos.webp" alt="Portal de CS Travel Group en el celular: el viaje de un paciente en gestión y la lista de casos" width="1100" height="2216"></div>
+    <div class="ph-cel"><img src="../assets/mockups/formula-medicos.webp" alt="Una tabla médica con la fórmula de viaje del paciente: vuelos, hotel, traslados y asistencia, junto a un fonendoscopio" width="1600" height="1200"></div>
   </div>
 </section>
 
@@ -77,7 +77,7 @@
 <!-- ============================== El camino del paciente -->
 <section class="pg-sec gris" id="servicio" aria-labelledby="hil-t">
   <div class="wrap"><div class="pg-head"><h2 id="hil-t" class="split">De su casa a tu consulta, y de vuelta</h2><p class="lead2">Ofrécele a tus pacientes un servicio completo. Tu consulta se percibe más completa y más confiable.</p></div>
-  <div class="plan">
+  <div class="plan con-mapa">
     <div><div class="plan-l"><div class="plan-i ab"><h3><button type="button" aria-expanded="true">Antes de salir</button></h3><div class="plan-d"><div><p>Coordinación antes, durante y después del viaje.</p></div></div></div>
         <div class="plan-i"><h3><button type="button" aria-expanded="false">Su vuelo</button></h3><div class="plan-d"><div><p>Vuelos nacionales e internacionales.</p></div></div></div>
         <div class="plan-i"><h3><button type="button" aria-expanded="false">Su traslado</button></h3><div class="plan-d"><div><p>Entre el aeropuerto, el hotel y la clínica.</p></div></div></div>
@@ -85,15 +85,21 @@
         <div class="plan-i"><h3><button type="button" aria-expanded="false">Tu consulta</button></h3><div class="plan-d"><div><p>Tú te concentras únicamente en atender a tu paciente.</p></div></div></div>
         <div class="plan-i"><h3><button type="button" aria-expanded="false">Su regreso</button></h3><div class="plan-d"><div><p>Acompañamiento durante el viaje, hasta que vuelve a casa.</p></div></div></div>
         </div></div>
-    <div class="plan-v" aria-hidden="true"><div class=" on"><img src="../assets/mockups/mano-caso.webp" alt="" loading="lazy"></div><div class=""><img src="../../copia-sin-publicar/assets/images/optimized/section-airport-checkin.webp" alt="" loading="lazy"></div><div class=""><img src="../../copia-sin-publicar/assets/images/carrusel-medico.webp" alt="" loading="lazy"></div><div class=""><img src="../assets/fotos/perfil-empresas.webp" alt="" loading="lazy"></div><div class=""><img src="../../copia-sin-publicar/assets/images/specialty_plastic.webp" alt="" loading="lazy"></div><div class=""><img src="../../fotos-equipo/equipo-20.webp" alt="" loading="lazy"></div></div>
-  </div></div>
+    <figure class="plan-v mapa" data-paso="0"><div class="mapa-f"><img class="mapa-b" src="../assets/mockups/mapa-barranquilla.webp" width="1400" height="1580" alt="Un viajero de pie sobre el mapa de Barranquilla, con su maleta y el portal de CS Travel Group en el celular" loading="lazy">
+<svg viewBox="0 70 1790 2020" aria-hidden="true"><path class="r0" d="M1080 1309L1084 1309L1088 1241L1087 1212L1027 1063L1021 1046L1021 1032L1014 1020L984 918L984 909L1009 841L963 820L994 715L966 707L968 695L967 683L954 682L955 661L955 661L954 682L937 666L895 647L876 622L838 609L803 594L797 588L792 579L772 567L750 559L738 553L726 552L725 553L732 553"/><path class="r1" pathLength="1" d="M1080 1309L1084 1309L1088 1241L1087 1212L1027 1063L1021 1046L1021 1032L1014 1020L984 918L984 909L1009 841L963 820L994 715L966 707L968 695L967 683L954 682L955 661"/><path class="r2" pathLength="1" d="M955 661L954 682L937 666L895 647L876 622L838 609L803 594L797 588L792 579L772 567L750 559L738 553L726 552L725 553L732 553"/></svg>
+<p class="mapa-q" aria-hidden="true"><span class="on">Todo coordinado antes de salir</span><span>Aeropuerto Ernesto Cortissoz</span><span>Del aeropuerto al hotel</span><span>Un hotel cerca de tu clínica</span><span>Tu consulta</span><span>De vuelta al aeropuerto</span></p>
+<i class="pin" data-p="1" style="--x:60.34%;--y:61.34%"></i><i class="pin" data-p="2" style="--x:53.35%;--y:29.26%"></i><i class="pin" data-p="3" style="--x:40.89%;--y:23.91%"></i>
+<div class="par" data-p="1" style="--x:41%;--y:57.4%" aria-hidden="true"><img src="../assets/mockups/parada-aeropuerto.webp" alt="" loading="lazy"><b>1</b><span>Aeropuerto</span></div>
+<div class="par" data-p="2" style="--x:66%;--y:17.4%" aria-hidden="true"><img src="../assets/mockups/parada-hotel.webp" alt="" loading="lazy"><b>2</b><span>Su hotel</span></div>
+<div class="par" data-p="3" style="--x:15.5%;--y:17.4%" aria-hidden="true"><img src="../assets/mockups/parada-consulta.webp" alt="" loading="lazy"><b>3</b><span>Tu consulta</span></div></div>
+<figcaption>Recorrido de ejemplo. Mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Fotos editadas: <a href="https://commons.wikimedia.org/wiki/File:Fachada_Aeropuerto.jpg" target="_blank" rel="noopener">XJuanJCG</a> (CC&nbsp;BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Hotel_El_Prado_Barranquilla-5.jpg" target="_blank" rel="noopener">Jdvillalobos</a> (CC&nbsp;BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Barranquiilla.jpg" target="_blank" rel="noopener">Steelplug</a> (CC&nbsp;BY-SA 3.0).</figcaption></figure> </div></div>
 </section>
 
 <!-- ============================== Cómo funciona el programa -->
 <section class="pg-sec" id="como" aria-labelledby="com-t">
   <div class="wrap">
     <div class="pg-head"><h2 id="com-t" class="split">Así funciona el Programa de Médicos Aliados</h2></div>
-    <div class="guia"><figure><img src="../assets/mockups/portatil-medicos.webp" alt="Los casos de los pacientes en el portal, abierto en un portátil" loading="lazy"></figure><ol><li><h3>Lo mencionas en tu consulta</h3><p>Le comentas a tu paciente que, además del tratamiento, nuestro equipo puede coordinar su viaje. Basta con mencionarlo en la misma consulta de siempre.</p></li><li><h3>Nos pides la cotización</h3><p>Nos compartes ciudad de origen, fechas tentativas, acompañantes y nivel de apoyo, y te enviamos la cotización en máximo 24 horas, lista para presentar a tu paciente.</p></li><li><h3>Nosotros nos encargamos</h3><p>Si tu paciente decide viajar con nosotros, organizamos vuelos, hospedaje y traslados, y resolvemos cualquier imprevisto durante el viaje, de principio a fin.</p></li></ol></div>
+    <div class="guia"><figure><img src="../assets/mockups/carpetas-medicos.webp" alt="Un archivador con tres carpetas: lo mencionas, lo cotizamos y lo resolvemos, junto a un reloj que dice 24 horas máximo" width="1600" height="1200" loading="lazy"></figure><ol><li><h3>Lo mencionas en tu consulta</h3><p>Le comentas a tu paciente que, además del tratamiento, nuestro equipo puede coordinar su viaje. Basta con mencionarlo en la misma consulta de siempre.</p></li><li><h3>Nos pides la cotización</h3><p>Nos compartes ciudad de origen, fechas tentativas, acompañantes y nivel de apoyo, y te enviamos la cotización en máximo 24 horas, lista para presentar a tu paciente.</p></li><li><h3>Nosotros nos encargamos</h3><p>Si tu paciente decide viajar con nosotros, organizamos vuelos, hospedaje y traslados, y resolvemos cualquier imprevisto durante el viaje, de principio a fin.</p></li></ol></div>
     <div class="pie-acts"><a class="btn btn-y" href="https://wa.me/573146103599?text=Hola%2C%20quiero%20cotizar%20el%20viaje%20de%20un%20paciente." target="_blank" rel="noopener">Pedir una cotización <i class="arr"></i></a></div>
   </div>
 </section>
@@ -141,7 +147,7 @@
 <section class="pg-sec" id="paciente" aria-labelledby="pac-t">
   <div class="wrap">
     <div class="pg-head center" style="text-align:center"><h2 id="pac-t" class="split">Para tu paciente, el viaje cuenta tanto como el tratamiento</h2><p class="lead2">Tu paciente no solo piensa en su tratamiento. Está por viajar a una ciudad que no conoce bien, muchas veces lejos de casa, para ponerse en tus manos. Esa mezcla de ilusión y nervios también hace parte de su decisión.</p></div>
-    <ul class="chats"><li class="reveal"><div class="chat-m"><img src="../assets/mockups/chat-1.webp" alt="" loading="lazy"></div><h3>¿Y si llego y estoy solo?</h3><p>No está solo. Nuestro equipo coordina su llegada y sus traslados, y está pendiente de él durante todo el viaje.</p></li><li class="reveal"><div class="chat-m"><img src="../assets/mockups/chat-2.webp" alt="" loading="lazy"></div><h3>¿Cómo me muevo en una ciudad que no conozco?</h3><p>Su vuelo, su hospedaje cerca de tu consulta y cada traslado quedan coordinados. Lo único que tiene que hacer es concentrarse en su tratamiento.</p></li><li class="reveal"><div class="chat-m"><img src="../assets/mockups/chat-3.webp" alt="" loading="lazy"></div><h3>¿Estoy tomando la decisión correcta?</h3><p>Cuando todo el viaje está resuelto desde el primer contacto, llega tranquilo y con la seguridad de haber elegido bien.</p></li></ul>
+    <ul class="chats"><li class="reveal"><div class="chat-m c1"><p class="gl q">¿Y si llego y estoy solo?</p><p class="gl r">No vas a estar solo. Te recibimos a tu llegada y coordinamos tus traslados.</p><img src="../assets/mockups/chat-llegada.webp" alt="" width="1200" height="900" loading="lazy"></div><h3>¿Y si llego y estoy solo?</h3><p>No está solo. Nuestro equipo coordina su llegada y sus traslados, y está pendiente de él durante todo el viaje.</p></li><li class="reveal"><div class="chat-m c2"><p class="gl q">No conozco la ciudad. ¿Cómo me muevo?</p><p class="gl r">Tu hotel queda cerca de la consulta y cada traslado ya está coordinado.</p><img src="../assets/mockups/chat-mapa.webp" alt="" width="1200" height="900" loading="lazy"></div><h3>¿Cómo me muevo en una ciudad que no conozco?</h3><p>Su vuelo, su hospedaje cerca de tu consulta y cada traslado quedan coordinados. Lo único que tiene que hacer es concentrarse en su tratamiento.</p></li><li class="reveal"><div class="chat-m c3"><p class="gl q">¿Será que estoy tomando la decisión correcta?</p><p class="gl r">Todo tu viaje queda resuelto antes de salir. Aquí tienes el plan completo.</p><img src="../assets/mockups/chat-pasaporte.webp" alt="" width="1200" height="900" loading="lazy"></div><h3>¿Estoy tomando la decisión correcta?</h3><p>Cuando todo el viaje está resuelto desde el primer contacto, llega tranquilo y con la seguridad de haber elegido bien.</p></li></ul>
     <p class="ejm">Conversaciones ilustrativas.</p>
     <p class="cels-f reveal">Cuando tú le resuelves todo eso, tu paciente llega tranquilo, confiado y agradecido. Y esa tranquilidad queda asociada a ti.</p>
   </div>
@@ -215,6 +221,6 @@
   </div>
 </div>
 <a class="talk-fab" href="#" data-talk aria-label="Hablemos hoy"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.500c7 0 12.500 4.600 12.500 10.500S23 25.500 16 25.500c-1.300 0-2.600-.2-3.800-.5L6 28.300l1.300-5.600C5 20.700 3.500 18 3.500 15 3.500 9.100 9 4.500 16 4.500z"/><circle cx="10.500" cy="15" r="1.900"/><circle cx="16" cy="15" r="1.900"/><circle cx="21.500" cy="15" r="1.900"/></svg><span>Hablemos hoy</span></a>
-<script src="../js/paginas.js?v=1" defer></script>
+<script src="../js/paginas.js?v=3" defer></script>
 </body>
 </html>
