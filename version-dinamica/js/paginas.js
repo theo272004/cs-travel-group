@@ -159,6 +159,86 @@
     });
   }
 
+  /* ---------- El carné que se coge (Empresas): cinta = cuerda de puntos, carné = péndulo rígido.
+     Todo se mide sobre el dibujo de 900 × 1650: el giro está en la argolla (399, 116) y el borde de abajo en 1601. */
+  const conv = $('#convenio'), hueco = $('.cnv-c');
+  if (conv && hueco) {
+    const capa = document.createElement('div'), lz = document.createElement('canvas'), pz = document.createElement('div'), cx = lz.getContext('2d');
+    const foto = new Image(), cinta = new Image(); foto.src = '../assets/mockups/carne-solo.webp'; cinta.src = '../assets/mockups/carne-cinta.webp'; foto.alt = ''; foto.draggable = false;
+    capa.className = 'cuelga'; capa.style.position = 'absolute'; capa.setAttribute('aria-hidden', 'true'); pz.append(foto); capa.append(pz, lz); lz.style.pointerEvents = 'none';
+    const N = 9, DT = 1 / 120, pts = [];           // pts[0] fijo … pts[N] = argolla; pts[N+1] = peso del carné
+    let k, L, D, ax, W, lado, on = false, vis = false, t0 = 0, resto = 0, mano = null, tocado = false, quieto = 0, luego = 0, gy = 0, est = 1;
+    const mide = () => {
+      const s = conv.getBoundingClientRect(), h = hueco.getBoundingClientRect(), ancho = innerWidth > 1080;
+      const alto = ancho ? s.height + Math.min(78, s.height * .11) : h.bottom - s.top - 8;
+      k = Math.min(alto * .77 / 1601, h.width * (ancho ? 1.16 : .9) / 678); L = alto - 1485 * k; D = 900 * k; ax = h.left - s.left + h.width / 2 + 43 * k * .5; W = 186 * k;
+      pz.style.width = 900 * k + 'px'; pz.style.transformOrigin = `${399 * k}px ${116 * k}px`;
+      const dpr = Math.min(devicePixelRatio || 1, 2); lado = L * 2 + W * 2; lz.width = lado * dpr; lz.height = (L * 2.1 + W) * dpr; lz.style.width = lado + 'px'; lz.style.height = L * 2.1 + W + 'px'; lz.style.left = ax - lado / 2 + 'px'; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const cuelga = () => { pts.length = 0; for (let i = 0; i <= N; i++) pts.push({ x: ax, y: L * i / N }); pts.push({ x: ax, y: L + D }); pts.forEach(p => { p.px = p.x; p.py = p.y; }); };
+    const arriba = () => { pts.forEach((p, i) => { p.x = ax + 60 * Math.sin(i * .5); p.y = i ? -(1601 * k) - 40 + i * 2 : 0; p.px = p.x - .5; p.py = p.y; }); const f = pts[N + 1], a = pts[N]; f.x = f.px = a.x + D * .15; f.y = f.py = a.y + D * .989; };
+    const une = (a, b, d, wa, wb, f) => { const x = b.x - a.x, y = b.y - a.y, l = Math.hypot(x, y) || 1e-6, c = (l - d) / l * f / (wa + wb); a.x += x * c * wa; a.y += y * c * wa; b.x -= x * c * wb; b.y -= y * c * wb; };
+    const paso = () => {
+      const A = pts[N], B = pts[N + 1];
+      est = mano ? Math.max(1, Math.hypot(A.x - ax, A.y) / L) : 1 + (est - 1) * .965; const s = L / N * est; // al soltar, la cinta se recoge sin golpe
+      for (let i = 1; i < pts.length; i++) { const p = pts[i], r = mano ? .97 : i > N ? .9945 : .97, vx = (p.x - p.px) * r, vy = (p.y - p.py) * r; p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + 3000 * DT * DT; }
+      for (let q = 0; q < 14; q++) {
+        for (let i = 0; i < N; i++) une(pts[i], pts[i + 1], s, i ? 1 : 0, i === N - 1 ? .25 : 1, mano ? .55 : .9);
+        une(A, B, D, 1, .35, 1);
+        if (mano) { // el punto agarrado sigue a la mano; la cinta cede un poco, como un resorte
+          const ux = (B.x - A.x) / D, uy = (B.y - A.y) / D, gx = A.x + ux * mano.t * D - uy * mano.u, gyy = A.y + uy * mano.t * D + ux * mano.u, wa = 1 - mano.t, wb = mano.t, m = .5 / (wa * wa + wb * wb), dx = mano.x - gx, dy = mano.y - gyy;
+          A.x += dx * wa * m; A.y += dy * wa * m; B.x += dx * wb * m; B.y += dy * wb * m;
+        }
+      }
+      const l = Math.hypot(A.x - ax, A.y), M = L * 1.75; if (l > M) { const ex = (A.x - ax) * (1 - M / l), ey = A.y * (1 - M / l); A.x -= ex; A.y -= ey; B.x -= ex; B.y -= ey; }
+      if (!mano && l > L * .96) { const nx = (A.x - ax) / l, ny = A.y / l; [A, B].forEach(p => { const v = (p.x - p.px) * nx + (p.y - p.py) * ny; p.px += nx * v * .92; p.py += ny * v * .92; }); } // llega al tope sin rebotar
+    };
+    const pinta = () => {
+      const A = pts[N], B = pts[N + 1], o = lado / 2 - ax;
+      const g = Math.atan2(B.x - A.x, B.y - A.y), v = (B.x - B.px) / DT; gy += (clamp(v * .022, -26, 26) - gy) * .12;
+      pz.style.transform = `translate(${(A.x - 399 * k).toFixed(2)}px,${(A.y - 116 * k).toFixed(2)}px) rotate(${(-g).toFixed(4)}rad) perspective(1400px) rotateY(${gy.toFixed(2)}deg)`;
+      cx.clearRect(0, 0, lado, L * 2.1 + W);
+      if (!cinta.naturalWidth) return;
+      const R = pts.slice(0, N + 1), c = (a, b, d, e, t) => .5 * (2 * b + (d - a) * t + (2 * a - 5 * b + 4 * d - e) * t * t + (3 * b - a - 3 * d + e) * t * t * t), C = [];
+      R.forEach((p, i) => { if (i === N) return; const a = R[i - 1] || p, d = R[i + 1], e = R[i + 2] || { x: d.x + (B.x - A.x) / D * L / N, y: d.y + (B.y - A.y) / D * L / N }; for (let j = 0; j < 6; j++) C.push([c(a.x, p.x, d.x, e.x, j / 6) + o, c(a.y, p.y, d.y, e.y, j / 6)]); });
+      C.push([A.x + o, A.y]); C.push([A.x + o + (B.x - A.x) / D * 15 * k, A.y + (B.y - A.y) / D * 15 * k]);
+      // silueta de una sola pieza (no se abre en las curvas) y adentro, la tela de la foto
+      const giro = C.map((p, i) => { const a = C[Math.max(0, i - 2)], b = C[Math.min(C.length - 1, i + 2)]; return Math.atan2(b[1] - a[1], b[0] - a[0]) - Math.PI / 2; });
+      const orilla = q => C.map(([x, y], i) => [x + Math.cos(giro[i]) * q * W / 2, y + Math.sin(giro[i]) * q * W / 2]);
+      cx.save(); cx.beginPath(); [...orilla(-1), ...orilla(1).reverse()].forEach(([x, y], i) => i ? cx.lineTo(x, y) : cx.moveTo(x, y)); cx.closePath(); cx.fillStyle = '#0B55BD'; cx.fill(); cx.clip();
+      const H = cinta.naturalHeight, K = cinta.naturalWidth; let y = 0;
+      for (let i = 0; i < C.length - 1; i++) {
+        const [x1, y1] = C[i], l = Math.hypot(C[i + 1][0] - x1, C[i + 1][1] - y1), h = Math.min(l / k, H * .5); if (y + h > H) y = 0;
+        cx.save(); cx.translate(x1, y1); cx.rotate(giro[i]); cx.drawImage(cinta, 6, y, K - 12, Math.max(h, 1), -W / 2 - 1, -1, W + 2, l + 3); cx.restore(); y += h;
+      }
+      cx.restore();
+    };
+    const cuadro = t => {
+      if (!on) return;
+      resto = Math.min(resto + (t - t0) / 1000, .05); t0 = t; while (resto >= DT) { paso(); resto -= DT; } pinta();
+      const B = pts[N + 1]; quieto = !mano && Math.hypot(B.x - B.px, B.y - B.py) < .012 ? quieto + 1 : 0;
+      if (quieto > 40) { on = false; if (!tocado && !reduce) { clearTimeout(luego); luego = setTimeout(toque, 3200); } return; }
+      requestAnimationFrame(cuadro);
+    };
+    const corre = () => { if (!on && vis) { on = true; quieto = 0; t0 = performance.now(); resto = 0; requestAnimationFrame(cuadro); } };
+    // mientras nadie lo toque, se mueve solo de vez en cuando para que se note que se puede coger
+    const toque = () => { if (tocado || !vis) return; pts[N + 1].px -= 2.6; corre(); };
+    const donde = e => { const s = conv.getBoundingClientRect(); return [e.clientX - s.left, e.clientY - s.top]; };
+    pz.addEventListener('pointerdown', e => {
+      if (e.button) return; e.preventDefault(); const [x, y] = donde(e), A = pts[N], B = pts[N + 1], ux = (B.x - A.x) / D, uy = (B.y - A.y) / D;
+      mano = { x, y, t: clamp(((x - A.x) * ux + (y - A.y) * uy) / D, .05, 1.7), u: (y - A.y) * ux - (x - A.x) * uy, id: e.pointerId }; tocado = true; clearTimeout(luego); pz.setPointerCapture(e.pointerId); pz.classList.add('cogido'); corre();
+    });
+    pz.addEventListener('pointermove', e => { if (mano && e.pointerId === mano.id) [mano.x, mano.y] = donde(e); });
+    const suelta = () => { mano = null; pz.classList.remove('cogido'); };
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => pz.addEventListener(n, suelta));
+    Promise.all([foto.decode(), cinta.decode()]).then(() => {
+      conv.append(capa); hueco.classList.add('vivo'); mide(); cuelga(); if (!reduce) arriba(); pinta();
+      let cayo = false;
+      new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (!vis) { on = false; clearTimeout(luego); return; } if (e.intersectionRatio > .3 || cayo) { cayo = true; corre(); } }, { threshold: [0, .05, .32, .6] }).observe(conv);
+      new ResizeObserver(() => { mide(); if (cayo || reduce) { cuelga(); pinta(); } else arriba(); }).observe(conv);
+    }).catch(() => capa.remove());
+  }
+
   /* ---------- Scroll: barra, menú y piezas que crecen */
   const bar = $('.progress'), grow = $$('[data-grow]'), now = new Map();
   let busy = false;

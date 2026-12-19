@@ -34,7 +34,7 @@ main :is(.ph-foto,.dark) .eyebrow.eyebrow{color:var(--accent)}
 
 /* ---------- Piezas comunes a las tres páginas */
 .pg-sec.gris{background:var(--bg)}
-.ph-foto{height:min(100svh,900px);min-height:700px}
+.ph-foto{height:100svh;min-height:700px}
 .guia{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(32px,5vw,76px);align-items:center}
 .guia figure{margin:0;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;position:relative;background:var(--bg)}
 .guia figure :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -126,7 +126,7 @@ main :is(.ph-foto,.dark) .eyebrow.eyebrow{color:var(--accent)}
 .duo-p.ve{visibility:visible;opacity:1;transition:opacity .5s var(--ease)}
 
 /* ---------- Empresas · el convenio */
-.cnv{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.62fr) minmax(0,1fr);gap:clamp(28px,4.4vw,68px);align-items:center}
+.cnv{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.86fr) minmax(0,.94fr);gap:clamp(28px,4.4vw,68px);align-items:center}
 .cnv .lead2{margin-top:18px}
 .cnv-l{display:grid;gap:12px;margin:26px 0 32px;padding:0;list-style:none}
 .cnv-l li{display:flex;gap:12px;align-items:flex-start;line-height:1.5;color:rgba(255,255,255,.9)}
@@ -266,7 +266,7 @@ html[data-paleta=sitio] main .sol-h h2{max-width:none}
 .guia .btn{margin-top:clamp(12px,2.4svh,24px)}
 
 /* ---------- El convenio: texto, carné que cuelga y para quién es */
-#convenio{position:relative;overflow:hidden;overflow:clip}
+#convenio{position:relative;z-index:2;overflow-x:clip;overflow-y:visible}
 .cnv{position:relative}
 .cnv-c{position:relative;align-self:stretch}
 .cnv-c img{position:absolute;bottom:0;left:50%;width:auto;height:calc(100% + var(--sec-y));max-width:none;margin-left:calc((100% + var(--sec-y))*-.185);transform-origin:50% -20%;filter:drop-shadow(0 22px 26px rgba(3,20,40,.38))}
@@ -282,7 +282,7 @@ html[data-paleta=sitio] main .sol-h h2{max-width:none}
 .pac .lead2{margin-top:clamp(12px,2.2svh,20px)}
 .cels-f{margin-top:clamp(14px,2.6svh,26px);padding-top:clamp(14px,2.6svh,24px);border-top:2px solid var(--accent);font:700 1.125rem/1.45 var(--fh);letter-spacing:-.015em;color:var(--primary);text-wrap:pretty}
 .chats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin:0;padding:0;list-style:none}
-.chats li{min-width:0}
+.chats li{position:relative;min-width:0}
 .cel{position:relative;width:min(100%,calc((100svh - 276px)*.494));aspect-ratio:632/1280;margin:0 auto;container-type:inline-size;filter:drop-shadow(0 18px 26px rgba(3,27,52,.2))}
 .cel-b{position:absolute;inset:0;width:100%;height:100%}
 .cel-p{position:absolute;inset:3% 5.8%;display:flex;flex-direction:column;border-radius:11cqw;background:#EEF3F8;overflow:hidden}
@@ -349,9 +349,39 @@ html[data-paleta=sitio] main .sol-h h2{max-width:none}
   .ph-bg::after{background:rgba(3,27,52,.74)}
   .con-mapa>div:first-child{display:contents}.con-mapa .pg-head{order:-2;margin:0}.plan.con-mapa{gap:20px}.plan-v.mapa{width:min(100%,calc(46svh*.886));margin-inline:auto}
   .sol-h .duo-t{width:100%}.guia .btn{width:100%;justify-content:center}
-  .cnv{grid-template-columns:minmax(0,1fr)}.cnv-c{height:430px;order:-1;margin-top:calc(var(--sec-y)*-1)}.cnv-c img{height:100%;margin-left:-80px}
+  .cnv{grid-template-columns:minmax(0,1fr)}.cnv-c{height:520px;order:-1;margin-top:calc(var(--sec-y)*-1)}.cnv-c img{height:100%;margin-left:-80px}
   #convenio .tres-t{grid-template-columns:minmax(0,1fr)}
   .chats{display:flex;gap:16px;margin:0 -20px;padding:0 20px 30px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.chats::-webkit-scrollbar{display:none}
   .chats li{flex:none;width:min(264px,74vw);scroll-snap-align:center}
 }
 @media (prefers-reduced-motion:reduce){.cnv-c img,.vivo .gl,.cel-d *{animation:none!important}.mapa .via{display:none}}
+
+/* ---------- El carné que se puede coger: la cinta es una cuerda (js) y nace en el borde de arriba de lo azul */
+.cnv-c.vivo>img{opacity:0;animation:none!important}
+.cuelga{position:absolute;inset:0 0 -60vh;z-index:3;pointer-events:none;clip-path:inset(0 -100vw 0)}
+.cuelga canvas{position:absolute;top:0;left:0}
+.cuelga div{position:absolute;top:0;left:0;pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform}
+.cuelga div.cogido{cursor:grabbing}
+.cuelga img{display:block;width:100%;height:auto;filter:drop-shadow(0 22px 24px rgba(3,20,40,.36));pointer-events:none}
+@media (min-width:1081px){#calculadora.pg-sec{padding-top:calc(var(--sec-y) + 84px)!important}}
+
+/* ---------- Portada: hay más abajo */
+.baja{position:absolute;z-index:1;left:50%;bottom:clamp(14px,3svh,30px);display:flex;flex-direction:column;align-items:center;gap:10px;transform:translateX(-50%);color:#fff;font:600 .875rem/1 var(--fb);text-decoration:none}
+.baja i{position:relative;display:block;width:44px;height:44px;border:1.5px solid rgba(255,255,255,.55);border-radius:50%;overflow:hidden;transition:background-color .3s,border-color .3s}
+.baja i::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFD21F' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M6 13l6 6 6-6'/%3E%3C/svg%3E") center/20px no-repeat;animation:baja 2.2s var(--ease) infinite}
+.baja:hover i{border-color:#fff;background:rgba(255,255,255,.12)}
+@keyframes baja{0%{transform:translateY(-100%)}22%,78%{transform:none}100%{transform:translateY(100%)}}
+.ph-lugar{position:absolute;z-index:1;left:max(32px,calc((100% - var(--max))/2));bottom:clamp(20px,3.6svh,38px);display:flex;align-items:center;gap:7px;margin:0;font-size:.875rem;line-height:1;color:rgba(255,255,255,.86)}
+.ph-lugar svg{width:17px;height:17px;fill:none;stroke:var(--accent);stroke-width:2}
+
+/* ---------- Huella: foto a todo lo ancho antes del cierre */
+.hue-f{position:relative;z-index:2;display:grid;align-items:center;min-height:min(520px,66svh);padding:72px 0;overflow:hidden;overflow:clip;background:var(--navy-deep);color:#fff;box-shadow:0 10px 26px -6px rgba(3,27,52,.45)}
+.hue-f>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hue-f::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,27,52,.86),rgba(3,27,52,.62) 42%,rgba(3,27,52,.14) 84%)}
+.hue-f .wrap{position:relative;z-index:1}
+html[data-paleta=sitio] main .hue-f h2{max-width:17ch;color:#fff}
+.hue-f p{margin:16px 0 28px;max-width:46ch;font-size:var(--t-lead);line-height:1.6;color:rgba(255,255,255,.88);text-wrap:pretty}
+@media (max-width:1080px){.ph-foto{min-height:100svh;padding-bottom:124px}}
+@media (max-width:800px){.ph-lugar{display:none}.hue-f::after{background:rgba(3,27,52,.66)}}
+@media (prefers-reduced-motion:reduce){.baja i::before{animation:none}}
+@media (max-height:720px){.baja span{display:none}}
