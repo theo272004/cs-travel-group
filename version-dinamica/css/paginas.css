@@ -70,14 +70,14 @@ main :is(.ph-foto,.dark) .eyebrow.eyebrow{color:var(--accent)}
 .plan-v.mapa{height:auto;margin:0;background:none;border-radius:0;overflow:visible;container-type:inline-size}
 .mapa .mapa-f{position:relative;inset:auto;opacity:1;border-radius:var(--r);overflow:hidden}
 .mapa-z{position:relative;transition:transform 1.5s cubic-bezier(.45,0,.15,1);transform-origin:50% 35%}
-.mapa[data-paso="1"] .mapa-z{transform:scale(1.3) translate(-1%,-7%)}.mapa[data-paso="2"] .mapa-z{transform:scale(1.1) translate(-1%,0)}.mapa[data-paso="3"] .mapa-z{transform:scale(1.3) translate(-8%,6%)}.mapa[data-paso="4"] .mapa-z{transform:scale(1.3) translate(9%,6%)}
+.mapa[data-paso="1"] .mapa-z{transform:scale(1.3) translate(-1%,-7%)}.mapa[data-paso="2"] .mapa-z{transform:scale(1.1) translate(-1%,4%)}.mapa[data-paso="3"] .mapa-z{transform:scale(1.3) translate(-8%,6%)}.mapa[data-paso="4"] .mapa-z{transform:scale(1.3) translate(9%,6%)}
 .mapa .mapa-b{display:block;width:100%;height:auto}
 .mapa svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .mapa .r0{stroke:#7FA9D6;stroke-width:15}
 .mapa .r1,.mapa .r2{stroke:#0F5EA8;stroke-width:21;stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0}
 /* de cerca solo queda la parada de ese paso */
 .mapa .par,.mapa .pin{transition:transform .45s var(--ease),opacity .5s}
-.mapa[data-paso="1"] [data-p]:not([data-p="1"]),.mapa[data-paso="3"] [data-p]:not([data-p="2"]),.mapa[data-paso="4"] [data-p="1"]{opacity:0}
+.mapa[data-paso="1"] [data-p]:not([data-p="1"]),.mapa[data-paso="3"] [data-p]:not([data-p="2"]),.mapa[data-paso="4"] :is([data-p="1"],.par[data-p="2"]){opacity:0}
 .mapa .via{opacity:0;transition:opacity .3s}.mapa .via.on{opacity:1}.mapa .via circle:first-child{fill:rgba(255,210,31,.45);transform-box:fill-box;transform-origin:center;animation:late 1.6s ease-in-out infinite}.mapa .via circle:last-child{fill:var(--accent);stroke:var(--primary);stroke-width:12}
 @keyframes late{50%{transform:scale(1.35)}}
 .mapa-q{position:absolute;left:14%;right:14%;top:8.1%;height:6.4%;margin:0;border-radius:99px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F5EA8' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E") 3.2cqw 50%/4cqw no-repeat;box-shadow:0 3px 10px rgba(6,43,85,.2)}
