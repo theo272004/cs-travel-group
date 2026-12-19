@@ -385,3 +385,8 @@ html[data-paleta=sitio] main .hue-f h2{max-width:17ch;color:#fff}
 @media (max-width:800px){.ph-lugar{display:none}.hue-f::after{background:rgba(3,27,52,.66)}}
 @media (prefers-reduced-motion:reduce){.baja i::before{animation:none}}
 @media (max-height:720px){.baja span{display:none}}
+/* lo oscuro de donde sale el cierre: Medicos (foto) y Eventos (garantias) */
+.hue-f.resp{min-height:min(680px,calc(100svh - 76px))}
+.hue-f.resp::after{background:linear-gradient(180deg,rgba(3,27,52,.6),rgba(3,27,52,.84))}
+.hue-f.resp p{margin:0;font-size:inherit;color:rgba(255,255,255,.9)}.hue-f.resp .lead2{margin-top:16px;font-size:var(--t-lead)}.hue-f.resp .tres-t p{margin-top:8px;max-width:none}
+main .pact.dark:has(+ .final){position:relative;z-index:2;box-shadow:0 10px 26px -6px rgba(3,27,52,.45)}
