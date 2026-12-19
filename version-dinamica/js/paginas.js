@@ -31,6 +31,41 @@
   see($$('.reveal,.split,.clip-in'), 'in', { threshold: .15, rootMargin: '0px 0px -5% 0px' });
   see($$('[data-on]'), 'on', { threshold: .35 });
   requestAnimationFrame(() => $('.ph .split')?.classList.add('in'));
+  /* ---------- Piezas 3D animadas: una sola vez, al llegar a ellas. Sin video o con menos movimiento queda la imagen final */
+  const alLlegar = (els, fn, t) => { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && fn(e.target) !== false) io.unobserve(e.target); }), { threshold: t }); els.forEach(el => io.observe(el)); };
+  const oculto = v => v.closest('.duo-p:not(.ve),.plan-v>div:not(.on)');
+  const juega = v => {
+    if (!v || v.dataset.ya || oculto(v)) return false;
+    const r = v.getBoundingClientRect();
+    if (r.top > innerHeight * .75 || r.bottom < innerHeight * .25) return false;
+    v.dataset.ya = 1;
+    v.play().catch(() => { v.poster = v.dataset.fin; v.load(); });
+  };
+  const unas = reduce ? [] : $$('video[data-una]');
+  unas.forEach(v => { v.dataset.fin = v.poster; v.poster = v.dataset.inicio; });
+  if (unas.length) {
+    const cerca = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.preload = 'auto'; cerca.unobserve(e.target); } }), { rootMargin: '900px' });
+    unas.forEach(v => cerca.observe(v));
+    alLlegar(unas, juega, [.6, .8]);
+  }
+  const revisa = () => unas.forEach(juega);
+
+  /* ---------- Chats: los mensajes van llegando uno por uno, una sola vez */
+  const espera = ms => new Promise(ok => setTimeout(ok, ms));
+  if (!reduce) {
+    const chats = $$('[data-chat]'); chats.forEach(c => c.classList.add('vivo'));
+    alLlegar(chats, async c => {
+      const k = chats.indexOf(c), caja = $('.cel-m', c);
+      await espera(350 + (innerWidth > 800 ? k * 900 : 0));
+      for (const g of $$('.gl', c)) {
+        if (g.classList.contains('r')) {
+          const d = document.createElement('span'); d.className = 'cel-d'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i></i><i></i><i></i>';
+          caja.append(d); await espera(1150); d.remove();
+        }
+        g.classList.add('ya'); await espera(g.classList.contains('q') ? 750 : 1700);
+      }
+    }, .45);
+  }
   /* ---------- Menú */
   const nav = $('#nav'), burger = $('.burger'), dark = $('[data-oscura]');
   burger.addEventListener('click', () => burger.setAttribute('aria-expanded', nav.classList.toggle('open')));
@@ -45,6 +80,7 @@
       pans.forEach((p, k) => {
         p.classList.toggle('ve', k === i);
       });
+      revisa();
     };
     tabs.forEach((t, i) => {
       t.addEventListener('click', () => go(i));
@@ -54,13 +90,38 @@
   const plans = $$('.plan-i'), views = $$('.plan-v:not(.mapa)>div'), mapa = $('.mapa');
   if (plans.length) {
     const type = $('#evf select[name=tipo]');
+    // Mapa: la ruta se dibuja con el punto que avanza. Paso 2: aeropuerto → hotel; 4: hotel → consulta; 5: todo de vuelta
+    const r1 = $('.r1'), r2 = $('.r2'), via = $('.via'); let turno = 0;
+    const suave = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+    const tramo = (p, atras, ms, yo) => new Promise(ok => {
+      const L = p.getTotalLength(), t0 = performance.now();
+      const paso = t => {
+        if (yo !== turno) return ok();
+        const u = reduce ? 1 : clamp((t - t0) / ms), e = suave(u), q = p.getPointAtLength(L * (atras ? 1 - e : e));
+        p.style.strokeDashoffset = atras ? e - 1 : 1 - e; p.style.opacity = 1; via.setAttribute('transform', `translate(${q.x} ${q.y})`);
+        u < 1 ? requestAnimationFrame(paso) : ok();
+      };
+      requestAnimationFrame(paso);
+    });
+    const ruta = async i => {
+      const yo = ++turno; [r1, r2].forEach(p => { p.style.opacity = 0; }); via.classList.toggle('on', i === 2 || i === 4 || i === 5);
+      if (i === 2) await tramo(r1, false, 2000, yo);
+      if (i === 4) await tramo(r2, false, 1500, yo);
+      if (i === 5) { await tramo(r2, true, 1000, yo); if (yo === turno) await tramo(r1, true, 1600, yo); }
+    };
     const go = i => {
       plans.forEach((p, k) => { p.classList.toggle('ab', k === i); $('button', p).setAttribute('aria-expanded', k === i); });
       views.forEach((v, k) => v.classList.toggle('on', k === i));
-      if (mapa) { mapa.dataset.paso = i; $$('.mapa-q span', mapa).forEach((s, k) => s.classList.toggle('on', k === i)); }
+      revisa();
+      if (mapa) { mapa.dataset.paso = i; $$('.mapa-q span', mapa).forEach((s, k) => s.classList.toggle('on', k === i)); ruta(i); }
     };
     // el plan que eliges queda puesto en el formulario de la portada
-    plans.forEach((p, i) => $('button', p).addEventListener('click', () => { go(i); if (type) type.selectedIndex = i; }));
+    let solo = !!mapa && !reduce;
+    plans.forEach((p, i) => $('button', p).addEventListener('click', () => { solo = false; go(i); if (type) type.selectedIndex = i; }));
+    // al llegar, el mapa hace el viaje completo una vez; si tocas un paso, mandas tú
+    if (solo) alLlegar([mapa], async () => {
+      for (let i = 1; i < plans.length; i++) { await espera(i === 1 ? 1300 : i === 3 || i === 5 ? 2900 : 2300); if (!solo) return; go(i); }
+    }, .5);
   }
 
   /* ---------- Calculadora de retorno (Empresas)

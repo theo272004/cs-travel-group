@@ -13,7 +13,7 @@
 <script>document.documentElement.dataset.paleta="sitio"</script>
 <link rel="stylesheet" href="../css/dinamica.css?v=44">
 <link rel="stylesheet" href="../css/sistema.css?v=22">
-<link rel="stylesheet" href="../css/paginas.css?v=3">
+<link rel="stylesheet" href="../css/paginas.css?v=4">
 </head>
 <body>
 
@@ -48,15 +48,14 @@
 
 <!-- ============================== Portada: el organigrama que se completa -->
 <section class="ph ph-foto" data-oscura aria-labelledby="h1">
-  <div class="ph-bg" aria-hidden="true"><img src="../assets/fotos/perfil-empresas.webp" alt="" fetchpriority="high"></div>
-  <div class="wrap ph-in">
+  <div class="ph-bg" aria-hidden="true"><img src="../assets/fotos/portada-empresas.webp" alt="" fetchpriority="high"></div>
+  <div class="wrap ph-in sola">
     <div>
       <p class="eyebrow">Agencia de viajes empresariales en Colombia</p>
       <h1 id="h1" class="split">Los viajes de tu empresa, organizados. <span class="hl">Y convertidos en un beneficio para tu equipo.</span></h1>
       <p class="lead">Gestionamos los viajes de trabajo de tu equipo con control del gasto y trazabilidad, y además los convertimos en un programa de bienestar para directivos, colaboradores y la comunidad de tu empresa. Sin inversión y sin mínimos de volumen.</p>
       <div class="acts"><a class="btn btn-y" href="https://www.cstravelgroup.com/contacto" >Solicitar propuesta para mi empresa <i class="arr"></i></a><a class="btn btn-glass" href="https://calendar.app.google/6rgAgC5TaWLNu6SZ7" target="_blank" rel="noopener">Agendar una llamada</a></div>
     </div>
-    <div class="ph-cel"><img src="../assets/mockups/maleta-empresas.webp" alt="Una maleta abierta con los vuelos, el hotel, el seguro y los traslados empacados, y una propuesta lista para aprobar" width="1600" height="1200"></div>
   </div>
 </section>
 
@@ -65,24 +64,19 @@
 <!-- ============================== Dos soluciones: gestión y bienestar -->
 <section class="pg-sec" id="soluciones" aria-labelledby="sol-t">
   <div class="wrap">
-    <div class="pg-head center">
-      <h2 id="sol-t" class="split">Dos soluciones, juntas o por separado</h2>
-    </div>
+    <div class="sol-h"><h2 id="sol-t" class="split">Dos soluciones, juntas o por separado</h2>
     <div class="duo-t" role="tablist" aria-label="Soluciones para tu empresa">
       <button type="button" role="tab" id="tab-g" aria-controls="sol-g" aria-selected="true">Gestión de viajes</button>
       <button type="button" role="tab" id="tab-b" aria-controls="sol-b" aria-selected="false" tabindex="-1">Programa de bienestar</button>
-    </div>
+    </div></div>
     <div class="duo">
       <div class="duo-p ve" role="tabpanel" id="sol-g" aria-labelledby="tab-g">
-      <p class="duo-i">Los viajes de trabajo de tu equipo en manos de un solo contacto, de la solicitud a la factura.</p>
-      <div class="guia"><figure><img src="../assets/mockups/tablero-empresas.webp" alt="Un tablero de salidas con los viajes de la empresa: Madrid, aprobado; São Paulo, cotizado; Bogotá, en gestión; Lima, aprobado; Medellín, finalizado" width="1600" height="1200" loading="lazy"></figure><ol><li><h3>Nos cuentas cómo viaja tu empresa</h3><p>Sin compromiso. Entendemos tus destinos frecuentes, tus políticas de viaje y lo que necesita tu equipo.</p></li><li><h3>Te presentamos opciones claras</h3><p>Comparamos entre proveedores y te entregamos una propuesta con precios transparentes, lista para aprobar.</p></li><li><h3>Reservamos todo</h3><p>Vuelos, hoteles, traslados y seguros con un solo equipo. Sigues cada viaje desde tu portal.</p></li><li><h3>Te acompañamos en cada viaje</h3><p>Soporte 24/7 ante cualquier cambio y facturación con desglose por viaje.</p></li></ol></div>
+      <div class="guia"><figure><video class="una" data-una muted playsinline preload="none" width="1280" height="960" poster="../assets/mockups/tablero-empresas.webp" data-inicio="../assets/mockups/tablero-empresas-0.webp" aria-label="Un tablero de salidas con los viajes de la empresa: Madrid, aprobado; São Paulo, cotizado; Bogotá, en gestión; Lima, aprobado; Medellín, finalizado"><source src="../assets/mockups/tablero-empresas.mp4" type="video/mp4"></video></figure><div><p class="duo-i">Los viajes de trabajo de tu equipo en manos de un solo contacto, de la solicitud a la factura.</p><ol><li><h3>Nos cuentas cómo viaja tu empresa</h3><p>Sin compromiso. Entendemos tus destinos frecuentes, tus políticas de viaje y lo que necesita tu equipo.</p></li><li><h3>Te presentamos opciones claras</h3><p>Comparamos entre proveedores y te entregamos una propuesta con precios transparentes, lista para aprobar.</p></li><li><h3>Reservamos todo</h3><p>Vuelos, hoteles, traslados y seguros con un solo equipo. Sigues cada viaje desde tu portal.</p></li><li><h3>Te acompañamos en cada viaje</h3><p>Soporte 24/7 ante cualquier cambio y facturación con desglose por viaje.</p></li></ol><a class="btn btn-y" href="https://calendar.app.google/6rgAgC5TaWLNu6SZ7" target="_blank" rel="noopener">Agendar una llamada <i class="arr"></i></a></div></div>
       </div>
       <div class="duo-p" role="tabpanel" id="sol-b" aria-labelledby="tab-b">
-      <p class="duo-i">Un beneficio de viajes para tus directivos, tus colaboradores y la comunidad de tu empresa.</p>
-      <div class="guia"><figure><img src="../assets/mockups/piscina-convenio.webp" alt="Un celular convertido en piscina, con sombrilla, flotador y maleta: vacaciones para tu equipo" width="1600" height="1200" loading="lazy"></figure><ol><li><h3>Nos reunimos y te contamos todo</h3><p>Sin compromiso. En una conversación te mostramos qué ganaría tu empresa y resolvemos todas tus dudas.</p></li><li><h3>Preparamos todo para ti</h3><p>Te entregamos materiales listos para que presentes el beneficio a tu comunidad. Tú no tienes que gestionar nada.</p></li><li><h3>Tu comunidad viaja y tu empresa gana</h3><p>Cada viaje de tu comunidad con CS Travel le genera un retorno a tu empresa.</p></li><li><h3>Ves los resultados</h3><p>Te acompañamos y te mantenemos informado. Todo es claro y verificable.</p></li></ol></div>
+      <div class="guia"><figure><video class="una" data-una muted playsinline preload="none" width="1280" height="960" poster="../assets/mockups/piscina-convenio.webp" data-inicio="../assets/mockups/piscina-convenio-0.webp" aria-label="Un celular convertido en piscina, con sombrilla, flotador y maleta: vacaciones para tu equipo"><source src="../assets/mockups/piscina-convenio.mp4" type="video/mp4"></video></figure><div><p class="duo-i">Un beneficio de viajes para tus directivos, tus colaboradores y la comunidad de tu empresa.</p><ol><li><h3>Nos reunimos y te contamos todo</h3><p>Sin compromiso. En una conversación te mostramos qué ganaría tu empresa y resolvemos todas tus dudas.</p></li><li><h3>Preparamos todo para ti</h3><p>Te entregamos materiales listos para que presentes el beneficio a tu comunidad. Tú no tienes que gestionar nada.</p></li><li><h3>Tu comunidad viaja y tu empresa gana</h3><p>Cada viaje de tu comunidad con CS Travel le genera un retorno a tu empresa.</p></li><li><h3>Ves los resultados</h3><p>Te acompañamos y te mantenemos informado. Todo es claro y verificable.</p></li></ol><a class="btn btn-y" href="https://calendar.app.google/6rgAgC5TaWLNu6SZ7" target="_blank" rel="noopener">Agendar una llamada <i class="arr"></i></a></div></div>
       </div>
     </div>
-    <div class="pie-acts"><a class="btn btn-y" href="https://calendar.app.google/6rgAgC5TaWLNu6SZ7" target="_blank" rel="noopener">Agendar una llamada <i class="arr"></i></a></div>
   </div>
 </section>
 
@@ -96,7 +90,7 @@
         <div class="plan-i"><h3><button type="button" aria-expanded="false">Fidelización</button></h3><div class="plan-d"><div><b>Viajes que fidelizan y retienen</b><p>Ofrece a tus clientes, aliados y colaboradores un beneficio de viaje pensado para fidelizar y retener.</p><a class="tlink" href="https://wa.me/573146103599?text=Hola%2C%20quiero%20conocer%20el%20programa%20de%20fidelizaci%C3%B3n%20con%20viajes." target="_blank" rel="noopener">Conocer el programa</a></div></div></div>
         <div class="plan-i"><h3><button type="button" aria-expanded="false">Académico</button></h3><div class="plan-d"><div><b>Logística educativa para tu institución</b><p>Colegios, universidades y centros de formación ofrecen a su comunidad beneficios preferenciales de viaje, y tu institución recibe un retorno por los viajes de su comunidad. Los menores que viajan sin sus padres necesitan autorización de viaje notariada.</p><a class="tlink" href="https://wa.me/573146103599?text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20mi%20instituci%C3%B3n%20educativa." target="_blank" rel="noopener">Consultar para mi institución</a></div></div></div>
         </div></div>
-    <div class="plan-v" aria-hidden="true"><div class=" on"><img src="../../copia-sin-publicar/assets/images/optimized/section-airport-checkin.webp" alt="" loading="lazy"></div><div class=""><img src="../../copia-sin-publicar/assets/images/carrusel-eventos.webp" alt="" loading="lazy"></div><div class=""><img src="../../copia-sin-publicar/assets/images/foto-alianza-saludo.webp" alt="" loading="lazy"></div><div class=""><img src="../../copia-sin-publicar/assets/images/students-group.webp" alt="" loading="lazy"></div></div>
+    <div class="plan-v" aria-hidden="true"><div class=" on"><img src="../assets/fotos/corporativo.webp" alt="" loading="lazy"></div><div class=""><img src="../assets/fotos/grupos.webp" alt="" loading="lazy"></div><div class=""><img src="../../copia-sin-publicar/assets/images/foto-alianza-saludo.webp" alt="" loading="lazy"></div><div class=""><img src="../assets/fotos/academico.webp" alt="" loading="lazy"></div></div>
   </div>
   </div>
 </section>
@@ -110,9 +104,8 @@
       <ul class="cnv-l"><li>Fácil de activar con tu convenio</li><li>Acompañamiento personalizado en cada viaje</li><li>Fideliza y ayuda a retener a tu equipo</li></ul>
       <a class="btn btn-y" href="https://wa.me/573146103599?text=Hola%2C%20quiero%20el%20convenio%20de%20viajes%20sin%20costo%20para%20mi%20empresa." target="_blank" rel="noopener">Quiero el convenio sin costo <i class="arr"></i></a>
     </div>
-    <div class="cnv-c"><img src="../assets/mockups/carne-convenio.webp" alt="Un carné con cinta amarilla que dice: beneficio de viajes, para ti y tu familia, activo" width="1600" height="1200" loading="lazy"></div>
-  </div>
-  <div class="wrap"><ul class="tres-t"><li><h3>Directivos</h3><p>Tarifas preferenciales para tus viajes laborales y personales, extensivas a tu núcleo familiar.</p></li><li><h3>Colaboradores y sus familias</h3><p>Tarifas preferenciales para vacaciones, luna de miel y viajes en familia.</p></li><li><h3>Tu empresa</h3><p>Sin inversión inicial y sin mínimos. Todo queda claro por escrito antes de empezar y te acompañamos en cada paso.</p></li></ul><p class="cnv-n">Las condiciones y cada beneficio de tu convenio los descubres en tu plataforma, con una guía que te acompaña paso a paso.</p></div>
+    <div class="cnv-c reveal"><img src="../assets/mockups/carne-convenio.webp" alt="Un carné amarillo con cinta azul que dice: convenio de viajes, para ti y tu familia; vacaciones, luna de miel y viajes en familia" width="600" height="1620" loading="lazy"></div>
+    <div class="cnv-g"><ul class="tres-t"><li><h3>Directivos</h3><p>Tarifas preferenciales para tus viajes laborales y personales, extensivas a tu núcleo familiar.</p></li><li><h3>Colaboradores y sus familias</h3><p>Tarifas preferenciales para vacaciones, luna de miel y viajes en familia.</p></li><li><h3>Tu empresa</h3><p>Sin inversión inicial y sin mínimos. Todo queda claro por escrito antes de empezar y te acompañamos en cada paso.</p></li></ul><p class="cnv-n">Las condiciones y cada beneficio de tu convenio los descubres en tu plataforma, con una guía que te acompaña paso a paso.</p></div>
 </section>
 
 <!-- Testimonios: ocultos hasta tener la autorización escrita de cada persona. Para mostrarlos, quitar «hidden». -->
@@ -166,15 +159,15 @@
   <div class="wrap faq">
     <div class="faq-h"><h2 id="faq-t" class="split">Preguntas frecuentes</h2></div>
     <div class="faq-l">
-      <details open><summary>¿Hay un mínimo de viajes o de personas para trabajar con ustedes?</summary><p>No. Trabajamos con empresas de todos los tamaños y empiezas con los viajes que tienes hoy.</p></details>
-      <details><summary>¿Dan facturación electrónica?</summary><p>Sí. Cada operación sale con factura electrónica y sus soportes contables.</p></details>
-      <details><summary>¿Cómo funciona el beneficio para mis colaboradores?</summary><p>Tus colaboradores y sus familias acceden a tarifas preferenciales para sus viajes personales. Te entregamos los materiales para que lo comuniques.</p></details>
-      <details><summary>¿Yo, como directivo, también tengo beneficios?</summary><p>Sí. Los directivos y socios acceden a tarifas preferenciales para viajes laborales y personales, extensivas a su núcleo familiar.</p></details>
-      <details><summary>¿Cómo comparo sus cotizaciones?</summary><p>Cada cotización llega con el detalle de lo que incluye y lo que no, para que la compares con lo que quieras. Nada se emite sin tu aprobación.</p></details>
-      <details><summary>¿Qué compromiso asumo?</summary><p>Las condiciones del convenio se explican con claridad en la reunión y quedan por escrito antes de firmar.</p></details>
-      <details><summary>¿Con qué tipo de empresas trabajan?</summary><p>Con empresas de todos los tamaños, pymes, instituciones de salud e instituciones educativas.</p></details>
-      <details><summary>¿Qué los diferencia de otra agencia?</summary><p>Un asesor que conoce tu empresa, soporte 24/7 y tarifas preferenciales también para los viajes personales de tu equipo.</p></details>
-      <details><summary>¿Por qué confiar en CS Travel Group?</summary><p>Tenemos Registro Nacional de Turismo 299.130 y registro en la Cámara de Comercio de Barranquilla, más de 30 proveedores directos, protección HIPAA con acuerdo BAA y una alianza que queda por contrato.</p></details>
+      <details open name="faq"><summary>¿Hay un mínimo de viajes o de personas para trabajar con ustedes?</summary><p>No. Trabajamos con empresas de todos los tamaños y empiezas con los viajes que tienes hoy.</p></details>
+      <details name="faq"><summary>¿Dan facturación electrónica?</summary><p>Sí. Cada operación sale con factura electrónica y sus soportes contables.</p></details>
+      <details name="faq"><summary>¿Cómo funciona el beneficio para mis colaboradores?</summary><p>Tus colaboradores y sus familias acceden a tarifas preferenciales para sus viajes personales. Te entregamos los materiales para que lo comuniques.</p></details>
+      <details name="faq"><summary>¿Yo, como directivo, también tengo beneficios?</summary><p>Sí. Los directivos y socios acceden a tarifas preferenciales para viajes laborales y personales, extensivas a su núcleo familiar.</p></details>
+      <details name="faq"><summary>¿Cómo comparo sus cotizaciones?</summary><p>Cada cotización llega con el detalle de lo que incluye y lo que no, para que la compares con lo que quieras. Nada se emite sin tu aprobación.</p></details>
+      <details name="faq"><summary>¿Qué compromiso asumo?</summary><p>Las condiciones del convenio se explican con claridad en la reunión y quedan por escrito antes de firmar.</p></details>
+      <details name="faq"><summary>¿Con qué tipo de empresas trabajan?</summary><p>Con empresas de todos los tamaños, pymes, instituciones de salud e instituciones educativas.</p></details>
+      <details name="faq"><summary>¿Qué los diferencia de otra agencia?</summary><p>Un asesor que conoce tu empresa, soporte 24/7 y tarifas preferenciales también para los viajes personales de tu equipo.</p></details>
+      <details name="faq"><summary>¿Por qué confiar en CS Travel Group?</summary><p>Tenemos Registro Nacional de Turismo 299.130 y registro en la Cámara de Comercio de Barranquilla, más de 30 proveedores directos, protección HIPAA con acuerdo BAA y una alianza que queda por contrato.</p></details>
     </div>
   </div>
 </section>
@@ -232,6 +225,6 @@
   </div>
 </div>
 <a class="talk-fab" href="#" data-talk aria-label="Hablemos hoy"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.500c7 0 12.500 4.600 12.500 10.500S23 25.500 16 25.500c-1.300 0-2.600-.2-3.800-.5L6 28.300l1.300-5.600C5 20.700 3.500 18 3.500 15 3.500 9.100 9 4.500 16 4.500z"/><circle cx="10.500" cy="15" r="1.900"/><circle cx="16" cy="15" r="1.900"/><circle cx="21.500" cy="15" r="1.900"/></svg><span>Hablemos hoy</span></a>
-<script src="../js/paginas.js?v=3" defer></script>
+<script src="../js/paginas.js?v=4" defer></script>
 </body>
 </html>
