@@ -167,7 +167,7 @@
     const foto = new Image(), cinta = new Image(); foto.src = '../assets/mockups/carne-solo.webp'; cinta.src = '../assets/mockups/carne-cinta.webp'; foto.alt = ''; foto.draggable = false;
     capa.className = 'cuelga'; capa.style.position = 'absolute'; capa.setAttribute('aria-hidden', 'true'); pz.append(foto); capa.append(pz, lz); lz.style.pointerEvents = 'none';
     const N = 9, DT = 1 / 120, pts = [];           // pts[0] fijo … pts[N] = argolla; pts[N+1] = peso del carné
-    let k, L, D, ax, W, lado, on = false, vis = false, t0 = 0, resto = 0, mano = null, tocado = false, quieto = 0, luego = 0, gy = 0, est = 1;
+    let k, L, D, ax, W, lado, on = false, vis = false, t0 = 0, resto = 0, mano = null, tocado = false, quieto = 0, luego = 0, gy = 0, est = 1, baja = 0, alto0 = 0;
     const mide = () => {
       const s = conv.getBoundingClientRect(), h = hueco.getBoundingClientRect(), ancho = innerWidth > 1080;
       const alto = ancho ? s.height + Math.min(78, s.height * .11) : h.bottom - s.top - 8;
@@ -176,11 +176,13 @@
       const dpr = Math.min(devicePixelRatio || 1, 2); lado = L * 2 + W * 2; lz.width = lado * dpr; lz.height = (L * 2.1 + W) * dpr; lz.style.width = lado + 'px'; lz.style.height = L * 2.1 + W + 'px'; lz.style.left = ax - lado / 2 + 'px'; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     const cuelga = () => { pts.length = 0; for (let i = 0; i <= N; i++) pts.push({ x: ax, y: L * i / N }); pts.push({ x: ax, y: L + D }); pts.forEach(p => { p.px = p.x; p.py = p.y; }); };
-    const arriba = () => { pts.forEach((p, i) => { p.x = ax + 60 * Math.sin(i * .5); p.y = i ? -(1601 * k) - 40 + i * 2 : 0; p.px = p.x - .5; p.py = p.y; }); const f = pts[N + 1], a = pts[N]; f.x = f.px = a.x + D * .15; f.y = f.py = a.y + D * .989; };
+    // entra ya colgado, un poco ladeado: lo que baja es el punto de donde cuelga, hasta el borde de lo azul
+    const arriba = () => { cuelga(); baja = .0001; alto0 = L + 1500 * k; pts.forEach(p => { const d = p.y; p.x = p.px = ax + d * .13; p.y = p.py = d * .991 - alto0; }); };
     const une = (a, b, d, wa, wb, f) => { const x = b.x - a.x, y = b.y - a.y, l = Math.hypot(x, y) || 1e-6, c = (l - d) / l * f / (wa + wb); a.x += x * c * wa; a.y += y * c * wa; b.x -= x * c * wb; b.y -= y * c * wb; };
     const paso = () => {
-      const A = pts[N], B = pts[N + 1];
-      est = mano ? Math.max(1, Math.hypot(A.x - ax, A.y) / L) : 1 + (est - 1) * .965; const s = L / N * est; // al soltar, la cinta se recoge sin golpe
+      const A = pts[N], B = pts[N + 1], C = pts[0];
+      if (baja) { baja = Math.min(1, baja + DT / .62); C.y = -alto0 * (1 - Math.pow(baja, 1.7)); if (baja === 1) baja = 0; }
+      est = mano ? Math.max(1, Math.hypot(A.x - ax, A.y - C.y) / L) : 1 + (est - 1) * .965; const s = L / N * est; // al soltar, la cinta se recoge sin golpe
       for (let i = 1; i < pts.length; i++) { const p = pts[i], r = mano ? .97 : i > N ? .9945 : .97, vx = (p.x - p.px) * r, vy = (p.y - p.py) * r; p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + 3000 * DT * DT; }
       for (let q = 0; q < 14; q++) {
         for (let i = 0; i < N; i++) une(pts[i], pts[i + 1], s, i ? 1 : 0, i === N - 1 ? .25 : 1, mano ? .55 : .9);
@@ -190,8 +192,8 @@
           A.x += dx * wa * m; A.y += dy * wa * m; B.x += dx * wb * m; B.y += dy * wb * m;
         }
       }
-      const l = Math.hypot(A.x - ax, A.y), M = L * 1.75; if (l > M) { const ex = (A.x - ax) * (1 - M / l), ey = A.y * (1 - M / l); A.x -= ex; A.y -= ey; B.x -= ex; B.y -= ey; }
-      if (!mano && l > L * .96) { const nx = (A.x - ax) / l, ny = A.y / l; [A, B].forEach(p => { const v = (p.x - p.px) * nx + (p.y - p.py) * ny; p.px += nx * v * .92; p.py += ny * v * .92; }); } // llega al tope sin rebotar
+      const l = Math.hypot(A.x - ax, A.y - C.y), M = L * 1.75; if (l > M) { const ex = (A.x - ax) * (1 - M / l), ey = (A.y - C.y) * (1 - M / l); A.x -= ex; A.y -= ey; B.x -= ex; B.y -= ey; }
+      if (!mano && !baja && l > L * .96) { const nx = (A.x - ax) / l, ny = (A.y - C.y) / l; [A, B].forEach(p => { const v = (p.x - p.px) * nx + (p.y - p.py) * ny; p.px += nx * v * .92; p.py += ny * v * .92; }); } // llega al tope sin rebotar
     };
     const pinta = () => {
       const A = pts[N], B = pts[N + 1], o = lado / 2 - ax;
@@ -226,7 +228,7 @@
     const donde = e => { const s = conv.getBoundingClientRect(); return [e.clientX - s.left, e.clientY - s.top]; };
     pz.addEventListener('pointerdown', e => {
       if (e.button) return; e.preventDefault(); const [x, y] = donde(e), A = pts[N], B = pts[N + 1], ux = (B.x - A.x) / D, uy = (B.y - A.y) / D;
-      mano = { x, y, t: clamp(((x - A.x) * ux + (y - A.y) * uy) / D, .05, 1.7), u: (y - A.y) * ux - (x - A.x) * uy, id: e.pointerId }; tocado = true; clearTimeout(luego); pz.setPointerCapture(e.pointerId); pz.classList.add('cogido'); corre();
+      baja = 0; pts[0].y = 0; mano = { x, y, t: clamp(((x - A.x) * ux + (y - A.y) * uy) / D, .05, 1.7), u: (y - A.y) * ux - (x - A.x) * uy, id: e.pointerId }; tocado = true; clearTimeout(luego); pz.setPointerCapture(e.pointerId); pz.classList.add('cogido'); corre();
     });
     pz.addEventListener('pointermove', e => { if (mano && e.pointerId === mano.id) [mano.x, mano.y] = donde(e); });
     const suelta = () => { mano = null; pz.classList.remove('cogido'); };
