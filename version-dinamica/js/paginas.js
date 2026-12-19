@@ -49,23 +49,105 @@
     alLlegar(unas, juega, [.6, .8]);
   }
   const revisa = () => unas.forEach(juega);
+  // al tocarlas se repiten; si la pieza tiene una vuelta completa (data-otra), se usa esa, que empieza y termina igual
+  if (!reduce) $$('video[data-una]').forEach(v => {
+    const caja = v.parentElement; let otra = null, giro = false;
+    caja.classList.add('toca-v'); caja.tabIndex = 0; caja.setAttribute('role', 'button'); caja.setAttribute('aria-label', `${v.getAttribute('aria-label')}. ${v.dataset.dice || 'Repetir la animación'}`);
+    const va = async () => {
+      if (giro || (v.dataset.ya && !v.paused && !v.ended)) return;
+      if (!v.dataset.ya) { v.dataset.ya = 1; v.play().catch(() => {}); return; }
+      if (!v.dataset.otra) { await v.animate([{ opacity: 1 }, { opacity: 0 }], 160).finished; v.currentTime = 0; v.play(); v.animate([{ opacity: 0 }, { opacity: 1 }], 260); return; }
+      giro = true;
+      if (!otra) { otra = document.createElement('video'); otra.className = 'otra'; otra.muted = otra.playsInline = true; otra.setAttribute('aria-hidden', 'true'); otra.src = v.dataset.otra; caja.append(otra); otra.addEventListener('ended', () => { otra.classList.remove('on'); giro = false; }); }
+      otra.currentTime = 0; otra.play().then(() => otra.classList.add('on')).catch(() => { giro = false; });
+    };
+    caja.addEventListener('click', va); caja.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); va(); } });
+  });
 
-  /* ---------- Chats: los mensajes van llegando uno por uno, una sola vez */
-  const espera = ms => new Promise(ok => setTimeout(ok, ms));
-  if (!reduce) {
-    const chats = $$('[data-chat]'); chats.forEach(c => c.classList.add('vivo'));
-    alLlegar(chats, async c => {
-      const k = chats.indexOf(c), caja = $('.cel-m', c);
-      await espera(350 + (innerWidth > 800 ? k * 900 : 0));
-      for (const g of $$('.gl', c)) {
-        if (g.classList.contains('r')) {
-          const d = document.createElement('span'); d.className = 'cel-d'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i></i><i></i><i></i>';
-          caja.append(d); await espera(1150); d.remove();
-        }
-        g.classList.add('ya'); await espera(g.classList.contains('q') ? 750 : 1700);
-      }
-    }, .45);
+  /* ---------- Proveedores: la fila de logos pasa sin fin */
+  const prov = $('.marcas ul');
+  if (prov && !reduce) {
+    const v = document.createElement('div'); v.className = 'marcas-v'; prov.before(v); v.append(prov);
+    const base = [...prov.children]; for (let k = 0; k < 3; k++) base.forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); prov.append(c); });
+    $$('img', prov).forEach(i => { i.loading = 'eager'; });
   }
+
+  const espera = ms => new Promise(ok => setTimeout(ok, ms));
+  /* ---------- Médicos: las dudas salen del celular, primero la pregunta y luego la respuesta */
+  const dudas = reduce ? [] : $$('.duda'); dudas.forEach(d => d.classList.add('vivo'));
+  alLlegar(dudas, async d => { await espera(250 + (innerWidth > 800 ? dudas.indexOf(d) * 650 : 0)); d.classList.add('q'); await espera(900); d.classList.add('r'); }, .45);
+
+  /* ---------- Médicos: la carpeta del paso que eliges se levanta */
+  const pasos = $('.pasos'), carpe = $$('.carp-d span');
+  if (pasos && carpe.length) {
+    const li = $$('li', pasos); let solo = true;
+    const sube = k => { pasos.classList.add('ya'); li.forEach((l, i) => { l.classList.toggle('on', i === k); $('button', l).setAttribute('aria-pressed', i === k); }); carpe.forEach((c, i) => c.style.setProperty('--y', i === k ? ['-22%', '-26%', '-25%'][i] : i < k ? '-9%' : '0%')); };
+    li.forEach((l, i) => { l.addEventListener('click', () => { solo = false; sube(i); }); l.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { solo = false; sube(i); } }); });
+    if (reduce) sube(0); else {
+      carpe.forEach((c, i) => c.style.setProperty('--y', ['46%', '52%', '58%'][i]));
+      alLlegar([$('.carp')], async () => { for (let i = 0; i < 3; i++) { if (!solo) return; sube(i); await espera(1500); } if (solo) sube(0); }, .5);
+    }
+  }
+
+  /* ---------- Médicos: tú y nosotros, momento por momento */
+  const rol = $('.rol');
+  if (rol) {
+    const b = $$('.rol-t button', rol); let solo = !reduce, va = 0;
+    const pon = i => { va = i; rol.dataset.m = i; b.forEach((x, k) => x.setAttribute('aria-pressed', k === i)); };
+    b.forEach((x, i) => x.addEventListener('click', () => { solo = false; pon(i); }));
+    alLlegar([rol], async () => { for (let v = 0; v < 6; v++) { await espera(3200); if (!solo) return; pon((va + 1) % 3); } }, .4);
+  }
+
+  /* ---------- Eventos: una pieza va de un sitio a otro levantándose un poco a mitad de camino */
+  const mueve = (el, a, b, z) => {
+    const n = q => `translate(${q[0]}cqw,${q[1]}cqw) rotate(${q[2] || 0}deg) scale(${q[3] || 1})`, m = [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - 9, ((a[2] || 0) + (b[2] || 0)) / 2, 1.14];
+    el.style.transform = n(b); if (z !== undefined) setTimeout(() => { el.style.zIndex = z; }, reduce ? 0 : 420);
+    if (!reduce) el.animate([{ transform: n(a) }, { transform: n(m) }, { transform: n(b) }], { duration: 950, easing: 'cubic-bezier(.4,0,.2,1)' });
+  };
+
+  /* ---------- Eventos, boda: la llave y las argollas entran al sobre; el sobre saca o guarda la invitación */
+  const boda = $('.boda');
+  if (boda && $('.c1', boda)) {
+    const q = n => $('.c' + n, boda), dice = $('.toca', boda), cero = [0, 0, 0], S = { 1: 1, 3: 0, 4: 0, 5: 0 };
+    const va = { 3: [-30, -3, -62], 4: [23, 0, 90], 5: [21, -2, -90] };
+    [1, 2, 3, 4, 5].forEach(n => { q(n).style.zIndex = [0, 1, 3, 4, 4, 4][n]; });
+    const guarda = [0, 17, 0], tarjeta = on => { if (S[1] === on) return; S[1] = on; mueve(q(1), on ? guarda : cero, on ? cero : guarda); };
+    const pieza = n => { S[n] ^= 1; mueve(q(n), S[n] ? cero : va[n], S[n] ? va[n] : cero, S[n] ? 2 : 4); };
+    const texto = () => { dice.textContent = S[3] && S[4] ? 'Vuelo, hotel y traslado en una sola invitación' : S[3] ? 'El hotel ya va incluido' : S[4] ? 'Novios e invitados viajan juntos' : S[1] ? 'Toca la llave, las argollas o el sobre' : 'Toca el sobre para sacar la invitación'; };
+    q(3).addEventListener('click', () => { pieza(3); texto(); });
+    [4, 5].forEach(n => q(n).addEventListener('click', () => { pieza(n); setTimeout(() => { pieza(9 - n); texto(); }, 140); }));
+    q(2).addEventListener('click', () => { tarjeta(S[1] ^ 1); texto(); });
+    if (!reduce) { S[1] = 0; q(1).style.transform = 'translate(0,17cqw)'; alLlegar([boda], () => { setTimeout(() => { tarjeta(1); texto(); }, 500); }, .5); }
+  }
+
+  /* ---------- Eventos, staff: el pase se corta */
+  const pase = $('.pase');
+  if (pase && $('.c2', pase)) {
+    const c = $('.c2', pase), a = $('.c1', pase), d = $('.toca', pase); let roto = 0;
+    c.addEventListener('click', () => { roto ^= 1; const x = [0, 0, 0], y = [5.5, 2, 9], z = [-1.4, 0, -2]; mueve(c, roto ? x : y, roto ? y : x); mueve(a, roto ? x : z, roto ? z : x); d.textContent = roto ? 'Listo: todo tu staff, con una sola solicitud' : 'Toca la parte amarilla para cortar el pase'; });
+  }
+
+  /* ---------- Eventos, ver a quien quieres ver: la conversación la armas tú y sigue en WhatsApp */
+  const charla = $('.charla');
+  if (charla) {
+    const m = $('.wa-m', charla), o = $('.wa-o', charla); let turno = 0;
+    const di = (t, q) => { const p = document.createElement('p'); p.className = q; p.textContent = t; m.append(p); while (m.scrollHeight > m.clientHeight + 2 && m.children.length > 2) m.firstElementChild.remove(); };
+    const cs = async (t, yo) => { const d = document.createElement('span'); d.className = 'cel-d'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i></i><i></i><i></i>'; m.append(d); await espera(reduce ? 0 : 950); d.remove(); if (yo === turno) di(t, 'cs'); };
+    const boton = (t, fn, c) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; if (c) b.className = c; b.addEventListener('click', fn); return b; };
+    const elige = (ops, yo) => new Promise(ok => { o.replaceChildren(...ops.map(t => boton(t, () => { if (yo !== turno) return; o.replaceChildren(); di(t, 'yo'); ok(t); }))); });
+    const empieza = async () => {
+      const yo = ++turno; m.replaceChildren(); o.replaceChildren();
+      await espera(reduce ? 0 : 500); if (yo !== turno) return; di('Hola, quiero ir a un concierto con mis amigos.', 'yo');
+      await cs('¡Qué buen plan! ¿Cuántos viajan?', yo); if (yo !== turno) return;
+      const n = await elige(['Somos 2', 'Somos 4', 'Somos más de 6'], yo);
+      await cs('Listo. ¿Qué necesitan?', yo); if (yo !== turno) return;
+      const q = await elige(['Vuelos y hotel', 'Solo hotel', 'Todo el viaje'], yo);
+      await cs({ 'Vuelos y hotel': 'Te cotizamos los vuelos y un hotel cerca del recinto.', 'Solo hotel': 'Te cotizamos un hotel cerca del recinto.', 'Todo el viaje': 'Te cotizamos vuelos, hotel cerca del recinto y traslados.' }[q] + ' Lo único que te ocupa es el show.', yo); if (yo !== turno) return;
+      o.replaceChildren(boton('Seguir en WhatsApp', () => wa(`Hola, quiero ir a un concierto. ${n}. Necesitamos: ${q.toLowerCase()}.`), 'fin'), boton('Empezar de nuevo', empieza));
+    };
+    let ya = false; new MutationObserver(() => { if (charla.classList.contains('on') && !ya) { ya = true; empieza(); } }).observe(charla, { attributes: true, attributeFilter: ['class'] });
+  }
+
   /* ---------- Menú */
   const nav = $('#nav'), burger = $('.burger'), dark = $('[data-oscura]');
   burger.addEventListener('click', () => burger.setAttribute('aria-expanded', nav.classList.toggle('open')));
@@ -166,14 +248,14 @@
     const capa = document.createElement('div'), lz = document.createElement('canvas'), pz = document.createElement('div'), cx = lz.getContext('2d');
     const foto = new Image(), cinta = new Image(); foto.src = '../assets/mockups/carne-solo.webp'; cinta.src = '../assets/mockups/carne-cinta.webp'; foto.alt = ''; foto.draggable = false;
     capa.className = 'cuelga'; capa.style.position = 'absolute'; capa.setAttribute('aria-hidden', 'true'); pz.append(foto); capa.append(pz, lz); lz.style.pointerEvents = 'none';
-    const N = 9, DT = 1 / 120, pts = [];           // pts[0] fijo … pts[N] = argolla; pts[N+1] = peso del carné
+    const N = 9, DT = 1 / 120, VM = 2400 * DT, pts = [];           // pts[0] fijo … pts[N] = argolla; pts[N+1] = peso del carné
     let k, L, D, ax, W, lado, on = false, vis = false, t0 = 0, resto = 0, mano = null, tocado = false, quieto = 0, luego = 0, gy = 0, est = 1, baja = 0, alto0 = 0;
     const mide = () => {
       const s = conv.getBoundingClientRect(), h = hueco.getBoundingClientRect(), ancho = innerWidth > 1080;
       const alto = ancho ? s.height + Math.min(78, s.height * .11) : h.bottom - s.top - 8;
       k = Math.min(alto * .77 / 1601, h.width * (ancho ? 1.16 : .9) / 678); L = alto - 1485 * k; D = 900 * k; ax = h.left - s.left + h.width / 2 + 43 * k * .5; W = 186 * k;
       pz.style.width = 900 * k + 'px'; pz.style.transformOrigin = `${399 * k}px ${116 * k}px`;
-      const dpr = Math.min(devicePixelRatio || 1, 2); lado = L * 2 + W * 2; lz.width = lado * dpr; lz.height = (L * 2.1 + W) * dpr; lz.style.width = lado + 'px'; lz.style.height = L * 2.1 + W + 'px'; lz.style.left = ax - lado / 2 + 'px'; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const dpr = Math.min(devicePixelRatio || 1, 1.5); lado = L * 2 + W * 2; lz.width = lado * dpr; lz.height = (L * 2.1 + W) * dpr; lz.style.width = lado + 'px'; lz.style.height = L * 2.1 + W + 'px'; lz.style.left = ax - lado / 2 + 'px'; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     const cuelga = () => { pts.length = 0; for (let i = 0; i <= N; i++) pts.push({ x: ax, y: L * i / N }); pts.push({ x: ax, y: L + D }); pts.forEach(p => { p.px = p.x; p.py = p.y; }); };
     // entra ya colgado, un poco ladeado: lo que baja es el punto de donde cuelga, hasta el borde de lo azul
@@ -181,9 +263,9 @@
     const une = (a, b, d, wa, wb, f) => { const x = b.x - a.x, y = b.y - a.y, l = Math.hypot(x, y) || 1e-6, c = (l - d) / l * f / (wa + wb); a.x += x * c * wa; a.y += y * c * wa; b.x -= x * c * wb; b.y -= y * c * wb; };
     const paso = () => {
       const A = pts[N], B = pts[N + 1], C = pts[0];
-      if (baja) { baja = Math.min(1, baja + DT / .62); C.y = -alto0 * (1 - Math.pow(baja, 1.7)); if (baja === 1) baja = 0; }
+      if (baja) { baja = Math.min(1, baja + DT / 1.15); C.y = -alto0 * (1 - baja * baja * (3 - 2 * baja)); if (baja === 1) baja = 0; }
       est = mano ? Math.max(1, Math.hypot(A.x - ax, A.y - C.y) / L) : 1 + (est - 1) * .965; const s = L / N * est; // al soltar, la cinta se recoge sin golpe
-      for (let i = 1; i < pts.length; i++) { const p = pts[i], r = mano ? .97 : i > N ? .9945 : .97, vx = (p.x - p.px) * r, vy = (p.y - p.py) * r; p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + 3000 * DT * DT; }
+      for (let i = 1; i < pts.length; i++) { const p = pts[i], r = mano ? .97 : i > N ? .9945 : .97, vx = (p.x - p.px) * r, vy = (p.y - p.py) * r; const v = Math.hypot(vx, vy), f = v > VM ? VM / v : 1; p.px = p.x; p.py = p.y; p.x += vx * f; p.y += vy * f + 3000 * DT * DT; }
       for (let q = 0; q < 14; q++) {
         for (let i = 0; i < N; i++) une(pts[i], pts[i + 1], s, i ? 1 : 0, i === N - 1 ? .25 : 1, mano ? .55 : .9);
         une(A, B, D, 1, .35, 1);
@@ -192,9 +274,11 @@
           A.x += dx * wa * m; A.y += dy * wa * m; B.x += dx * wb * m; B.y += dy * wb * m;
         }
       }
-      const l = Math.hypot(A.x - ax, A.y - C.y), M = L * 1.75; if (l > M) { const ex = (A.x - ax) * (1 - M / l), ey = (A.y - C.y) * (1 - M / l); A.x -= ex; A.y -= ey; B.x -= ex; B.y -= ey; }
+      const l = Math.hypot(A.x - ax, A.y - C.y), M = L * 1.22; if (l > M) { const ex = (A.x - ax) * (1 - M / l), ey = (A.y - C.y) * (1 - M / l); A.x -= ex; A.y -= ey; B.x -= ex; B.y -= ey; }
       if (!mano && !baja && l > L * .96) { const nx = (A.x - ax) / l, ny = (A.y - C.y) / l; [A, B].forEach(p => { const v = (p.x - p.px) * nx + (p.y - p.py) * ny; p.px += nx * v * .92; p.py += ny * v * .92; }); } // llega al tope sin rebotar
     };
+    // la mano no lo lleva más allá de donde llega la cinta, ni por encima del borde
+    const alcance = (x, y) => { const R = L * 1.16 + mano.t * D, dx = x - ax, dy = Math.max(y, (L * .45 + mano.t * D * .55)), tope = dy * 1.05, d = clamp(dx, -tope, tope), l = Math.hypot(d, dy), f = l > R ? R / l : 1; return [ax + d * f, dy * f]; };
     const pinta = () => {
       const A = pts[N], B = pts[N + 1], o = lado / 2 - ax;
       const g = Math.atan2(B.x - A.x, B.y - A.y), v = (B.x - B.px) / DT; gy += (clamp(v * .022, -26, 26) - gy) * .12;
@@ -203,7 +287,9 @@
       if (!cinta.naturalWidth) return;
       const R = pts.slice(0, N + 1), c = (a, b, d, e, t) => .5 * (2 * b + (d - a) * t + (2 * a - 5 * b + 4 * d - e) * t * t + (3 * b - a - 3 * d + e) * t * t * t), C = [];
       R.forEach((p, i) => { if (i === N) return; const a = R[i - 1] || p, d = R[i + 1], e = R[i + 2] || { x: d.x + (B.x - A.x) / D * L / N, y: d.y + (B.y - A.y) / D * L / N }; for (let j = 0; j < 6; j++) C.push([c(a.x, p.x, d.x, e.x, j / 6) + o, c(a.y, p.y, d.y, e.y, j / 6)]); });
-      C.push([A.x + o, A.y]); C.push([A.x + o + (B.x - A.x) / D * 15 * k, A.y + (B.y - A.y) / D * 15 * k]);
+      C.push([A.x + o, A.y]);
+      { const [x, y] = C[C.length - 1], [u, w] = C[C.length - 5], l = Math.hypot(x - u, y - w) || 1; C.push([x + (x - u) / l * 13 * k, y + (y - w) / l * 13 * k]); } // remate derecho, sobre la argolla
+      { const [x, y] = C[0], [u, w] = C[3], l = Math.hypot(u - x, w - y) || 1; C.unshift([x - (u - x) / l * W, y - (w - y) / l * W]); } // la cinta viene de más arriba: nunca se ve el corte
       // silueta de una sola pieza (no se abre en las curvas) y adentro, la tela de la foto
       const giro = C.map((p, i) => { const a = C[Math.max(0, i - 2)], b = C[Math.min(C.length - 1, i + 2)]; return Math.atan2(b[1] - a[1], b[0] - a[0]) - Math.PI / 2; });
       const orilla = q => C.map(([x, y], i) => [x + Math.cos(giro[i]) * q * W / 2, y + Math.sin(giro[i]) * q * W / 2]);
@@ -230,7 +316,7 @@
       if (e.button) return; e.preventDefault(); const [x, y] = donde(e), A = pts[N], B = pts[N + 1], ux = (B.x - A.x) / D, uy = (B.y - A.y) / D;
       baja = 0; pts[0].y = 0; mano = { x, y, t: clamp(((x - A.x) * ux + (y - A.y) * uy) / D, .05, 1.7), u: (y - A.y) * ux - (x - A.x) * uy, id: e.pointerId }; tocado = true; clearTimeout(luego); pz.setPointerCapture(e.pointerId); pz.classList.add('cogido'); corre();
     });
-    pz.addEventListener('pointermove', e => { if (mano && e.pointerId === mano.id) [mano.x, mano.y] = donde(e); });
+    pz.addEventListener('pointermove', e => { if (mano && e.pointerId === mano.id) [mano.x, mano.y] = alcance(...donde(e)); });
     const suelta = () => { mano = null; pz.classList.remove('cogido'); };
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => pz.addEventListener(n, suelta));
     Promise.all([foto.decode(), cinta.decode()]).then(() => {
@@ -242,7 +328,7 @@
   }
 
   /* ---------- Scroll: barra, menú y piezas que crecen */
-  const bar = $('.progress'), grow = $$('[data-grow]'), now = new Map();
+  const resp = reduce ? null : $('.hue-f.resp'), bar = $('.progress'), grow = $$('[data-grow]'), now = new Map();
   let busy = false;
   const frame = () => {
     busy = false; let more = false;
@@ -253,6 +339,7 @@
       const top = el.matches('.final-in') ? el.parentElement.getBoundingClientRect().top + el.offsetTop : el.getBoundingClientRect().top;
       return [el, 1 - Math.pow(1 - clamp((vh - top) / (vh * (parseFloat(el.dataset.grow) || .8))), 1.5)];
     });
+    if (resp) { const b = resp.getBoundingClientRect(); resp.style.setProperty('--z', clamp((vh - b.top) / (vh + b.height)).toFixed(4)); }
     bar.style.setProperty('--sp', (scrollY / Math.max(1, document.documentElement.scrollHeight - vh)).toFixed(4));
     nav.classList.toggle('scrolled', scrollY > 10); nav.classList.toggle('on-photo', over);
     goals.forEach(([el, to]) => el.style.setProperty('--g', soft(el, to, .13).toFixed(4)));
