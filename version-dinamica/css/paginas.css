@@ -557,3 +557,12 @@ html[data-paleta=sitio] main .pac-f b{color:var(--primary)}
 
 /* lo que sobresale nunca hace que la página se mueva hacia los lados */
 main{overflow-x:clip}
+/* ---------- Celular: los tres chats se ven completos, cortados donde acaba la conversación; las especialidades en tarjetas */
+@media (max-width:800px){
+  .dudas{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:22px 0 0;padding:0;overflow:visible}
+  .duda{height:420px;overflow:hidden;-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
+  .duda .cel{height:600px}
+  .esp2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0;overflow:visible;cursor:auto}
+  .esp2 li{width:auto;aspect-ratio:4/5}.esp2 li div{left:14px;right:12px;bottom:14px}.esp2 span{margin-bottom:6px;font-size:.75rem}
+  html[data-paleta=sitio] main .esp2 h3{font-size:1rem}
+}
