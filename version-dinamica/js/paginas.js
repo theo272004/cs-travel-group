@@ -100,10 +100,36 @@
     sig && sig.addEventListener('click', () => l.scrollBy({ left: paso(), behavior: reduce ? 'auto' : 'smooth' }));
     l.addEventListener('scroll', estado, { passive: true }); addEventListener('resize', estado); estado();
     let x0 = 0, s0 = 0, abajo = false;
-    l.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; abajo = true; x0 = e.clientX; s0 = l.scrollLeft; });
+    l.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || sec.classList.contains('fija')) return; abajo = true; x0 = e.clientX; s0 = l.scrollLeft; });
     addEventListener('pointermove', e => { if (!abajo) return; const d = e.clientX - x0; if (Math.abs(d) > 4) l.classList.add('arrastra'); l.scrollLeft = s0 - d; });
     addEventListener('pointerup', () => { if (!abajo) return; abajo = false; if (!l.classList.contains('arrastra')) return; const p = paso(), s = l.scrollLeft; l.classList.remove('arrastra'); l.scrollLeft = s; l.scrollTo({ left: Math.round(s / p) * p, behavior: 'smooth' }); });
     see([c], 'on', { threshold: .3 });
+
+    /* En computador la sección se queda quieta y el scroll pasa las tarjetas; al ver la última, sigue bajando */
+    const w = sec.querySelector('.wrap'), mq = matchMedia('(min-width: 801px)');
+    let dist = 0, arriba = 0, pad = 0;
+    const medir = () => {
+      sec.style.height = ''; sec.classList.toggle('fija', mq.matches && !reduce);
+      if (!sec.classList.contains('fija')) { dist = 0; return; }
+      dist = Math.max(0, l.scrollWidth - l.clientWidth);
+      const nav = document.querySelector('.nav'), hn = nav ? nav.offsetHeight : 0;
+      pad = parseFloat(getComputedStyle(sec).paddingTop) || 0;
+      arriba = Math.max(hn + 12, (innerHeight + hn - w.offsetHeight) / 2);
+      w.style.top = arriba + 'px';
+      sec.style.height = (sec.offsetHeight + dist) + 'px';
+      mover();
+    };
+    const mover = () => {
+      if (!dist) return;
+      const y = arriba - (sec.getBoundingClientRect().top + pad);
+      l.scrollLeft = Math.min(dist, Math.max(0, y));
+    };
+    addEventListener('scroll', mover, { passive: true });
+    addEventListener('resize', medir); mq.addEventListener('change', medir);
+    addEventListener('load', medir); medir();
+    const pasar = d => { if (!dist) return false; const r = sec.getBoundingClientRect().top + pad; const yAct = arriba - r; const obj = Math.min(dist, Math.max(0, Math.round((yAct + d) / paso()) * paso())); scrollBy({ top: obj - yAct, behavior: reduce ? 'auto' : 'smooth' }); return true; };
+    ant && ant.addEventListener('click', e => { if (pasar(-paso())) e.stopImmediatePropagation(); }, true);
+    sig && sig.addEventListener('click', e => { if (pasar(paso())) e.stopImmediatePropagation(); }, true);
   });
 
   /* ---------- Proveedores: la fila de logos pasa sin fin */

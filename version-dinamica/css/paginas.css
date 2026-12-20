@@ -566,3 +566,5 @@ main{overflow-x:clip}
   .esp2 li{width:auto;aspect-ratio:4/5}.esp2 li div{left:14px;right:12px;bottom:14px}.esp2 span{margin-bottom:6px;font-size:.75rem}
   html[data-paleta=sitio] main .esp2 h3{font-size:1rem}
 }
+/* ---------- Especialidades en computador: la sección se queda y el scroll pasa las tarjetas */
+#especialidades.fija{box-sizing:border-box}#especialidades.fija>.wrap{position:sticky}#especialidades.fija .esp2{margin-left:calc(50% - 50vw);padding-left:calc(50vw - 50%);scroll-snap-type:none;cursor:auto}
