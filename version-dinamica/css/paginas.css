@@ -414,16 +414,11 @@ main .pact.dark:has(+ .final){position:relative;z-index:2;box-shadow:0 10px 26px
 
 /* ---------- Piezas sueltas en capas */
 .capas{container-type:size}
-.capas>*,.carp-d span{position:absolute}
+.capas>*{position:absolute}
 .capas img{display:block;width:100%;height:auto;object-fit:fill}
 .capas .c0{inset:0;height:100%;object-fit:cover;border-radius:var(--r)}
 .capas button{padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .capas button:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-radius:14px}
-.guia figure.carp{overflow:visible;background:none}
-.guia figure.carp img:not(.c0){position:static;height:auto;object-fit:fill}
-.carp-d{inset:0;clip-path:inset(-60% -10% 6% -10%);pointer-events:none}.carp-d>div{position:absolute;inset:0}
-.carp-d span{transform:translateY(var(--y,0));transition:transform .8s var(--ease);filter:drop-shadow(0 -3px 7px rgba(3,27,52,.2))}
-.carp .c4{pointer-events:none}
 
 #roles .pg-head{max-width:none;margin-bottom:0}html[data-paleta=sitio] main #roles h2{max-width:none}#roles .lead2{max-width:none}
 /* ---------- Médicos: quién hace qué. Las personas se salen de su tarjeta */
