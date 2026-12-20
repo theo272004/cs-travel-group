@@ -409,6 +409,7 @@ main .pact.dark:has(+ .final){position:relative;z-index:2;box-shadow:0 10px 26px
 /* ---------- Lo que sale del recuadro: el recuadro ya viene en la imagen, sobre blanco */
 :is(.guia,.llegan) figure.sale{aspect-ratio:var(--r);overflow:visible;border-radius:0;background:none}
 @media (min-width:1081px){:is(.guia,.llegan) figure.sale{width:min(100%,calc((100svh - 190px)*(var(--r))))}}
+figure.sale canvas{position:absolute;inset:0;width:100%;height:100%}
 .toca-v{cursor:pointer}.toca-v:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:12px}
 .otra{position:absolute!important;inset:0;pointer-events:none;opacity:0}.otra.on{opacity:1}
 

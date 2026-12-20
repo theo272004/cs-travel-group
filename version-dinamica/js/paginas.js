@@ -64,6 +64,33 @@
     caja.addEventListener('click', va); caja.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); va(); } });
   });
 
+  /* ---------- Piezas que se abren al bajar: arrancan a medio abrir y el scroll las termina (cuadros sueltos en un canvas) */
+  if (!reduce) $$('img[data-abre]').forEach(img => {
+    const n = +img.dataset.abre, ruta = k => img.dataset.cuadros.replace('#', String(k).padStart(2, '0')), caja = img.parentElement;
+    const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true');
+    c.width = 1130; c.height = 960;
+    const ctx = c.getContext('2d'), fotos = [];
+    let va = 0, raf = 0, puesto = -1;
+    const meta = () => { const r = caja.getBoundingClientRect(), fin = innerHeight * .24, ini = innerHeight * .64; return clamp((ini - r.top) / Math.max(1, ini - fin)) * (n - 1); };
+    const pinta = () => {
+      let k = Math.round(va); while (k > 0 && !fotos[k]) k--;
+      if (k !== puesto && fotos[k]) { ctx.drawImage(fotos[k], 0, 0, c.width, c.height); puesto = k; }
+    };
+    const paso = () => { const m = meta(); va += (m - va) * .16; if (Math.abs(m - va) < .05) va = m; pinta(); raf = va === m ? 0 : requestAnimationFrame(paso); };
+    const mueve = () => { if (!raf) raf = requestAnimationFrame(paso); };
+    const carga = k => { const f = new Image(); f.src = ruta(k); return f.decode().then(() => { fotos[k] = f; mueve(); }).catch(() => {}); };
+    const io = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return; io.disconnect();
+      carga(0).then(() => {
+        if (!fotos[0]) return;
+        va = meta(); pinta(); caja.append(c); img.style.visibility = 'hidden';
+        for (let k = 1; k < n; k++) carga(k);
+        addEventListener('scroll', mueve, { passive: true }); addEventListener('resize', mueve);
+      });
+    }, { rootMargin: '1200px' });
+    io.observe(caja);
+  });
+
   /* ---------- Proveedores: la fila de logos pasa sin fin */
   const prov = $('.marcas ul');
   if (prov && !reduce) {
