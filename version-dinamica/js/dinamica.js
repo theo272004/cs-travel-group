@@ -570,8 +570,8 @@ document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('
   const show = s => {
     if (s === last) return;
     last = s;
-    // las burbujas de vidrio salen cuando el panel terminó de armarse
-    if (stage) stage.style.setProperty('--hv', s >= STEPS ? 1 : 0);
+    // las burbujas de vidrio salen temprano, mientras el panel todavía se arma
+    if (stage) { stage.style.setProperty('--hv1', s >= 3 ? 1 : 0); stage.style.setProperty('--hv2', s >= 5 ? 1 : 0); }
     at.forEach(el => el.classList.toggle('on', s >= +el.dataset.at));
     nums.forEach(el => {
       const host = el.closest('[data-at]');
@@ -591,8 +591,8 @@ document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('
   // Si se vuelve a subir hasta la portada, se reinicia para que se vea otra vez.
   // Pausa antes de cada paso (ms): menú, saludo, cifras, cifras, cola, barras, medidor, tabla,
   // aviso 1, aviso 2 + cambio de estado, aviso 3 + aprobada, burbujas
-  const WAIT = [0, 380, 380, 420, 480, 520, 480, 480, 650, 1100, 1100, 700];
-  const START = .1;
+  const WAIT = [0, 240, 260, 320, 360, 400, 380, 380, 480, 950, 1000, 400];
+  const START = .04;
   let step = 0, timer = 0, running = false;
   const next = () => {
     show(++step);

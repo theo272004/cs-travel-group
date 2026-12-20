@@ -407,8 +407,9 @@ html[data-paleta=sitio] .grid-wrap{display:grid}
 html[data-paleta=sitio] .xgrid{margin-top:40px}
 html[data-paleta=sitio] .tile-main{position:relative;z-index:2;overflow:visible;background:linear-gradient(180deg,#0B2545,#031B34);padding:1.1%;border-radius:clamp(6px,.7vw,12px);box-shadow:0 2px 6px rgba(6,43,85,.10),0 30px 70px rgba(6,43,85,.22)}
 html[data-paleta=sitio] .tile-main>img{width:100%;height:100%;object-fit:contain;object-position:center;border-radius:clamp(4px,.45vw,8px);background:#EAF6FF}
-/* tarjetas de vidrio pegadas al panel: tamaño constante mientras el panel se encoge, y se desvanecen */
-html[data-paleta=sitio] .tile-main .hv-glass{--k:calc(1 / (var(--s0,2.3) - (var(--s0,2.3) - 1) * var(--e,0)));transform:scale(var(--k));opacity:min(var(--hv,0),calc(1 - var(--e,0) * 3));transition:opacity .4s;animation:none;white-space:nowrap;padding:16px 20px}
+/* tarjetas de vidrio pegadas al panel: se achican con él y se van cuando la galería ya está completa */
+.hv-left{--hv:var(--hv1,0)}.hv-right{--hv:var(--hv2,0)}
+html[data-paleta=sitio] .tile-main .hv-glass{--k:calc((1 - .4 * var(--e,0)) / (var(--s0,2.3) - (var(--s0,2.3) - 1) * var(--e,0)));transform:scale(var(--k));opacity:min(var(--hv,0),calc(3.4 - var(--e,0) * 4));transition:opacity .4s;animation:none;white-space:nowrap;padding:16px 20px}
 html[data-paleta=sitio] .tile-main .hv-left{left:auto;right:calc(100% - 9%);bottom:12%;top:auto;transform-origin:100% 100%}
 html[data-paleta=sitio] .tile-main .hv-right{right:auto;left:calc(100% - 9%);top:26%;transform-origin:0 0}
 @media (max-width:800px){
@@ -1141,7 +1142,7 @@ html[data-paleta=sitio] .hero-top{padding-top:132px}
 @media (min-width:801px) and (prefers-reduced-motion:no-preference){
   html[data-paleta=sitio] .tile-main .hv-glass{transition:opacity .9s var(--ease),translate 1.1s var(--ease)}
   html[data-paleta=sitio] .tile-main .hv-left{translate:calc((1 - var(--hv,0)) * 90px) 0}
-  html[data-paleta=sitio] .tile-main .hv-right{translate:calc((1 - var(--hv,0)) * -90px) 0;transition-delay:.18s}
+  html[data-paleta=sitio] .tile-main .hv-right{translate:calc((1 - var(--hv,0)) * -90px) 0}
 }
 
 /* Apariciones más suaves: menos recorrido, más tiempo, y escalonadas */

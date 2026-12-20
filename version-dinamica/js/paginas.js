@@ -50,7 +50,7 @@
   }
   const revisa = () => unas.forEach(juega);
   // al tocarlas se repiten; si la pieza tiene una vuelta completa (data-otra), se usa esa, que empieza y termina igual
-  if (!reduce) $$('video[data-una]').forEach(v => {
+  if (!reduce) $$('video[data-una]:not([data-quieta])').forEach(v => {
     const caja = v.parentElement; let otra = null, giro = false;
     caja.classList.add('toca-v'); caja.tabIndex = 0; caja.setAttribute('role', 'button'); caja.setAttribute('aria-label', `${v.getAttribute('aria-label')}. ${v.dataset.dice || 'Repetir la animación'}`);
     const va = async () => {
@@ -73,30 +73,9 @@
   }
 
   const espera = ms => new Promise(ok => setTimeout(ok, ms));
-  /* ---------- Médicos: las dudas salen del celular, primero la pregunta y luego la respuesta */
+  /* ---------- Médicos: cada celular muestra su conversación, uno después del otro */
   const dudas = reduce ? [] : $$('.duda'); dudas.forEach(d => d.classList.add('vivo'));
-  alLlegar(dudas, async d => { await espera(250 + (innerWidth > 800 ? dudas.indexOf(d) * 650 : 0)); d.classList.add('q'); await espera(900); d.classList.add('r'); }, .45);
-
-  /* ---------- Médicos: la carpeta del paso que eliges se levanta */
-  const pasos = $('.pasos'), carpe = $$('.carp-d span');
-  if (pasos && carpe.length) {
-    const li = $$('li', pasos); let solo = true;
-    const sube = k => { pasos.classList.add('ya'); li.forEach((l, i) => { l.classList.toggle('on', i === k); $('button', l).setAttribute('aria-pressed', i === k); }); carpe.forEach((c, i) => c.style.setProperty('--y', i === k ? ['-22%', '-26%', '-25%'][i] : i < k ? '-9%' : '0%')); };
-    li.forEach((l, i) => { l.addEventListener('click', () => { solo = false; sube(i); }); l.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { solo = false; sube(i); } }); });
-    if (reduce) sube(0); else {
-      carpe.forEach((c, i) => c.style.setProperty('--y', ['46%', '52%', '58%'][i]));
-      alLlegar([$('.carp')], async () => { for (let i = 0; i < 3; i++) { if (!solo) return; sube(i); await espera(1500); } if (solo) sube(0); }, .5);
-    }
-  }
-
-  /* ---------- Médicos: tú y nosotros, momento por momento */
-  const rol = $('.rol');
-  if (rol) {
-    const b = $$('.rol-t button', rol); let solo = !reduce, va = 0;
-    const pon = i => { va = i; rol.dataset.m = i; b.forEach((x, k) => x.setAttribute('aria-pressed', k === i)); };
-    b.forEach((x, i) => x.addEventListener('click', () => { solo = false; pon(i); }));
-    alLlegar([rol], async () => { for (let v = 0; v < 6; v++) { await espera(3200); if (!solo) return; pon((va + 1) % 3); } }, .4);
-  }
+  alLlegar(dudas, async d => { await espera(200 + (innerWidth > 800 ? dudas.indexOf(d) * 500 : 0)); d.classList.add('ya'); }, .4);
 
   /* ---------- Eventos: una pieza va de un sitio a otro levantándose un poco a mitad de camino */
   const mueve = (el, a, b, z) => {
@@ -104,21 +83,6 @@
     el.style.transform = n(b); if (z !== undefined) setTimeout(() => { el.style.zIndex = z; }, reduce ? 0 : 420);
     if (!reduce) el.animate([{ transform: n(a) }, { transform: n(m) }, { transform: n(b) }], { duration: 950, easing: 'cubic-bezier(.4,0,.2,1)' });
   };
-
-  /* ---------- Eventos, boda: la llave y las argollas entran al sobre; el sobre saca o guarda la invitación */
-  const boda = $('.boda');
-  if (boda && $('.c1', boda)) {
-    const q = n => $('.c' + n, boda), dice = $('.toca', boda), cero = [0, 0, 0], S = { 1: 1, 3: 0, 4: 0, 5: 0 };
-    const va = { 3: [-30, -3, -62], 4: [23, 0, 90], 5: [21, -2, -90] };
-    [1, 2, 3, 4, 5].forEach(n => { q(n).style.zIndex = [0, 1, 3, 4, 4, 4][n]; });
-    const guarda = [0, 17, 0], tarjeta = on => { if (S[1] === on) return; S[1] = on; mueve(q(1), on ? guarda : cero, on ? cero : guarda); };
-    const pieza = n => { S[n] ^= 1; mueve(q(n), S[n] ? cero : va[n], S[n] ? va[n] : cero, S[n] ? 2 : 4); };
-    const texto = () => { dice.textContent = S[3] && S[4] ? 'Vuelo, hotel y traslado en una sola invitación' : S[3] ? 'El hotel ya va incluido' : S[4] ? 'Novios e invitados viajan juntos' : S[1] ? 'Toca la llave, las argollas o el sobre' : 'Toca el sobre para sacar la invitación'; };
-    q(3).addEventListener('click', () => { pieza(3); texto(); });
-    [4, 5].forEach(n => q(n).addEventListener('click', () => { pieza(n); setTimeout(() => { pieza(9 - n); texto(); }, 140); }));
-    q(2).addEventListener('click', () => { tarjeta(S[1] ^ 1); texto(); });
-    if (!reduce) { S[1] = 0; q(1).style.transform = 'translate(0,17cqw)'; alLlegar([boda], () => { setTimeout(() => { tarjeta(1); texto(); }, 500); }, .5); }
-  }
 
   /* ---------- Eventos, staff: el pase se corta */
   const pase = $('.pase');
