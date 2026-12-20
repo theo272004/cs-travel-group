@@ -40,7 +40,7 @@
     '.cookie-banner__btn--accept:hover{filter:brightness(1.05)}' +
     '.cookie-banner__btn--ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}' +
     '.cookie-banner__btn--ghost:hover{background:rgba(255,255,255,.08)}' +
-    '@media (max-width:560px){.cookie-banner{bottom:12px}.cookie-banner__inner{flex-direction:column;align-items:stretch;gap:12px;padding:16px}.cookie-banner__btn{flex:1}}' +
+    '@media (max-width:560px){.cookie-banner{bottom:12px}.cookie-banner__inner{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:12px;padding:16px}.cookie-banner__text{flex:none}.cookie-banner__btn{flex:1}}' +
     '@media (prefers-reduced-motion:reduce){.cookie-banner{transition:none}}';
 
   function ready(fn) {
