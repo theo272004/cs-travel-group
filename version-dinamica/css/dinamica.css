@@ -299,7 +299,7 @@ h2{font-size:clamp(2rem,4vw,3.4rem);font-weight:800;color:var(--primary)}
 .hs-f{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:8px 14px;border-radius:10px;position:relative;cursor:text}
 .hs-f+.hs-f::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:1px;background:#dfe6ee}
 .hs-f:focus-within{background:#eef4fd}.hs-f:focus-within::before,.hs-f:focus-within+.hs-f::before{opacity:0}
-.hs-f span{font:600 .7rem/1.2 var(--fb);color:var(--secondary)}
+.hs-f span{font:600 .75rem/1.2 var(--fb);color:var(--secondary)}
 .hs-f input,.hs-f select{border:0;background:none;padding:0;font:600 .95rem/1.4 var(--fb);color:var(--primary);width:100%;outline:0;min-height:24px;-webkit-appearance:none;appearance:none}
 .hs-f select{cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23487395' stroke-width='1.6'/%3E%3C/svg%3E") right 2px center no-repeat;padding-right:16px}
 .hs-f input::placeholder{color:#7a8ea4;font-weight:500}
@@ -412,6 +412,7 @@ html[data-paleta=sitio] .tile-main>img{width:100%;height:100%;object-fit:contain
 html[data-paleta=sitio] .tile-main .hv-glass{--k:calc((1 - .4 * var(--e,0)) / (var(--s0,2.3) - (var(--s0,2.3) - 1) * var(--e,0)));transform:scale(var(--k));opacity:min(var(--hv,0),calc(3.4 - var(--e,0) * 4));transition:opacity .4s;animation:none;white-space:nowrap;padding:16px 20px}
 html[data-paleta=sitio] .tile-main .hv-left{left:auto;right:calc(100% - 9%);bottom:12%;top:auto;transform-origin:100% 100%}
 html[data-paleta=sitio] .tile-main .hv-right{right:auto;left:calc(100% - 9%);top:26%;transform-origin:0 0}
+@media (max-width:1100px){html[data-paleta=sitio] .tile-main .hv-glass{display:none}}
 @media (max-width:800px){
   html[data-paleta=sitio] .hero-top{padding:104px 0 24px}
   html[data-paleta=sitio] .explode{height:220vh}
@@ -744,7 +745,7 @@ button.btn{font-family:var(--fb)}
 .calc-tabs span.on{color:var(--primary);box-shadow:inset 0 -3px 0 var(--accent)}
 .calc-body{padding:24px;display:grid;gap:12px}
 .calc-f{border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-size:.88rem;color:var(--text-2)}
-.calc-f b{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--secondary);margin-bottom:3px}
+.calc-f b{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--secondary);margin-bottom:3px}
 .calc-body .btn{justify-content:center}
 .calc-note{font-size:.76rem;color:var(--text-2);text-align:center;padding:10px;background:var(--bg)}
 .calc-src{font-size:.82rem;color:var(--text-2);margin-top:14px;line-height:1.5}

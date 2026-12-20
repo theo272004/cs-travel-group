@@ -441,7 +441,7 @@ html[data-paleta=sitio] main .rol h3{font-size:1.375rem;line-height:1.2;color:va
 html[data-paleta=sitio] main .pac-h h2{max-width:none;margin-inline:auto}.pac-h .lead2{max-width:96ch;margin:12px auto 0}
 .dudas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1080px;margin:clamp(18px,3.2svh,34px) auto 0;padding:0;list-style:none}
 .duda{display:grid;justify-items:center}
-.duda .cel{width:auto;height:clamp(470px,calc(100svh - 370px),620px);aspect-ratio:756/1540;margin:0;filter:drop-shadow(0 18px 22px rgba(3,27,52,.18))}
+.duda .cel{width:auto;height:min(clamp(470px,calc(100svh - 370px),620px),calc((100vw - 120px) / 3 * 2.037));aspect-ratio:756/1540;margin:0;filter:drop-shadow(0 18px 22px rgba(3,27,52,.18))}
 .duda .cel-p{inset:1.6% 3.2%;border-radius:13.5cqw;background:#F2F5F9;color:var(--text)}
 .cel-s{flex:none;position:relative;display:flex;justify-content:space-between;align-items:center;margin:0;padding:5cqw 8cqw 2cqw;background:#fff;font:600 4.9cqw/1 var(--fb);color:var(--primary)}
 .cel-s i{position:absolute;left:50%;top:3cqw;width:29cqw;height:8.4cqw;border-radius:99px;background:#0A0B0E;transform:translateX(-50%)}
