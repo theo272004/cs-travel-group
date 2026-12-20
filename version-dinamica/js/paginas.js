@@ -91,6 +91,21 @@
     io.observe(caja);
   });
 
+  /* ---------- Carrusel de especialidades: flechas, arrastre con el mouse y entrada una vez */
+  $$('[data-carr]').forEach(c => {
+    const sec = c.closest('section'), l = c.querySelector('ul'), ant = sec.querySelector('.esp-n .ant'), sig = sec.querySelector('.esp-n .sig');
+    const paso = () => { const li = l.children[0], g = parseFloat(getComputedStyle(l).columnGap) || 0; return li ? li.offsetWidth + g : 300; };
+    const estado = () => { if (!ant) return; ant.disabled = l.scrollLeft < 4; sig.disabled = l.scrollLeft > l.scrollWidth - l.clientWidth - 4; };
+    ant && ant.addEventListener('click', () => l.scrollBy({ left: -paso(), behavior: reduce ? 'auto' : 'smooth' }));
+    sig && sig.addEventListener('click', () => l.scrollBy({ left: paso(), behavior: reduce ? 'auto' : 'smooth' }));
+    l.addEventListener('scroll', estado, { passive: true }); addEventListener('resize', estado); estado();
+    let x0 = 0, s0 = 0, abajo = false;
+    l.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; abajo = true; x0 = e.clientX; s0 = l.scrollLeft; });
+    addEventListener('pointermove', e => { if (!abajo) return; const d = e.clientX - x0; if (Math.abs(d) > 4) l.classList.add('arrastra'); l.scrollLeft = s0 - d; });
+    addEventListener('pointerup', () => { if (!abajo) return; abajo = false; if (!l.classList.contains('arrastra')) return; const p = paso(), s = l.scrollLeft; l.classList.remove('arrastra'); l.scrollLeft = s; l.scrollTo({ left: Math.round(s / p) * p, behavior: 'smooth' }); });
+    see([c], 'on', { threshold: .3 });
+  });
+
   /* ---------- Proveedores: la fila de logos pasa sin fin */
   const prov = $('.marcas ul');
   if (prov && !reduce) {

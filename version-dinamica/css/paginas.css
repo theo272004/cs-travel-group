@@ -422,19 +422,64 @@ figure.sale canvas{position:absolute;inset:0;width:100%;height:100%}
 .capas button:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-radius:14px}
 
 #roles .pg-head{max-width:none;margin-bottom:0}html[data-paleta=sitio] main #roles h2{max-width:none}#roles .lead2{max-width:none}
-/* ---------- Médicos: quién hace qué. Las personas se salen de su tarjeta */
-.rol{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:20px;margin-top:clamp(64px,10svh,96px)}
-.rol article{position:relative;display:flex;flex-direction:column;border-radius:var(--r);background:#DCE9F6;color:var(--primary)}
-.rol .rol-cs{background:#0F5EA8}
-.rol article>img{position:absolute;left:50%;bottom:150px;width:auto;height:calc(100% - 150px + 58px);max-width:none;transform:translateX(-50%);-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent);pointer-events:none}
-.rol article{padding-top:clamp(180px,27svh,270px)}
-.rol article>div{position:relative;display:flex;flex-direction:column;height:178px;padding:20px 26px;border-radius:var(--r);background:#fff}
-html[data-paleta=sitio] main .rol h3{font-size:1.375rem;line-height:1.2;color:var(--primary)}
-.rol ul{display:grid;gap:9px 24px;margin:14px 0 0;padding:0;list-style:none}.rol-cs ul{grid-template-columns:1fr 1fr}
-.rol li{display:flex;align-items:center;gap:10px;font:600 1rem/1.3 var(--fb);color:var(--primary)}
-.rol li svg{flex:none;width:22px;height:22px;padding:4px;border-radius:50%;background:#E3EDF8;fill:none;stroke:#0F5EA8;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
-@media (prefers-reduced-motion:no-preference){.rol li svg{transform:scale(0);transition:transform .5s var(--ease) calc(.35s + var(--i)*.12s)}.rol-cs li svg{transition-delay:calc(.8s + var(--i)*.12s)}.rol.on li svg{transform:none}}
-@media (max-width:800px){.rol article{overflow-x:clip}.rol{grid-template-columns:minmax(0,1fr);gap:72px}.rol article{padding-top:200px}.rol article>div{height:auto;padding:18px 20px}.rol article>img{top:-48px;bottom:auto;height:280px}.rol-cs ul{gap:10px 14px}.rol li{font-size:.9375rem;align-items:flex-start}}
+/* ---------- Médicos: el viaje del paciente, repartido. Lo tuyo en blanco; lo nuestro en la ruta */
+.ruta{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4.4vw,72px);margin-top:clamp(20px,3.6svh,44px)}
+.ruta-f{position:relative;margin:0;min-height:420px;border-radius:var(--r);overflow:hidden;background:var(--navy-deep)}
+.ruta-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.ruta-f figcaption{position:absolute;left:16px;right:16px;bottom:16px;padding:16px 20px;border-radius:var(--r-in);background:#fff;font:500 .9375rem/1.45 var(--fb);color:var(--text-2)}
+.ruta-f b{display:block;margin-bottom:2px;font:700 1.25rem/1.25 var(--fh);letter-spacing:-.015em;color:var(--primary)}
+.ruta-v{position:relative;align-self:center}
+.ruta-v::before{content:"";position:absolute;left:11px;top:34px;bottom:96px;width:2px;background:rgba(255,255,255,.24);transform-origin:50% 0}
+.ruta-e{margin:0;padding:0 0 6px 36px;font:600 .875rem/1.3 var(--fb);color:rgba(255,255,255,.66)}
+.ruta-g{margin:0 0 12px;padding:0;list-style:none}
+.ruta-g li{position:relative;display:flex;align-items:center;gap:14px;min-height:44px;padding:5px 0 5px 36px;border-top:1px solid rgba(255,255,255,.12);font:600 1.0625rem/1.3 var(--fb);color:#fff}
+.ruta-g li i{position:absolute;left:6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#5AA4EC;box-shadow:0 0 0 5px rgba(90,164,236,.2)}
+.ruta-g li span{flex:1}
+.ruta-g li em{flex:none;padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.1);font:600 .8125rem/1 var(--fb);font-style:normal;color:#fff}
+.ruta-tu{position:relative;z-index:1;--sube:clamp(40px,6svh,62px);margin:var(--sube) 0 12px -16px;padding:12px clamp(150px,30%,230px) 2px 16px;border-radius:var(--r-in);background:#fff}
+.ruta-tu .ruta-e{color:var(--text-2)}
+.ruta-tu .ruta-g{margin:0}.ruta-tu .ruta-g li{border-top-color:#E5EAF0;color:var(--primary)}
+.ruta-tu .ruta-g li i{background:var(--accent);box-shadow:0 0 0 5px rgba(255,210,31,.3)}
+.ruta-tu .ruta-g li em{background:var(--accent);color:var(--primary)}
+.ruta-tu>img{position:absolute;right:6px;bottom:0;width:auto;height:calc(100% + var(--sube));max-width:none;-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent);pointer-events:none}
+.ruta-s{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding-left:36px}
+.ruta-s b{flex-basis:100%;margin-bottom:2px;font:600 .875rem/1.3 var(--fb);color:rgba(255,255,255,.66)}
+.ruta-s span{display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 7px;border:1px solid rgba(255,255,255,.18);border-radius:99px;font:600 .9375rem/1.2 var(--fb);color:#fff}
+.ruta-s svg{width:22px;height:22px;padding:4px;border-radius:50%;background:rgba(255,255,255,.14);fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:no-preference){
+  .ruta-v::before{transform:scaleY(0);transition:transform 1.8s var(--ease) .2s}.ruta.on .ruta-v::before{transform:none}
+  .ruta-g li,.ruta-e,.ruta-s{opacity:0;transform:translateY(10px);transition:opacity .5s calc(.2s + var(--d,0)*.16s),transform .7s var(--ease) calc(.2s + var(--d,0)*.16s)}
+  .ruta-tu{opacity:0;transform:translateY(16px) scale(.98);transition:opacity .6s .75s,transform .9s var(--ease) .75s}
+  .ruta-tu>img{opacity:0;transform:translateY(24px);transition:opacity .7s 1.05s,transform 1s var(--ease) 1.05s}
+  .ruta.on :is(.ruta-g li,.ruta-e,.ruta-s,.ruta-tu,.ruta-tu>img){opacity:1;transform:none}
+}
+#roles .pg-head{max-width:none;margin-bottom:0}html[data-paleta=sitio] main #roles h2{max-width:none}#roles .lead2{max-width:none}
+@media (max-width:900px){
+  .ruta{grid-template-columns:minmax(0,1fr)}.ruta-f{min-height:0;aspect-ratio:4/3}.ruta-f img{object-position:50% 22%}
+  .ruta-tu{padding-right:42%}.ruta-tu>img{right:0;width:46%;height:auto;max-height:calc(100% + var(--sube));object-fit:contain;object-position:100% 100%}.ruta-g li{font-size:1rem}.ruta-g li em{display:none}.ruta-tu .ruta-g li em{display:none}
+}
+
+/* ---------- Médicos: especialidades en carrusel que llega al borde */
+#especialidades .pg-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;max-width:none}
+#especialidades .pg-head h2{max-width:20ch}
+.esp-n{flex:none;display:flex;gap:10px}
+.esp-n button{display:grid;place-items:center;width:52px;height:52px;padding:0;border:1px solid var(--border);border-radius:50%;background:#fff;color:var(--primary);cursor:pointer;transition:background .2s,border-color .2s,opacity .2s}
+.esp-n button:hover:not(:disabled){border-color:var(--primary)}
+.esp-n button:disabled{opacity:.35;cursor:default}
+.esp-n .ant .arr{transform:scaleX(-1)}
+.esp2{display:flex;gap:18px;margin:0 calc(50% - 50vw) 0 0;padding:4px calc(50vw - 50%) 10px 0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:0;scrollbar-width:none;list-style:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.esp2::-webkit-scrollbar{display:none}
+.esp2.arrastra{cursor:grabbing;scroll-snap-type:none}
+.esp2 li{flex:none;position:relative;width:clamp(260px,25vw,370px);aspect-ratio:1;border-radius:var(--r);overflow:hidden;scroll-snap-align:start;background:var(--navy-deep)}
+.esp2 img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform 1.2s var(--ease)}
+.esp2 li::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,27,52,.9) 0%,rgba(3,27,52,.7) 16%,rgba(3,27,52,.42) 32%,rgba(3,27,52,.18) 48%,rgba(3,27,52,.05) 62%,rgba(3,27,52,0) 76%)}
+.esp2 li div{position:absolute;z-index:1;left:26px;right:26px;bottom:24px}
+.esp2 span{display:block;margin-bottom:8px;font:700 .8125rem/1 var(--fb);letter-spacing:.06em;color:var(--accent)}
+html[data-paleta=sitio] main .esp2 h3{font-size:1.5rem;line-height:1.15;color:#fff;text-wrap:balance}
+@media (hover:hover){.esp2 li:hover img{transform:scale(1.05)}}
+@media (prefers-reduced-motion:no-preference){.esp2 li{opacity:0;transform:translateX(40px);transition:opacity .6s calc(var(--i,0)*.09s),transform .9s var(--ease) calc(var(--i,0)*.09s)}.esp-c.on .esp2 li{opacity:1;transform:none}}
+@media (max-width:800px){.esp-n{display:none}.esp2{gap:12px;margin-right:-20px;padding-right:20px}.esp2 li{width:74vw}html[data-paleta=sitio] main .esp2 h3{font-size:1.25rem}.esp2 li div{left:20px;right:20px;bottom:18px}}
+.ruta-v>p:nth-of-type(2){--d:7}.ruta-s{--d:8}
 
 /* ---------- Médicos: las dudas del paciente, cada una en su conversación */
 .pac-h{max-width:none;margin:0 auto;text-align:center}
@@ -447,11 +492,11 @@ html[data-paleta=sitio] main .pac-h h2{max-width:none;margin-inline:auto}.pac-h 
 .cel-s i{position:absolute;left:50%;top:3cqw;width:29cqw;height:8.4cqw;border-radius:99px;background:#0A0B0E;transform:translateX(-50%)}
 .cel-s svg{width:17cqw;height:5.4cqw;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}.cel-s rect{stroke-width:1.4}.cel-s .b{stroke-width:5}
 .duda .cel-h{justify-content:flex-start;gap:3.4cqw;padding:4cqw 6cqw 3.6cqw;border-bottom:1px solid #E5EAF0;text-align:left}
-.duda .cel-h img{width:13cqw;height:13cqw;border-radius:50%}
-.duda .cel-h p{margin:0;font:700 max(13px,5.3cqw)/1.25 var(--fb);color:var(--primary)}.duda .cel-h span{display:block;font-weight:500;font-size:max(11.5px,4.5cqw);color:#1C7F4B}
+.duda .cel-h img{width:12cqw;height:12cqw;padding:.8cqw;border-radius:50%;background:#fff;border:1px solid #E1E7EE;object-fit:contain}
+.duda .cel-h p{margin:0;font:700 max(12px,4.8cqw)/1.25 var(--fb);color:var(--primary)}.duda .cel-h span{display:block;font-weight:500;font-size:max(11.5px,4.5cqw);color:#1C7F4B}
 .duda .cel-m{justify-content:flex-start;gap:3cqw;padding:4cqw}
 .cel-m small{align-self:center;font:500 max(11.5px,4.4cqw)/1 var(--fb);color:#64778C}
-html[data-paleta=sitio] main .duda .gl{max-width:88%;padding:3.4cqw 4.4cqw;border-radius:5.6cqw;font:500 max(14px,6.1cqw)/1.36 var(--fb);letter-spacing:0}
+html[data-paleta=sitio] main .duda .gl{max-width:86%;padding:3cqw 4cqw;border-radius:5cqw;font:500 max(13px,5.1cqw)/1.38 var(--fb);letter-spacing:0}
 html[data-paleta=sitio] main .duda .q{text-wrap:wrap;background:#0F5EA8;color:#fff;border-bottom-right-radius:1.6cqw}html[data-paleta=sitio] main .duda .r{background:#fff;color:var(--primary);border-bottom-left-radius:1.6cqw;box-shadow:0 1px 2px rgba(3,27,52,.08)}
 .duda .cel-e{margin:0 4cqw 6cqw;border:1px solid #E1E7EE}
 .duda.vivo .gl{display:block;opacity:0;transform:translateY(12px)}
@@ -468,9 +513,9 @@ html[data-paleta=sitio] main .pac-f b{color:var(--primary)}
 /* ---------- Foto oscura que respira y líneas que se dibujan */
 .hue-f.resp>img{transform:scale(calc(1.16 - .16*var(--z,1)));will-change:transform}
 .resp .tres-t li{position:relative;border-top-color:transparent}
-.resp .tres-t li::before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 0;transition:transform 1s var(--ease) calc(var(--i,0)*.18s)}
-.resp .tres-t li>*{opacity:0;transform:translateY(16px);transition:opacity .7s calc(var(--i,0)*.18s),transform .8s var(--ease) calc(var(--i,0)*.18s)}
-.resp.on .tres-t li::before{transform:none}.resp.on .tres-t li>*{opacity:1;transform:none}
+.resp .tres-t li::before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 0;transition:transform 1.3s var(--ease) calc(.25s + var(--i,0)*.22s)}
+.resp .tres-t li>*{opacity:0;transform:translateY(16px);transition:opacity .7s calc(.5s + var(--i,0)*.22s),transform .8s var(--ease) calc(.5s + var(--i,0)*.22s)}
+.resp .tres-t.on li::before{transform:none}.resp .tres-t.on li>*{opacity:1;transform:none}
 .resp .tres-t li:nth-child(2){--i:1}.resp .tres-t li:nth-child(3){--i:2}.resp .tres-t li:nth-child(4){--i:3}
 
 /* ---------- Empresas: la calculadora va sobre foto y de ahí sale el cierre */
