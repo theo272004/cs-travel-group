@@ -1151,3 +1151,4 @@ html[data-paleta=sitio] .hero-top{padding-top:132px}
 .vcard.reveal{transform:translateY(18px) scale(.985);transition-duration:1.5s}
 .vcard.reveal.in{transform:none}
 .vtrack{scroll-behavior:smooth}
+.hs-alt .hs-o{margin-left:10px}
