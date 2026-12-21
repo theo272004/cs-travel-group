@@ -568,3 +568,20 @@ main{overflow-x:clip}
 }
 /* ---------- Especialidades en computador: la sección se queda y el scroll pasa las tarjetas */
 #especialidades.fija{box-sizing:border-box}#especialidades.fija>.wrap{position:sticky}#especialidades.fija .esp2{margin-left:calc(50% - 50vw);padding-left:calc(50vw - 50%);scroll-snap-type:none;cursor:auto}
+
+/* ---------- Celular, 20 dic: la portada y la franja de proveedores caben en la pantalla */
+@media (max-width:800px){
+  .ph-foto{height:100svh;min-height:540px;padding:calc(58px + 2.4svh) 0 calc(92px + 7svh)}
+  .ph-foto .eyebrow{margin-bottom:clamp(6px,1.2svh,12px);font-size:.8125rem}
+  .ph h1{font-size:clamp(1.5rem,min(8.6vw,4.5svh),2.6rem)}
+  .ph .lead{margin:clamp(8px,1.6svh,16px) 0 clamp(12px,2.6svh,24px);font-size:clamp(.8125rem,2.05svh,1.0625rem);line-height:1.5}
+  .ph .acts{gap:10px}.ph .acts .btn{min-height:0;height:clamp(42px,6svh,52px)}
+  .baja{bottom:calc(92px + 1.2svh);gap:4px}
+  /* eventos: el texto llena la primera pantalla y el formulario asoma debajo */
+  .ph-foto:has(.evf){height:auto;padding-bottom:116px}
+  .ph-foto:has(.evf) .ph-in>div:first-child{min-height:calc(100svh - 58px - 2.4svh - 64px);display:flex;flex-direction:column;justify-content:center}
+  .ph-foto:has(.evf) .baja{display:none}
+  /* el pie del mapa, en letra pequeña */
+  .mapa figcaption{margin-top:8px;font-size:.6875rem;line-height:1.4}
+}
+@media (max-width:800px) and (max-height:720px){.baja{display:none}.ph-foto{padding-bottom:calc(92px + 3svh)}}

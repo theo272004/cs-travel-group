@@ -904,3 +904,56 @@ html[data-paleta=sitio] .about .tcard,html[data-paleta=sitio] .about .tcard:hove
 }
 /* en celular o ventana angosta, pasar el mouse no corre la tarjeta */
 @media (max-width:800px){.cf.abre .cf-c,.cf.abre .cf-c[data-d],.cf.abre .cf-c:not([data-d="0"]):hover{transform:none}}
+
+/* =====================================================================
+   Celular, 20 dic: ticket con su línea de desprender, portada en una pantalla
+   y los carruseles en tarjetas a la vista, como Especialidades
+   ===================================================================== */
+@media (max-width:1000px){
+  /* los mordiscos y la línea punteada van juntos, un poco debajo de la foto, sobre el fondo claro */
+  html[data-paleta=sitio] .final-in{--corte:calc(var(--y) + 22px);
+    -webkit-mask:radial-gradient(circle at 0 var(--corte),transparent var(--r-t),#000 calc(var(--r-t) + .6px)) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% var(--corte),transparent var(--r-t),#000 calc(var(--r-t) + .6px)) 100% 0/50% 100% no-repeat;
+    mask:radial-gradient(circle at 0 var(--corte),transparent var(--r-t),#000 calc(var(--r-t) + .6px)) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% var(--corte),transparent var(--r-t),#000 calc(var(--r-t) + .6px)) 100% 0/50% 100% no-repeat}
+  .fin-ph{clip-path:inset(0)}.fin-ph::after{display:none}
+  .fin-tx{position:relative;padding-top:44px}
+  .fin-tx::before{content:"";position:absolute;top:19px;left:calc(var(--r-t) + 8px);right:calc(var(--r-t) + 8px);height:6px;background:radial-gradient(circle,rgba(3,27,52,.28) 2.4px,transparent 2.9px) 0 0/14px 6px repeat-x}
+}
+@media (max-width:800px){
+  /* portada del inicio: todo cabe en la pantalla del celular */
+  html[data-paleta=sitio] .hero-top{min-height:0;padding:calc(54px + 2svh) 0 clamp(14px,2.4svh,24px)}
+  html[data-paleta=sitio] main .hero-copy h1,html[data-paleta=sitio] .hero-copy h1{font-size:clamp(1.45rem,min(8.2vw,3.9svh),2.3rem)}
+  html[data-paleta=sitio] .hero-copy .lead{margin:clamp(6px,1.2svh,12px) auto clamp(8px,1.8svh,16px);font-size:clamp(.8125rem,1.95svh,.9375rem);line-height:1.45}
+  html[data-paleta=sitio] .hs-f{padding:clamp(2px,.6svh,5px) 12px}
+  html[data-paleta=sitio] .hs-go{min-height:clamp(40px,5.8svh,48px)}
+  html[data-paleta=sitio] .hero-top .hs-alt{margin-top:clamp(8px,1.4svh,12px)}
+  html[data-paleta=sitio] .hero-top .hs-alt .btn-glass{height:clamp(40px,5.6svh,44px)}
+  html[data-paleta=sitio] .hero-top .hs-alt .btn-ic{width:clamp(40px,5.6svh,44px)}
+  .hb{margin-top:clamp(8px,1.6svh,22px)}.hb li{padding-block:clamp(6px,1.2svh,12px)}
+  html[data-paleta=sitio] .hero-top .tp-slot{margin-top:clamp(8px,1.4svh,12px)}
+
+  /* servicios: tarjetas de a dos con foto, como Especialidades; la quinta a lo ancho */
+  .cf-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0;overflow:visible;scroll-snap-type:none}
+  .cf-c,.cf-c[data-d]{flex:none;height:auto;aspect-ratio:4/5;opacity:1}
+  .cf-c:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:16/9}
+  .cf-tx,.cf-c .cf-tx{padding:14px}
+  .cf-c h3,.cf-c[data-d="0"] h3{font-size:1rem;line-height:1.2}
+  .cf-mas p{margin-top:4px;font-size:.8125rem;line-height:1.4}
+  .cf-mas .tlink{margin-top:6px;font-size:.8125rem}
+
+  /* garantías: tarjetas de a dos, todas a la vista; la quinta a lo ancho */
+  .gar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 0;padding:0;overflow:visible;scroll-snap-type:none}
+  .gar li{flex:none;padding:8px 8px 16px;opacity:1}
+  .gar li:last-child:nth-child(odd){grid-column:1/-1}
+  .gv{height:96px}
+  .gar h3{margin-top:12px;padding-inline:4px;font-size:.9375rem;line-height:1.25}
+  .gar li p{margin-top:6px;padding-inline:4px;font-size:.8125rem;line-height:1.45}
+
+  /* testimonios: uno debajo del otro, todos a la vista */
+  .wrap.vtrack{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:calc(100% - 40px);padding-inline:0;overflow:visible;scroll-snap-type:none;-webkit-mask:none;mask:none}
+  .vcard{width:auto;padding:22px;gap:18px}
+
+  /* ya no hay carrusel: fuera los puntos */
+  .gar-dots{display:none!important}
+}
+@media (max-width:800px) and (max-height:700px){html[data-paleta=sitio] .hero-top .tp-slot{display:none}}
+@media (max-width:800px){.cf-c::after{background:linear-gradient(0deg,rgba(3,27,52,.96) 0%,rgba(3,27,52,.88) 34%,rgba(3,27,52,.5) 58%,rgba(3,27,52,0) 82%)}}
