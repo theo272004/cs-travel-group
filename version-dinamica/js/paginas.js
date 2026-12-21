@@ -253,12 +253,12 @@
       $('.ret-v', ret).textContent = hi ? (lo ? `Entre ${m(lo)} y ${m(hi)}` : `Hasta ${m(hi)}`) : lo ? `Más de ${m(lo)}` : 'Más de 30 viajes al mes';
       $('.ret-b', ret).style.setProperty('--b', clamp(Math.log10(1 + (hi || Math.max(lo, 30) * 1.6)) / Math.log10(300), .1, 1).toFixed(3));
       const r = RETORNO[`${ret.elements.viajes.value}|${ret.elements.valor.value}`];
-      if (r) $('.ret-n', ret).innerHTML = `<b>Tu retorno estimado: ${r}.</b> Estimado ilustrativo. El retorno real depende de las reservas confirmadas de tu comunidad y de las condiciones de tu convenio.`;
+      if (r) $('.ret-n', ret).innerHTML = `<b>Tu cashback estimado: ${r}.</b> Estimado ilustrativo. El cashback real depende de las reservas confirmadas de tu comunidad y de las condiciones de tu convenio.`;
     };
     ret.addEventListener('change', calc); calc();
     ret.addEventListener('submit', e => {
       e.preventDefault();
-      wa(['Hola, quiero un estimado del retorno para mi empresa.', `Viajes al mes de mi comunidad: ${texto('viajes')}`, `Valor promedio por viaje: ${texto('valor')}`].join('\n'));
+      wa(['Hola, quiero un estimado del cashback para mi empresa.', `Viajes al mes de mi comunidad: ${texto('viajes')}`, `Valor promedio por viaje: ${texto('valor')}`].join('\n'));
     });
   }
   /* ---------- Cotizar mi evento: arma la solicitud y la envía por WhatsApp */
