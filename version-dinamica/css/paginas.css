@@ -585,3 +585,23 @@ main{overflow-x:clip}
   .mapa figcaption{margin-top:8px;font-size:.6875rem;line-height:1.4}
 }
 @media (max-width:800px) and (max-height:720px){.baja{display:none}.ph-foto{padding-bottom:calc(92px + 3svh)}}
+
+/* ---------- Celular, 21 dic: el formulario de Eventos sube a la portada; la boda se ve entera */
+@media (max-width:800px){
+  .ph-foto:has(.evf){height:auto;min-height:100svh;padding:calc(58px + 2svh) 0 18px;display:flex;flex-direction:column;justify-content:center}
+  .ph-foto:has(.evf) .ph-in{gap:clamp(12px,2svh,20px)}
+  .ph-foto:has(.evf) .ph-in>div:first-child{min-height:0;display:block}
+  .ph-foto:has(.evf) h1{font-size:clamp(1.45rem,min(7.8vw,4svh),2.3rem)}
+  .ph-foto:has(.evf) .lead{margin:clamp(6px,1.2svh,12px) 0 0;font-size:clamp(.8125rem,1.9svh,.9375rem);line-height:1.45}
+  .ph-foto:has(.evf) .acts,.ph-foto:has(.evf) .ph-lugar{display:none}
+  .ph-foto:has(.evf) .evf{gap:8px;padding:14px}
+  .ph-foto:has(.evf) .evf h2{margin-bottom:2px;font-size:1.0625rem}
+  .ph-foto:has(.evf) .evf label{padding:6px 12px}
+  .ph-foto:has(.evf) .evf :is(input,select){height:24px;font-size:.9375rem}
+  .ph-foto:has(.evf) .evf .btn{height:46px;min-height:0}
+  .ph-foto:has(.evf) .evf small{font-size:.6875rem;line-height:1.35}
+  /* elige tu plan: la ilustración completa, sin recortar los lados */
+  .plan .plan-v:not(.mapa){height:auto!important;aspect-ratio:4/3}
+  .plan-v .capas{--u:100cqw}
+}
+.plan-v .arena{background:#E9DECB}

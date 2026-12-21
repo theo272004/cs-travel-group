@@ -968,3 +968,66 @@ html[data-paleta=sitio] .about .tcard,html[data-paleta=sitio] .about .tcard:hove
   html[data-paleta=sitio] .hero-top .hs-alt .btn-glass:first-of-type{flex:1 1 100%;justify-content:center}
   html[data-paleta=sitio] .hero-top .hs-alt .btn-glass:not(.btn-ic){flex:1 1 auto;justify-content:center}
 }
+
+/* =====================================================================
+   Celular, 21 dic: menú a pantalla completa en azul, como la portada;
+   inicio sin hueco blanco, datos parejos, garantías del mismo tamaño,
+   servicios quietos, celular del portal más pequeño, testimonios al centro
+   y el corte del tiquete justo en el borde de la foto
+   ===================================================================== */
+@media (max-width:1080px){
+  html[data-paleta=sitio] .nav.open{background:transparent;box-shadow:none;border-color:transparent}
+  html[data-paleta=sitio] .nav.open .brand,html[data-paleta=sitio] .nav.open .burger{position:relative;z-index:2}
+  html[data-paleta=sitio] .nav.open .burger span{background:#fff}
+  html[data-paleta=sitio] .nav .nav-links{position:fixed;inset:0;top:0;z-index:1;height:100svh;padding:calc(66px + 3svh) 22px 26px;border-radius:0;background:#04203F;box-shadow:none;transform:none;transform-origin:50% 0;
+    display:flex;flex-direction:column;justify-content:flex-start;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .22s}
+  html[data-paleta=sitio] .nav.open .nav-links{top:0;opacity:1;visibility:visible;transition:opacity .22s,visibility 0s}
+  html[data-paleta=sitio] .nav .nav-links a:not(.btn),html[data-paleta=sitio] .nav.on-photo .nav-links a:not(.btn){position:relative;display:flex;flex-direction:column;justify-content:center;height:auto;min-height:0;padding:clamp(12px,2.2svh,18px) 52px clamp(12px,2.2svh,18px) 0;border-bottom:1px solid rgba(255,255,255,.14);
+    font:800 clamp(1.6rem,7.4vw,2.1rem)/1.05 var(--fh);letter-spacing:-.025em;color:#fff;transform:translateY(14px);opacity:0;transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .4s,color .2s}
+  html[data-paleta=sitio] .nav .nav-links a:not(.btn)::after{content:attr(data-sub);display:block;position:static;width:auto;height:auto;margin-top:6px;background:none;transform:none;font:500 .8125rem/1.3 var(--fb);letter-spacing:0;color:rgba(255,255,255,.62)}
+  html[data-paleta=sitio] .nav .nav-links a:not(.btn)::before{content:"";position:absolute;right:0;top:50%;width:38px;height:38px;margin-top:-19px;border-radius:50%;border:1.5px solid rgba(255,255,255,.28);
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFD21F' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/16px no-repeat}
+  html[data-paleta=sitio] .nav .nav-links a[aria-current]:not(.btn){color:var(--accent)}
+  html[data-paleta=sitio] .nav .nav-links a[aria-current]:not(.btn)::before{background-color:var(--accent);border-color:var(--accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23062B55' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")}
+  html[data-paleta=sitio] .nav .nav-links .m-only{height:52px;margin-top:10px;border-radius:999px;font-size:.95rem;transform:translateY(14px);opacity:0;transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .4s}
+  html[data-paleta=sitio] .nav .nav-links .btn-ghost.m-only{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff}
+  html[data-paleta=sitio] .nav .nav-links>a.m-only:nth-child(5){margin-top:auto}
+  html[data-paleta=sitio] .nav .nav-links a:not(.btn),html[data-paleta=sitio] .nav.on-photo .nav-links a:not(.btn){align-items:flex-start;text-align:left}
+  html:has(.nav.open) .talk-fab{opacity:0;visibility:hidden}
+  html[data-paleta=sitio] .nav .nav-links .btn-navy.m-only{background:var(--accent);border-color:var(--accent);color:var(--primary)}
+  html[data-paleta=sitio] .nav.open .nav-links>a,html[data-paleta=sitio] .nav.open.on-photo .nav-links>a:not(.btn){transform:none;opacity:1}
+  html[data-paleta=sitio] .nav .nav-links{align-items:stretch;text-align:left}
+  html[data-paleta=sitio] .nav.open .nav-links>a:nth-child(2){transition-delay:.04s}
+  html[data-paleta=sitio] .nav.open .nav-links>a:nth-child(3){transition-delay:.08s}
+  html[data-paleta=sitio] .nav.open .nav-links>a:nth-child(4){transition-delay:.12s}
+  html[data-paleta=sitio] .nav.open .nav-links>a.m-only{transition-delay:.18s}
+  html:has(.nav.open){overflow:hidden}
+}
+@media (max-width:1080px) and (prefers-reduced-motion:reduce){html[data-paleta=sitio] .nav .nav-links a,html[data-paleta=sitio] .nav .nav-links .m-only{transform:none!important;transition:opacity .2s!important}}
+@media (max-width:800px){
+  /* portada del inicio: llena la pantalla, sin franja blanca abajo */
+  html[data-paleta=sitio] .hero-top{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+  /* los cuatro datos: columnas iguales y todos empiezan a la misma altura */
+  html[data-paleta=sitio] .hero-top .hb{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  html[data-paleta=sitio] .hero-top .hb li{display:flex;flex-direction:column;justify-content:flex-start;min-width:0;padding-inline:4px}
+  html[data-paleta=sitio] .hero-top .hb strong{font-size:clamp(.72rem,3.3vw,.9rem);white-space:nowrap}
+  html[data-paleta=sitio] .hero-top .hb span{font-size:clamp(.68rem,3vw,.8rem)}
+  /* garantías: las cuatro de a dos del mismo tamaño; la quinta a lo ancho */
+  .gar{grid-auto-rows:1fr}
+  /* servicios: quietas, sin entrada */
+  .cf .cf-c,.cf .cf-c[data-d],.cf .cf-c>img,.cf .cf-c[data-d="0"]>img{transform:none!important;transition:none!important;animation:none!important}
+  .cf .cf-tx,.cf:not(.abre) .cf-c .cf-tx,.cf .cf-nav{opacity:1!important;transition:none!important}
+  /* testimonios centrados */
+  .vcard{text-align:center;align-items:center}
+  .vcard footer,.vcard figcaption{text-align:center;justify-content:center}
+}
+@media (max-width:600px){
+  /* portal: el celular más pequeño, que no tape la ventana */
+  .mob{height:252px;margin:-128px 14px 0 auto;border-radius:24px}
+  .mob-s{inset:5px;border-radius:19px}
+}
+@media (max-width:1000px){
+  /* tiquete del cierre: mordiscos y línea punteada justo en el borde de la foto */
+  html[data-paleta=sitio] .final-in{--corte:var(--y)}
+  .fin-tx{padding-top:34px}.fin-tx::before{top:-3px}
+}
