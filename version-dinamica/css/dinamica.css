@@ -307,6 +307,8 @@ h2{font-size:clamp(2rem,4vw,3.4rem);font-weight:800;color:var(--primary)}
 .hs-alt{margin-top:16px;font-size:.92rem;color:rgba(255,255,255,.8)}
 .hs-alt a{color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:rgba(245,166,35,.8);text-underline-offset:.25em}
 .hs-alt a:hover{color:var(--accent)}
+.hs-reg{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px;font-size:.92rem;color:rgba(255,255,255,.85);animation:rise 1s var(--ease) both;animation-delay:.53s}
+.hs-reg .btn{text-decoration:none}
 @media (max-width:1100px){.hsearch{grid-template-columns:repeat(3,minmax(0,1fr))}.hs-f+.hs-f::before{display:none}.hs-f{border:1px solid #e6edf5;margin:3px}.hs-go{grid-column:1/-1;margin:3px;justify-content:center}}
 @media (max-width:800px){.hero-copy{top:84px}.hsearch{grid-template-columns:repeat(2,minmax(0,1fr));padding:5px}.hs-f{padding:6px 10px}.hs-f input,.hs-f select{font-size:16px}.hs-svc,.hs-code{grid-column:1/-1}.hs-go{justify-content:center;min-height:48px}.hs-alt{font-size:.85rem;margin-top:12px}.hero-copy+.fine,.hero-copy .fine{display:none}}
 @media (prefers-reduced-motion:reduce){.hero-copy.off{visibility:visible;pointer-events:auto}}
