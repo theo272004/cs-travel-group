@@ -605,3 +605,12 @@ main{overflow-x:clip}
   .plan-v .capas{--u:100cqw}
 }
 .plan-v .arena{background:#E9DECB}
+
+/* ---------- Celular, 21 dic (2): los proveedores no tapan el formulario; «Tú atiendes» sin tapar caras */
+@media (max-width:800px){
+  .ph-foto:has(.evf){padding-bottom:108px}
+  .ruta-f{min-height:0;aspect-ratio:auto;display:flex;flex-direction:column;background:#fff}
+  .ruta-f img{position:static;width:100%;height:auto;aspect-ratio:5/4;object-position:50% 22%}
+  .ruta-f figcaption{position:static;border-radius:0;padding:14px 18px 16px}
+}
+@media (max-width:800px){.ph .lead,.ph .acts,.ph .evf{animation:none}}
