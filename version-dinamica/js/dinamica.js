@@ -36,11 +36,15 @@
     if (e.target.matches('[data-count]')) count(e.target);
     io.unobserve(e.target);
   }), { threshold: .2, rootMargin: '0px 0px -6% 0px' });
-  $$('.reveal').forEach((el, k) => { el.style.setProperty('--rd', (k % 3) * 170 + 'ms'); io.observe(el); });
-  $$('.split').forEach(el => io.observe(el));
+  // textos y tarjetas empiezan a entrar apenas asoman; lo que ya quedó arriba no espera
+  const pronto = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+    e.target.classList.add('in'); pronto.unobserve(e.target);
+  }), { rootMargin: '0px 0px -3% 0px' });
+  $$('.reveal').forEach((el, k) => { el.style.setProperty('--rd', (k % 3) * 70 + 'ms'); pronto.observe(el); });
+  $$('.split').forEach(el => pronto.observe(el));
   $$('[data-count]').forEach(el => io.observe(el));
-  // el titular del hero entra de una vez
-  requestAnimationFrame(() => $('.hero-copy .split')?.classList.add('in'));
+  $('.hero-copy .split')?.classList.add('in');
 
   function count(el) {
     if (el.dataset.done) return; el.dataset.done = 1;

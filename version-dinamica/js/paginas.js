@@ -27,10 +27,11 @@
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add(cls); io.unobserve(e.target); } }), opt);
     els.forEach(el => io.observe(el));
   };
-  $$('.reveal').forEach((el, k) => el.style.setProperty('--rd', (k % 3) * 120 + 'ms'));
-  see($$('.reveal,.split,.clip-in'), 'in', { threshold: .15, rootMargin: '0px 0px -5% 0px' });
+  $$('.reveal').forEach((el, k) => el.style.setProperty('--rd', (k % 3) * 70 + 'ms'));
+  see($$('.reveal,.split'), 'in', { rootMargin: '0px 0px -3% 0px' });
+  see($$('.clip-in'), 'in', { threshold: .15, rootMargin: '0px 0px -5% 0px' });
   see($$('[data-on]'), 'on', { threshold: .35 });
-  requestAnimationFrame(() => $('.ph .split')?.classList.add('in'));
+  $('.ph .split')?.classList.add('in');
   /* ---------- Piezas 3D animadas: una sola vez, al llegar a ellas. Sin video o con menos movimiento queda la imagen final */
   const alLlegar = (els, fn, t) => { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && fn(e.target) !== false) io.unobserve(e.target); }), { threshold: t }); els.forEach(el => io.observe(el)); };
   const oculto = v => v.closest('.duo-p:not(.ve),.plan-v>div:not(.on)');
@@ -41,10 +42,10 @@
     v.dataset.ya = 1;
     v.play().catch(() => { v.poster = v.dataset.fin; v.load(); });
   };
+  if (reduce) $$('video[data-una]').forEach(v => { v.poster = v.dataset.fin; });
   const unas = reduce ? [] : $$('video[data-una]');
-  unas.forEach(v => { v.dataset.fin = v.poster; v.poster = v.dataset.inicio; });
   if (unas.length) {
-    const cerca = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.preload = 'auto'; cerca.unobserve(e.target); } }), { rootMargin: '900px' });
+    const cerca = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.preload = 'auto'; cerca.unobserve(e.target); } }), { rootMargin: '1800px' });
     unas.forEach(v => cerca.observe(v));
     alLlegar(unas, juega, [.6, .8]);
   }
@@ -229,6 +230,15 @@
       revisa();
       if (mapa) { mapa.dataset.paso = i; $$('.mapa-q span', mapa).forEach((s, k) => s.classList.toggle('on', k === i)); ruta(i); }
     };
+    // la lista reserva el alto de su paso más largo: al avanzar sola no empuja lo que sigue
+    const lista = $('.plan-l');
+    const reserva = () => {
+      if (!lista) return; lista.style.minHeight = '';
+      const alto = plans.map(p => { const d = $('.plan-d', p); return d ? [d.offsetHeight, d.scrollHeight] : [0, 0]; });
+      const base = lista.offsetHeight - alto.reduce((t, x) => t + x[0], 0);
+      lista.style.minHeight = Math.ceil(base + Math.max(...alto.map(x => x[1]))) + 'px';
+    };
+    if (mapa) { reserva(); let an = innerWidth; addEventListener('resize', () => { if (innerWidth !== an) { an = innerWidth; reserva(); } }); }
     // el plan que eliges queda puesto en el formulario de la portada
     let solo = !!mapa && !reduce;
     plans.forEach((p, i) => $('button', p).addEventListener('click', () => { solo = false; go(i); if (type) type.selectedIndex = i; }));

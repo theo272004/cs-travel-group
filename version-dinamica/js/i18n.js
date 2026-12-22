@@ -310,6 +310,7 @@
       btn.setAttribute('aria-label', toEn ? 'Switch language to Spanish' : 'Cambiar idioma a inglés');
     });
     setVideoTrack(lang);
+    if (window.listo) window.listo();
   }
 
   // Botón en menú móvil también
@@ -346,6 +347,6 @@
   let saved = 'es';
   try { saved = localStorage.getItem(KEY) || 'es'; } catch {}
   if (saved === 'en') {
-    requestAnimationFrame(() => applyLang('en'));
+    applyLang('en');
   }
 })();

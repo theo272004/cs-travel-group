@@ -1527,3 +1527,18 @@ html:has(.qmod.open){overflow:hidden}
   .qmod.is-done .qm-ring,.qmod.is-done .qm-check{stroke-dashoffset:0;opacity:1}
   .qmod.is-done .qm-fill{transform:none;opacity:1;fill:var(--accent)}
 }
+
+/* ==================== Primera carga, 21 dic ====================
+   La página aparece armada: letra propia, portada completa desde el primer instante y nada que se esconda y vuelva. */
+.espera body{opacity:0}
+:is(.hero-bg,.ph-bg){background:var(--mini) 50% 42%/cover no-repeat}
+:is(.hero-bg,.ph-bg) img{opacity:0;transition:opacity .45s ease}
+:is(.hero-bg,.ph-bg) img.ok{opacity:1}
+html[data-paleta=sitio] .hero-copy :is(.lead,.hsearch,.hs-alt,.fine),html[data-paleta=sitio] .hero-copy .hsearch,.hsearch>*,.hb,.ph .lead,.ph .acts,.ph .evf,.marcas{animation:none!important}
+.hero-copy .split .w>span,.ph .split .w>span{transform:none!important;transition:none!important}
+/* las piezas llegan antes y sin hacer esperar */
+.reveal,.vcard.reveal{transition-duration:.7s}
+.split .w>span{transition-duration:.7s;transition-delay:calc(var(--d,0) * 28ms)}
+/* lo que no se ve en pantalla no gasta: sus animaciones esperan quietas */
+.quieta,.quieta *,.quieta *::before,.quieta *::after{animation-play-state:paused!important}
+@media (max-width:800px){:is(.hero-bg,.ph-bg) img{animation:none}}
