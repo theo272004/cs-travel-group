@@ -391,28 +391,197 @@ document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('
 }));
 
 
-// Buscador de la portada: arma la solicitud y la envía por WhatsApp (mientras llega el buscador en vivo).
+// Buscador de la portada: abre la ventana emergente para capturar contacto, registrar en el panel y notificar.
 {
   const f = document.getElementById('hsearch');
-  if (f) {
+  const modal = document.getElementById('quoteModal');
+  const qForm = document.getElementById('quoteForm');
+  if (f && modal && qForm) {
     const ida = f.elements.ida;
     const d = new Date(); d.setDate(d.getDate() + 1);
     ida.min = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+    const formStep = modal.querySelector('.qm-form-step');
+    const okStep = modal.querySelector('.qm-ok-step');
+    const errEl = modal.querySelector('.qm-err');
+    const submitBtn = modal.querySelector('.qm-submit');
+    const setQm = (k, val) => { const el = modal.querySelector(`[data-qm="${k}"]`); if (el) el.textContent = val; };
+
+    const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    const fmtDate = (iso) => {
+      if (!iso) return 'Fecha flexible';
+      const [y, m, day] = iso.split('-').map(Number);
+      return day && m ? `${day} ${MONTHS[m - 1]} ${y}` : iso;
+    };
+
+    let currentTrip = null;
+
+    const showErr = (msg) => {
+      errEl.textContent = msg;
+      errEl.hidden = !msg;
+    };
+
+    const openModal = (trip) => {
+      currentTrip = trip;
+      modal.classList.remove('is-done');
+      formStep.hidden = false;
+      okStep.hidden = true;
+      showErr('');
+      qForm.querySelectorAll('.qm-f.bad').forEach(el => el.classList.remove('bad'));
+
+      setQm('origen', trip.origen || 'Por definir');
+      setQm('destino', trip.destino);
+      setQm('servicio', trip.servicio);
+      setQm('ida', fmtDate(trip.ida));
+      setQm('viajeros', `${trip.viajeros} ${Number(trip.viajeros) === 1 ? 'viajero' : 'viajeros'}`);
+
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      setTimeout(() => qForm.elements.name?.focus(), 220);
+    };
+
+    const closeModal = () => {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    };
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal || e.target.closest('[data-qm-close]')) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+
     f.addEventListener('submit', (ev) => {
       ev.preventDefault();
       const v = (n) => ((f.elements[n] && f.elements[n].value) || '').trim();
-      if (!v('destino')) { f.elements.destino.focus(); return; }
-      const lines = [
-        'Hola, quiero cotizar un viaje.',
-        `Servicio: ${v('servicio')}`,
-        v('origen') && `Origen: ${v('origen')}`,
-        `Destino: ${v('destino')}`,
-        v('ida') && `Fecha de ida: ${v('ida').split('-').reverse().join('/')}`,
-        `Viajeros: ${v('viajeros') || 1}`,
-        v('codigo') && `Código de empresa: ${v('codigo')}`,
-      ].filter(Boolean);
-      window.open('https://wa.me/573146103599?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
-      f.classList.add('sent');
+      if (!v('destino')) {
+        const field = f.elements.destino.closest('.hs-f');
+        if (field) {
+          field.classList.remove('hs-shake');
+          void field.offsetWidth;
+          field.classList.add('hs-shake');
+          setTimeout(() => field.classList.remove('hs-shake'), 500);
+        }
+        f.elements.destino.focus();
+        return;
+      }
+      openModal({
+        servicio: v('servicio') || 'Vuelo',
+        origen: v('origen') || 'Barranquilla',
+        destino: v('destino'),
+        ida: v('ida'),
+        viajeros: v('viajeros') || '1',
+      });
+    });
+
+    qForm.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      showErr('');
+      qForm.querySelectorAll('.qm-f.bad').forEach(el => el.classList.remove('bad'));
+
+      const name = qForm.elements.name.value.trim();
+      const email = qForm.elements.email.value.trim();
+      const phone = qForm.elements.phone.value.trim();
+      const consent = qForm.elements.consent.checked;
+
+      if (!name) {
+        qForm.elements.name.closest('.qm-f')?.classList.add('bad');
+        showErr('Por favor indícanos tu nombre o el de tu empresa.');
+        qForm.elements.name.focus();
+        return;
+      }
+      if (!email && !phone) {
+        qForm.elements.email.closest('.qm-f')?.classList.add('bad');
+        qForm.elements.phone.closest('.qm-f')?.classList.add('bad');
+        showErr('Déjanos al menos tu correo electrónico o un número de contacto.');
+        qForm.elements.email.focus();
+        return;
+      }
+      if (email && !/^[^@\s<>]+@[^@\s<>]+\.[^@\s<>]+$/.test(email)) {
+        qForm.elements.email.closest('.qm-f')?.classList.add('bad');
+        showErr('Revisa el formato de tu correo electrónico.');
+        qForm.elements.email.focus();
+        return;
+      }
+      if (!consent) {
+        showErr('Para enviar tu cotización debes autorizar el tratamiento de datos y aceptar los Términos.');
+        return;
+      }
+
+      submitBtn.classList.add('loading');
+      submitBtn.disabled = true;
+
+      const trip = currentTrip || {};
+      const payload = {
+        name,
+        email: email || '',
+        phone: phone || '',
+        source: 'cotizador-portada',
+        language: 'es',
+        travel_kind: trip.servicio,
+        origin: trip.origen,
+        destination: trip.destino,
+        date_in: trip.ida || '',
+        travelers: trip.viajeros,
+        message: `Cotización desde portada: ${trip.servicio} · ${trip.origen} → ${trip.destino} · ${fmtDate(trip.ida)} · ${trip.viajeros} viajero(s).`,
+        data_consent: true,
+        terms_consent: true,
+        consent_version: '2026-12',
+        page: location.pathname,
+        landing_page: location.href,
+        referrer: document.referrer || '',
+      };
+
+      const isProdOrigin = /(^|\.)cstravelgroup\.com$/i.test(location.hostname);
+      let refCode = `COT-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+
+      try {
+        if (isProdOrigin) {
+          const res = await fetch('/api/leads', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || data.ok === false) {
+            throw new Error(data.message || 'No pudimos registrar tu solicitud en este momento.');
+          }
+          if (data.itemId) refCode = `COT-${String(data.itemId).slice(0, 8).toUpperCase()}`;
+        } else {
+          // Vista previa estática (GitHub Pages / local): simula el envío y deja el payload listo para /api/leads
+          await new Promise(r => setTimeout(r, 650));
+          console.info('[CS Travel · Cotización lista para /api/leads]', payload);
+        }
+
+        const waLines = [
+          'Hola, acabo de solicitar una cotización en la web.',
+          `Referencia: ${refCode}`,
+          `Nombre: ${name}`,
+          email && `Correo: ${email}`,
+          phone && `Teléfono: ${phone}`,
+          `Servicio: ${trip.servicio}`,
+          `Ruta: ${trip.origen} → ${trip.destino}`,
+          trip.ida && `Fecha de ida: ${fmtDate(trip.ida)}`,
+          `Viajeros: ${trip.viajeros}`,
+        ].filter(Boolean);
+
+        setQm('contacto', [email, phone].filter(Boolean).join(' y '));
+        setQm('ref', refCode);
+        setQm('resumen', `${trip.servicio} · ${trip.origen} → ${trip.destino}`);
+        const waLink = modal.querySelector('[data-qm="wa"]');
+        if (waLink) waLink.href = 'https://wa.me/573146103599?text=' + encodeURIComponent(waLines.join('\n'));
+
+        formStep.hidden = true;
+        okStep.hidden = false;
+        modal.classList.add('is-done');
+        f.classList.add('sent');
+      } catch (err) {
+        showErr(err && err.message ? err.message : 'Ocurrió un error al enviar. Intenta de nuevo.');
+      } finally {
+        submitBtn.classList.remove('loading');
+        submitBtn.disabled = false;
+      }
     });
   }
 }

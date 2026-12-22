@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Montserrat:wght@500&display=swap" rel="stylesheet">
 <script>try{var q=new URLSearchParams(location.search).get("paleta");document.documentElement.dataset.paleta=q||"sitio"}catch(e){}</script>
 <link rel="stylesheet" href="css/dinamica.css?v=46">
-<link rel="stylesheet" href="css/sistema.css?v=26">
+<link rel="stylesheet" href="css/sistema.css?v=27">
 </head>
 <body>
 
@@ -552,6 +552,84 @@
   </div>
 </footer>
 
+<!-- Modal de cotización desde la portada -->
+<div class="qmod" id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="qm-title" aria-hidden="true">
+  <div class="qm-box">
+    <button class="qm-x" type="button" aria-label="Cerrar" data-qm-close>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <!-- Estado 1: completar datos de contacto -->
+    <div class="qm-step qm-form-step">
+      <div class="qm-ticket" aria-label="Resumen de tu solicitud">
+        <div class="qm-route">
+          <span class="qm-city" data-qm="origen">Barranquilla</span>
+          <span class="qm-plane" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 13.5l19-6-2-2-7.5 2.5L6 4 4.5 5l4.5 4-4 1.5L3 9.5l-1 1z"/></svg></span>
+          <span class="qm-city" data-qm="destino">Destino</span>
+        </div>
+        <div class="qm-chips">
+          <span data-qm="servicio">Vuelo</span>
+          <span data-qm="ida">Fecha flexible</span>
+          <span data-qm="viajeros">1 viajero</span>
+        </div>
+      </div>
+
+      <div class="qm-body">
+        <p class="qm-badge"><i class="live" aria-hidden="true"></i> Cotización en preparación</p>
+        <h3 id="qm-title">Te enviaremos la respuesta lo más pronto posible</h3>
+        <p class="qm-sub">Déjanos tu correo electrónico o número de contacto para enviarte las mejores opciones y registrar tu solicitud en nuestro panel.</p>
+
+        <form class="qm-form" id="quoteForm" novalidate>
+          <label class="qm-f">
+            <span>Nombre o empresa</span>
+            <input name="name" type="text" placeholder="Ej. Camila Gómez · Empresa S.A.S." autocomplete="name" required>
+          </label>
+          <div class="qm-row">
+            <label class="qm-f">
+              <span>Correo electrónico</span>
+              <input name="email" type="email" placeholder="nombre@empresa.com" autocomplete="email">
+            </label>
+            <label class="qm-f">
+              <span>WhatsApp o teléfono</span>
+              <input name="phone" type="tel" placeholder="+57 300 000 0000" autocomplete="tel">
+            </label>
+          </div>
+          <label class="qm-chk">
+            <input type="checkbox" name="consent" checked required>
+            <span>Autorizo el <a href="https://www.cstravelgroup.com/privacidad" target="_blank" rel="noopener">tratamiento de mis datos</a> y acepto los <a href="https://www.cstravelgroup.com/terminos" target="_blank" rel="noopener">Términos y Condiciones</a>.</span>
+          </label>
+          <p class="qm-err" role="alert" hidden></p>
+          <button class="btn btn-y qm-submit" type="submit">
+            <span class="qm-lbl">Solicitar mi cotización <i class="arr" aria-hidden="true"></i></span>
+            <span class="qm-spin" aria-hidden="true"></span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Estado 2: confirmación animada -->
+    <div class="qm-step qm-ok-step" hidden>
+      <div class="qm-ok-ic" aria-hidden="true">
+        <svg viewBox="0 0 96 96">
+          <circle class="qm-ring" cx="48" cy="48" r="40" pathLength="1"/>
+          <circle class="qm-fill" cx="48" cy="48" r="32"/>
+          <path class="qm-check" pathLength="1" d="M34 49l10 10 19-21"/>
+        </svg>
+      </div>
+      <h3>¡Listo! Ya recibimos tu cotización</h3>
+      <p class="qm-sub">En breve un asesor de CS Travel Group te enviará la respuesta a <b data-qm="contacto">tu contacto</b>.</p>
+      <div class="qm-ref">
+        <div><span>Referencia</span><b data-qm="ref">COT-2026-0001</b></div>
+        <div><span>Solicitud</span><b data-qm="resumen">Vuelo · 1 viajero</b></div>
+      </div>
+      <div class="qm-ok-acts">
+        <button class="btn btn-y" type="button" data-qm-close>Listo, volver a la página</button>
+        <a class="qm-wa" data-qm="wa" href="#" target="_blank" rel="noopener">¿Es urgente? Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Panel Hablemos hoy -->
 <div class="talk" id="talk" role="dialog" aria-modal="true" aria-labelledby="talk-t">
   <div class="talk-box">
@@ -564,7 +642,7 @@
   </div>
 </div>
 <a class="talk-fab" href="#" data-talk aria-label="Hablemos hoy"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.500c7 0 12.500 4.600 12.500 10.500S23 25.500 16 25.500c-1.300 0-2.600-.2-3.800-.5L6 28.300l1.300-5.600C5 20.700 3.500 18 3.500 15 3.500 9.100 9 4.500 16 4.500z"/><circle cx="10.500" cy="15" r="1.900"/><circle cx="16" cy="15" r="1.900"/><circle cx="21.500" cy="15" r="1.900"/></svg><span>Hablemos hoy</span></a>
-<script src="js/dinamica.js?v=39" defer></script>
+<script src="js/dinamica.js?v=40" defer></script>
 <script src="js/cookies.js?v=2" defer></script>
 </body>
 </html>
