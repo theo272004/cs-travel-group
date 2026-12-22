@@ -258,10 +258,27 @@
     ret.addEventListener('change', calc); calc();
     ret.addEventListener('submit', e => {
       e.preventDefault();
-      wa(['Hola, quiero un estimado del cashback para mi empresa.', `Viajes al mes de mi comunidad: ${texto('viajes')}`, `Valor promedio por viaje: ${texto('valor')}`].join('\n'));
+      const vTxt = texto('viajes'), valTxt = texto('valor'), est = $('.ret-v', ret).textContent.trim();
+      if (window.CSQuote) {
+        window.CSQuote.open({
+          source: 'calculadora-cashback-empresas',
+          left: 'Estimado de cashback',
+          chips: [`${vTxt} viajes/mes`, `Promedio ${valTxt}`, est],
+          badge: 'Estimado en preparación',
+          title: 'Te enviaremos tu estimado de cashback lo más pronto posible',
+          sub: 'Déjanos tu correo electrónico o número de contacto para compartirte el estimado y las condiciones del convenio.',
+          travel_kind: 'Convenio / Cashback empresarial',
+          message: `Estimado de cashback: ${vTxt} viajes/mes · Valor promedio ${valTxt} · Volumen estimado: ${est}.`,
+          summaryShort: `Cashback · ${vTxt} viajes/mes`,
+          waIntro: 'Hola, acabo de pedir un estimado de cashback en la web.',
+          waExtra: [`Viajes al mes: ${vTxt}`, `Valor promedio: ${valTxt}`, `Volumen estimado: ${est}`],
+        });
+      } else {
+        wa(['Hola, quiero un estimado del cashback para mi empresa.', `Viajes al mes de mi comunidad: ${vTxt}`, `Valor promedio por viaje: ${valTxt}`].join('\n'));
+      }
     });
   }
-  /* ---------- Cotizar mi evento: arma la solicitud y la envía por WhatsApp */
+  /* ---------- Cotizar mi evento: abre el mismo modal animado y registra la solicitud */
   const evf = $('#evf');
   if (evf) {
     const f = evf.elements, d = new Date(Date.now() + 864e5);
@@ -269,9 +286,57 @@
     evf.addEventListener('submit', e => {
       e.preventDefault();
       const v = n => f[n].value.trim();
-      wa(['Hola, quiero cotizar mi evento.', `Plan: ${v('tipo')}`, `Destino: ${v('destino')}`, v('fecha') && `Fecha: ${v('fecha').split('-').reverse().join('/')}`, `Viajeros: ${v('viajeros')}`, v('presupuesto') && `Presupuesto aproximado: ${v('presupuesto')}`].filter(Boolean).join('\n'));
+      if (!v('destino')) { f.destino.focus(); return; }
+      const tipo = v('tipo'), destino = v('destino'), fecha = v('fecha'), viajeros = v('viajeros') || '2', presupuesto = v('presupuesto');
+      const fechaFmt = window.CSQuote && fecha ? window.CSQuote.fmtDate(fecha) : (fecha || 'Fecha por definir');
+      if (window.CSQuote) {
+        window.CSQuote.open({
+          source: 'cotizador-eventos',
+          left: tipo,
+          right: destino,
+          chips: [fechaFmt, `${viajeros} ${Number(viajeros) === 1 ? 'viajero' : 'viajeros'}`, presupuesto && `Presupuesto: ${presupuesto}`].filter(Boolean),
+          badge: 'Propuesta de evento en preparación',
+          title: 'Te enviaremos la propuesta de tu evento lo más pronto posible',
+          sub: 'Déjanos tu correo electrónico o número de contacto para enviarte opciones y registrar tu evento en nuestro panel.',
+          travel_kind: tipo,
+          destination: destino,
+          date_in: fecha,
+          travelers: viajeros,
+          budget: presupuesto,
+          message: `Evento: ${tipo} · Destino: ${destino} · Fecha: ${fechaFmt} · Viajeros: ${viajeros}${presupuesto ? ` · Presupuesto: ${presupuesto}` : ''}.`,
+          summaryShort: `${tipo} · ${destino}`,
+          waIntro: 'Hola, acabo de solicitar la cotización de un evento en la web.',
+          waExtra: [
+            `Plan: ${tipo}`,
+            `Destino: ${destino}`,
+            `Fecha: ${fechaFmt}`,
+            `Viajeros: ${viajeros}`,
+            presupuesto && `Presupuesto: ${presupuesto}`,
+          ].filter(Boolean),
+        });
+      } else {
+        wa(['Hola, quiero cotizar mi evento.', `Plan: ${tipo}`, `Destino: ${destino}`, fecha && `Fecha: ${fecha.split('-').reverse().join('/')}`, `Viajeros: ${viajeros}`, presupuesto && `Presupuesto aproximado: ${presupuesto}`].filter(Boolean).join('\n'));
+      }
     });
   }
+
+  /* ---------- Cotizar viaje para paciente (Médicos) */
+  $$('[data-quote-med]').forEach(btn => btn.addEventListener('click', () => {
+    if (!window.CSQuote) return;
+    const isEn = document.documentElement.lang === 'en';
+    window.CSQuote.open({
+      source: 'cotizador-medicos',
+      left: isEn ? 'Patient travel' : 'Viaje para paciente',
+      chips: isEn ? ['Flight + hotel + transfers', 'HIPAA / BAA'] : ['Vuelo + hotel + traslados', 'HIPAA / BAA'],
+      badge: isEn ? 'Medical Partner Program' : 'Programa de Médicos Aliados',
+      title: isEn ? "We'll send your patient's quote as soon as possible" : 'Te enviaremos la cotización de tu paciente lo más pronto posible',
+      sub: isEn ? 'Leave your email or phone number and our team will prepare the travel options under your clinic brand.' : 'Déjanos tu correo electrónico o número de contacto y preparamos las opciones de viaje bajo el nombre de tu consulta.',
+      travel_kind: 'Viaje para paciente',
+      message: 'Solicitud de cotización desde página de Médicos Aliados.',
+      summaryShort: isEn ? 'Medical travel quote' : 'Cotización viaje médico',
+      waIntro: 'Hola, soy médico y acabo de solicitar la cotización del viaje de un paciente.',
+    });
+  }));
 
   /* ---------- El carné que se coge (Empresas): cinta = cuerda de puntos, carné = péndulo rígido.
      Todo se mide sobre el dibujo de 900 × 1650: el giro está en la argolla (399, 116) y el borde de abajo en 1601. */

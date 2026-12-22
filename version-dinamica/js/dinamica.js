@@ -391,67 +391,21 @@ document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('
 }));
 
 
-// Buscador de la portada: abre la ventana emergente para capturar contacto, registrar en el panel y notificar.
+// Buscador de la portada: fechas ida/regreso + ventana emergente unificada de cotización.
 {
   const f = document.getElementById('hsearch');
-  const modal = document.getElementById('quoteModal');
-  const qForm = document.getElementById('quoteForm');
-  if (f && modal && qForm) {
-    const ida = f.elements.ida;
+  if (f) {
+    const ida = f.elements.ida, regreso = f.elements.regreso;
     const d = new Date(); d.setDate(d.getDate() + 1);
-    ida.min = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-
-    const formStep = modal.querySelector('.qm-form-step');
-    const okStep = modal.querySelector('.qm-ok-step');
-    const errEl = modal.querySelector('.qm-err');
-    const submitBtn = modal.querySelector('.qm-submit');
-    const setQm = (k, val) => { const el = modal.querySelector(`[data-qm="${k}"]`); if (el) el.textContent = val; };
-
-    const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-    const fmtDate = (iso) => {
-      if (!iso) return 'Fecha flexible';
-      const [y, m, day] = iso.split('-').map(Number);
-      return day && m ? `${day} ${MONTHS[m - 1]} ${y}` : iso;
-    };
-
-    let currentTrip = null;
-
-    const showErr = (msg) => {
-      errEl.textContent = msg;
-      errEl.hidden = !msg;
-    };
-
-    const openModal = (trip) => {
-      currentTrip = trip;
-      modal.classList.remove('is-done');
-      formStep.hidden = false;
-      okStep.hidden = true;
-      showErr('');
-      qForm.querySelectorAll('.qm-f.bad').forEach(el => el.classList.remove('bad'));
-
-      setQm('origen', trip.origen || 'Por definir');
-      setQm('destino', trip.destino);
-      setQm('servicio', trip.servicio);
-      setQm('ida', fmtDate(trip.ida));
-      setQm('viajeros', `${trip.viajeros} ${Number(trip.viajeros) === 1 ? 'viajero' : 'viajeros'}`);
-
-      modal.classList.add('open');
-      modal.setAttribute('aria-hidden', 'false');
-      setTimeout(() => qForm.elements.name?.focus(), 220);
-    };
-
-    const closeModal = () => {
-      modal.classList.remove('open');
-      modal.setAttribute('aria-hidden', 'true');
-    };
-
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal || e.target.closest('[data-qm-close]')) closeModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
-    });
-
+    const minIso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    if (ida) ida.min = minIso;
+    if (regreso) regreso.min = minIso;
+    if (ida && regreso) {
+      ida.addEventListener('change', () => {
+        regreso.min = ida.value || minIso;
+        if (regreso.value && ida.value && regreso.value < ida.value) regreso.value = ida.value;
+      });
+    }
     f.addEventListener('submit', (ev) => {
       ev.preventDefault();
       const v = (n) => ((f.elements[n] && f.elements[n].value) || '').trim();
@@ -466,121 +420,35 @@ document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('
         f.elements.destino.focus();
         return;
       }
-      openModal({
-        servicio: v('servicio') || 'Vuelo',
-        origen: v('origen') || 'Barranquilla',
-        destino: v('destino'),
-        ida: v('ida'),
-        viajeros: v('viajeros') || '1',
-      });
-    });
-
-    qForm.addEventListener('submit', async (ev) => {
-      ev.preventDefault();
-      showErr('');
-      qForm.querySelectorAll('.qm-f.bad').forEach(el => el.classList.remove('bad'));
-
-      const name = qForm.elements.name.value.trim();
-      const email = qForm.elements.email.value.trim();
-      const phone = qForm.elements.phone.value.trim();
-      const consent = qForm.elements.consent.checked;
-
-      if (!name) {
-        qForm.elements.name.closest('.qm-f')?.classList.add('bad');
-        showErr('Por favor indícanos tu nombre o el de tu empresa.');
-        qForm.elements.name.focus();
-        return;
-      }
-      if (!email && !phone) {
-        qForm.elements.email.closest('.qm-f')?.classList.add('bad');
-        qForm.elements.phone.closest('.qm-f')?.classList.add('bad');
-        showErr('Déjanos al menos tu correo electrónico o un número de contacto.');
-        qForm.elements.email.focus();
-        return;
-      }
-      if (email && !/^[^@\s<>]+@[^@\s<>]+\.[^@\s<>]+$/.test(email)) {
-        qForm.elements.email.closest('.qm-f')?.classList.add('bad');
-        showErr('Revisa el formato de tu correo electrónico.');
-        qForm.elements.email.focus();
-        return;
-      }
-      if (!consent) {
-        showErr('Para enviar tu cotización debes autorizar el tratamiento de datos y aceptar los Términos.');
-        return;
-      }
-
-      submitBtn.classList.add('loading');
-      submitBtn.disabled = true;
-
-      const trip = currentTrip || {};
-      const payload = {
-        name,
-        email: email || '',
-        phone: phone || '',
-        source: 'cotizador-portada',
-        language: 'es',
-        travel_kind: trip.servicio,
-        origin: trip.origen,
-        destination: trip.destino,
-        date_in: trip.ida || '',
-        travelers: trip.viajeros,
-        message: `Cotización desde portada: ${trip.servicio} · ${trip.origen} → ${trip.destino} · ${fmtDate(trip.ida)} · ${trip.viajeros} viajero(s).`,
-        data_consent: true,
-        terms_consent: true,
-        consent_version: '2026-12',
-        page: location.pathname,
-        landing_page: location.href,
-        referrer: document.referrer || '',
-      };
-
-      const isProdOrigin = /(^|\.)cstravelgroup\.com$/i.test(location.hostname);
-      let refCode = `COT-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
-
-      try {
-        if (isProdOrigin) {
-          const res = await fetch('/api/leads', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-          });
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok || data.ok === false) {
-            throw new Error(data.message || 'No pudimos registrar tu solicitud en este momento.');
-          }
-          if (data.itemId) refCode = `COT-${String(data.itemId).slice(0, 8).toUpperCase()}`;
-        } else {
-          // Vista previa estática (GitHub Pages / local): simula el envío y deja el payload listo para /api/leads
-          await new Promise(r => setTimeout(r, 650));
-          console.info('[CS Travel · Cotización lista para /api/leads]', payload);
-        }
-
-        const waLines = [
-          'Hola, acabo de solicitar una cotización en la web.',
-          `Referencia: ${refCode}`,
-          `Nombre: ${name}`,
-          email && `Correo: ${email}`,
-          phone && `Teléfono: ${phone}`,
-          `Servicio: ${trip.servicio}`,
-          `Ruta: ${trip.origen} → ${trip.destino}`,
-          trip.ida && `Fecha de ida: ${fmtDate(trip.ida)}`,
-          `Viajeros: ${trip.viajeros}`,
-        ].filter(Boolean);
-
-        setQm('contacto', [email, phone].filter(Boolean).join(' y '));
-        setQm('ref', refCode);
-        setQm('resumen', `${trip.servicio} · ${trip.origen} → ${trip.destino}`);
-        const waLink = modal.querySelector('[data-qm="wa"]');
-        if (waLink) waLink.href = 'https://wa.me/573146103599?text=' + encodeURIComponent(waLines.join('\n'));
-
-        formStep.hidden = true;
-        okStep.hidden = false;
-        modal.classList.add('is-done');
-        f.classList.add('sent');
-      } catch (err) {
-        showErr(err && err.message ? err.message : 'Ocurrió un error al enviar. Intenta de nuevo.');
-      } finally {
-        submitBtn.classList.remove('loading');
-        submitBtn.disabled = false;
+      const servicio = v('servicio') || 'Vuelo';
+      const origen = v('origen') || 'Barranquilla';
+      const destino = v('destino');
+      const dIda = v('ida');
+      const dReg = v('regreso');
+      const viajeros = v('viajeros') || '1';
+      const rango = window.CSQuote ? window.CSQuote.fmtRange(dIda, dReg) : (dIda || 'Fechas flexibles');
+      if (window.CSQuote) {
+        window.CSQuote.open({
+          source: 'cotizador-portada',
+          left: origen,
+          right: destino,
+          chips: [servicio, rango, `${viajeros} ${Number(viajeros) === 1 ? 'viajero' : 'viajeros'}`],
+          travel_kind: servicio,
+          origin: origen,
+          destination: destino,
+          date_in: dIda,
+          date_out: dReg,
+          travelers: viajeros,
+          message: `Cotización desde portada: ${servicio} · ${origen} → ${destino} · ${rango} · ${viajeros} viajero(s).`,
+          summaryShort: `${servicio} · ${origen} → ${destino}`,
+          waExtra: [
+            `Servicio: ${servicio}`,
+            `Ruta: ${origen} → ${destino}`,
+            `Fechas: ${rango}`,
+            `Viajeros: ${viajeros}`,
+          ],
+          onDone: () => f.classList.add('sent'),
+        });
       }
     });
   }
@@ -674,9 +542,36 @@ document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('
   const set = (k, v) => { box.querySelector(`[data-o="${k}"]`).textContent = v; };
   const num = (n, min, max, d) => { const v = parseInt(form.elements[n].value, 10); return Math.min(max, Math.max(min, isNaN(v) ? d : v)); };
 
+  let lastCalc = null;
+  const quoteBtn = box.querySelector('[data-co-quote]');
+  if (quoteBtn) {
+    quoteBtn.addEventListener('click', () => {
+      if (!lastCalc || !window.CSQuote) return;
+      const isEn = document.documentElement.lang === 'en';
+      window.CSQuote.open({
+        source: 'calculadora-huella',
+        left: lastCalc.from,
+        right: lastCalc.to,
+        chips: [
+          isEn ? 'Flight' : 'Vuelo',
+          `${lastCalc.pax} ${lastCalc.pax === 1 ? (isEn ? 'traveler' : 'viajero') : (isEn ? 'travelers' : 'viajeros')}`,
+          lastCalc.rt === 2 ? (isEn ? 'Round trip' : 'Ida y regreso') : (isEn ? 'One way' : 'Solo ida'),
+        ],
+        travel_kind: 'Vuelo',
+        origin: lastCalc.from,
+        destination: lastCalc.to,
+        travelers: String(lastCalc.pax),
+        message: `Cotización desde calculadora de huella: ${lastCalc.from} → ${lastCalc.to} · ${lastCalc.pax} viajero(s) · ≈ ${lastCalc.total} kg CO₂e.`,
+        summaryShort: `Vuelo · ${lastCalc.from} → ${lastCalc.to}`,
+        waExtra: [`Ruta: ${lastCalc.from} → ${lastCalc.to}`, `Viajeros: ${lastCalc.pax}`, `Huella estimada: ≈ ${lastCalc.total} kg CO₂e`],
+      });
+    });
+  }
+
   form.addEventListener('submit', e => {
     e.preventDefault();
     let total, sub;
+    const isEn = document.documentElement.lang === 'en';
     if (mode === 'vuelo') {
       const a = byCode[form.elements.desde.value], b = byCode[form.elements.hasta.value];
       if (a === b) { form.elements.hasta.focus(); return; }
@@ -684,17 +579,26 @@ document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('
       const d = km(a, b) * 1.08;
       const band = a.co && b.co ? 'dom' : d < 3700 ? 'short' : 'long';
       total = d * FLY[band][cls] * pax * rt;
-      sub = `${fmt(d * rt)} km de vuelo${rt === 2 ? ' (ida y regreso)' : ''} · ${fmt(total / pax)} kg por viajero`;
+      sub = isEn
+        ? `${fmt(d * rt)} km flight${rt === 2 ? ' (round trip)' : ''} · ${fmt(total / pax)} kg per traveler`
+        : `${fmt(d * rt)} km de vuelo${rt === 2 ? ' (ida y regreso)' : ''} · ${fmt(total / pax)} kg por viajero`;
+      lastCalc = { from: a.n, to: b.n, pax, rt, total: fmt(total) };
+      if (quoteBtn) quoteBtn.hidden = false;
     } else {
       const k = num('km', 1, 20000, 1), p = num('pcar', 1, 9, 1);
       total = k * CAR[form.elements.motor.value];
-      sub = `${fmt(k)} km en carro${p > 1 ? ` · ${fmt(total / p)} kg por pasajero` : ''}`;
+      sub = isEn
+        ? `${fmt(k)} km by car${p > 1 ? ` · ${fmt(total / p)} kg per passenger` : ''}`
+        : `${fmt(k)} km en carro${p > 1 ? ` · ${fmt(total / p)} kg por pasajero` : ''}`;
+      lastCalc = null;
+      if (quoteBtn) quoteBtn.hidden = true;
     }
     set('total', fmt(total));
     set('sub', sub);
-    // un árbol absorbe unos 22 kg de CO2 al año (cifra de referencia común; solo para dar una idea)
     const trees = total / 22;
-    set('eq', trees >= 1 ? `Es lo que absorben unos ${fmt(trees)} árboles en un año.` : 'Menos de lo que absorbe un árbol en un año.');
+    set('eq', isEn
+      ? (trees >= 1 ? `Roughly what ${fmt(trees)} trees absorb in a year.` : 'Less than what one tree absorbs in a year.')
+      : (trees >= 1 ? `Es lo que absorben unos ${fmt(trees)} árboles en un año.` : 'Menos de lo que absorbe un árbol en un año.'));
     out.hidden = false;
   });
 })();

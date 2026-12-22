@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Montserrat:wght@500&display=swap" rel="stylesheet">
 <script>try{var q=new URLSearchParams(location.search).get("paleta");document.documentElement.dataset.paleta=q||"sitio"}catch(e){}</script>
 <link rel="stylesheet" href="css/dinamica.css?v=46">
-<link rel="stylesheet" href="css/sistema.css?v=27">
+<link rel="stylesheet" href="css/sistema.css?v=28">
 </head>
 <body>
 
@@ -36,7 +36,7 @@
       <a class="btn btn-navy m-only" href="#" data-talk>Hablemos hoy</a>
     </nav>
     <div class="nav-cta">
-      <span class="lang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Español</span>
+      <button type="button" class="lang" data-lang-toggle aria-label="Cambiar idioma a inglés"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Español</span></button>
       <a class="nav-portal" href="https://www.cstravelgroup.com/pago"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13" rx="2.500"/><path d="M3 10h18M7 15h3"/></svg>Pagos</a>
       <a class="nav-portal" href="https://www.cstravelgroup.com/portal/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-4 3.6-6 7.5-6s6.900 2 7.500 6"/></svg>Portal</a>
       <a class="btn btn-talk" href="#" data-talk>Hablemos hoy</a>
@@ -54,13 +54,19 @@
   <div class="hero-bg" aria-hidden="true"><img src="../fotos-equipo/equipo-05.webp" alt="" fetchpriority="high"></div>
     <div class="hero-copy">
       <h1 class="split">Convierte los viajes de tu empresa <span class="hl">en beneficios</span></h1>
-      <p class="lead">Cotizamos, reservamos y facturamos los viajes de empresas, pymes, médicos y clínicas. Sin mínimos, con control del gasto y un servicio garantizado por contrato.</p>
+      <p class="lead">Cotizamos, reservamos y facturamos los viajes de empresas, pymes, médicos y clínicas — y cada reserva confirmada de tu equipo o comunidad genera cashback para tu empresa.</p>
       <form class="hsearch" id="hsearch" aria-label="Buscar y cotizar un viaje">
         <label class="hs-f hs-svc"><span>Servicio</span>
           <select name="servicio"><option>Vuelo</option><option>Hotel</option><option>Vuelo + hotel</option><option>Evento o grupo</option></select></label>
         <label class="hs-f"><span>Origen</span><input name="origen" placeholder="Barranquilla" autocomplete="off"></label>
         <label class="hs-f"><span>Destino</span><input name="destino" placeholder="¿A dónde viajan?" autocomplete="off" required></label>
-        <label class="hs-f hs-date"><span>Ida</span><input name="ida" type="date"></label>
+        <div class="hs-f hs-dates"><span>Fechas</span>
+          <div class="hs-drow">
+            <input name="ida" type="date" aria-label="Fecha de ida" title="Fecha de ida">
+            <i class="hs-dsep" aria-hidden="true">→</i>
+            <input name="regreso" type="date" aria-label="Fecha de regreso" title="Fecha de regreso">
+          </div>
+        </div>
         <label class="hs-f hs-pax"><span>Viajeros</span><input name="viajeros" type="number" min="1" max="500" value="1" inputmode="numeric"></label>
         <button class="btn btn-y hs-go" type="submit">Cotizar <i class="arr" aria-hidden="true"></i></button>
       </form>
@@ -275,7 +281,7 @@
       <h2 id="quienes-t" class="split">Somos el área de viajes de las empresas que no tienen una propia</h2>
       <div class="about-cols reveal">
         <p>CS Travel Group Colombia S.A.S. es una agencia de viajes intermediaria con sede en Barranquilla. Trabajamos con empresas, pymes e instituciones de salud.</p>
-        <p>Cada solicitud tiene seguimiento desde la primera conversación hasta el regreso del viajero. Trabajamos con más de 30 proveedores directos, protegemos los datos de salud con el estándar HIPAA y acuerdo BAA, y cada alianza queda por contrato, con garantías por escrito.</p>
+        <p>Cada solicitud tiene seguimiento desde la primera conversación hasta el regreso del viajero. Trabajamos con más de 30 proveedores directos, protegemos los datos de salud bajo estándar internacional HIPAA (acuerdo BAA) y cada alianza queda por contrato, con garantías por escrito.</p>
       </div>
     </div>
     <article class="tcard reveal"><div class="tv tv-chips" aria-hidden="true"><div><p><span>Aerolíneas</span><span>Hoteles</span><span>Traslados</span><span>Asistencia</span><span>Aerolíneas</span><span>Hoteles</span><span>Traslados</span><span>Asistencia</span></p><p><span>Eventos</span><span>Renta de carros</span><span>Seguros</span><span>Operadores</span><span>Eventos</span><span>Renta de carros</span><span>Seguros</span><span>Operadores</span></p></div></div><h3>Tarifas preferenciales</h3><p>Más de 30 proveedores directos y tarifas preferenciales para cada viaje de tu equipo.</p></article>
@@ -302,7 +308,7 @@
       <li style="--n:1"><svg class="gv g2" viewBox="0 0 200 132" aria-hidden="true"><g class="fila" style="--w:0.0s"><rect class="g" x="28" y="20" width="144" height="27" rx="9"/><rect class="l" x="64" y="30.5" width="88" height="6" rx="3"/><circle cx="45" cy="33.5" r="8.5" fill="#DCE2E9"/></g><g class="pop" style="--w:0.0s"><circle class="y" cx="45" cy="33.5" r="9"/><path class="t" style="stroke-width:2.4" d="M41 33.5l3 3 5-6"/></g><g class="fila" style="--w:0.5s"><rect class="g" x="28" y="53" width="144" height="27" rx="9"/><rect class="l" x="64" y="63.5" width="62" height="6" rx="3"/><circle cx="45" cy="66.5" r="8.5" fill="#DCE2E9"/></g><g class="pop" style="--w:0.5s"><circle class="y" cx="45" cy="66.5" r="9"/><path class="t" style="stroke-width:2.4" d="M41 66.5l3 3 5-6"/></g><g class="fila" style="--w:1.0s"><rect class="g" x="28" y="86" width="144" height="27" rx="9"/><rect class="l" x="64" y="96.5" width="76" height="6" rx="3"/><circle cx="45" cy="99.5" r="8.5" fill="#DCE2E9"/></g><g class="pop" style="--w:1.0s"><circle class="y" cx="45" cy="99.5" r="9"/><path class="t" style="stroke-width:2.4" d="M41 99.5l3 3 5-6"/></g></svg><h3>Servicio respaldado por escrito</h3><p>Las condiciones de nuestra gestión, los tiempos de respuesta y el acompañamiento quedan por escrito.</p></li>
       <li style="--n:2"><svg class="gv g3" viewBox="0 0 200 132" aria-hidden="true"><g class="av" style="--w:0s"><rect class="g" x="20" y="24" width="150" height="38" rx="13"/><circle class="n" cx="41" cy="43" r="8"/><path d="M41 39v5M41 47v.2" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><text x="57" y="47.5" font-size="12.5">Cambio de vuelo</text></g><g class="av" style="--w:.9s"><rect class="y" x="30" y="70" width="150" height="38" rx="13"/><circle cx="51" cy="89" r="8" fill="#fff"/><path class="t" style="stroke-width:2.2" d="M47.5 89l2.5 2.5 4.5-5"/><text x="67" y="93.5" font-size="12.5">Solución en curso</text></g></svg><h3>Novedades del proveedor</h3><p>Si el proveedor informa un cambio que afecte tu viaje, te lo comunicamos de inmediato y gestionamos una solución dentro de las 24 horas siguientes.</p></li>
       <li style="--n:3"><svg class="gv g4" viewBox="0 0 200 132" aria-hidden="true"><path d="M30 88h140" fill="none" stroke="#CBD4DF" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/><path class="t d desv" pathLength="1" style="stroke:var(--accent);stroke-width:4" d="M30 88C62 88 66 34 100 34S138 88 170 88"/><g class="equis"><circle cx="100" cy="88" r="13" fill="#E3E7EC"/><path class="t" d="M95 83l10 10M105 83l-10 10"/></g><circle class="n" cx="30" cy="88" r="7"/><circle class="n" cx="170" cy="88" r="7"/><circle class="bola" r="8" fill="#062B55" stroke="#FFD21F" stroke-width="4"/></svg><h3>Contingencias gestionadas por nosotros</h3><p>Cualquier contingencia, cambio o cancelación la gestionamos nosotros con el proveedor.</p></li>
-      <li style="--n:4"><svg class="gv g5" viewBox="0 0 200 132" aria-hidden="true"><circle class="onda" cx="100" cy="66" r="42" fill="none" stroke="#FFD21F" stroke-width="2"/><circle cx="100" cy="66" r="42" fill="#fff" stroke="#E3E7EC" stroke-width="8"/><path class="gira" d="M100 24a42 42 0 0 1 42 42" fill="none" stroke="#FFD21F" stroke-width="8" stroke-linecap="round"/><text x="100" y="74" font-size="23" text-anchor="middle">24/7</text></svg><h3>Soporte 24/7 y soportes del viaje</h3><p>Nuestra operación y nuestro soporte funcionan las 24 horas, todos los días, con facturación y soportes de cada servicio. Tus datos se usan solo para prestar el servicio y cumplir obligaciones legales.</p></li>
+      <li style="--n:4"><svg class="gv g5" viewBox="0 0 200 132" aria-hidden="true"><circle class="onda" cx="100" cy="66" r="42" fill="none" stroke="#FFD21F" stroke-width="2"/><circle cx="100" cy="66" r="42" fill="#fff" stroke="#E3E7EC" stroke-width="8"/><path class="gira" d="M100 24a42 42 0 0 1 42 42" fill="none" stroke="#FFD21F" stroke-width="8" stroke-linecap="round"/><text x="100" y="74" font-size="23" text-anchor="middle">24/7</text></svg><h3>Soporte 24/7 y soportes del viaje</h3><p>Nuestra operación y soporte funcionan las 24 horas, todos los días, con facturación electrónica y soportes contables listos de cada servicio.</p></li>
     </ol>
   </div>
 </section>
@@ -330,11 +336,11 @@
       </li>
       <li class="cf-c" data-d="1">
         <img src="assets/fotos/inicio-fidelizacion.webp" alt="" loading="lazy">
-        <div class="cf-tx"><h3>Fidelización</h3><div class="cf-mas"><div><p>Un beneficio de viajes para tu comunidad.</p><a class="tlink" href="empresas/">Conoce el programa <i class="arr" aria-hidden="true"></i></a></div></div></div>
+        <div class="cf-tx"><h3>Fidelización</h3><div class="cf-mas"><div><p>Tarifas preferenciales de viaje para tu comunidad y cashback para tu empresa.</p><a class="tlink" href="empresas/">Conoce el programa <i class="arr" aria-hidden="true"></i></a></div></div></div>
       </li>
       <li class="cf-c" data-d="2">
         <img src="assets/fotos/inicio-academico.webp" alt="" loading="lazy">
-        <div class="cf-tx"><h3>Académico</h3><div class="cf-mas"><div><p>Logística educativa para tu institución.</p><a class="tlink" href="https://www.cstravelgroup.com/contacto">Ver más <i class="arr" aria-hidden="true"></i></a></div></div></div>
+        <div class="cf-tx"><h3>Académico</h3><div class="cf-mas"><div><p>Salidas académicas, intercambios y delegaciones estudiantiles.</p><a class="tlink" href="https://www.cstravelgroup.com/contacto">Ver más <i class="arr" aria-hidden="true"></i></a></div></div></div>
       </li>
     </ul>
     <div class="cf-nav">
@@ -349,10 +355,10 @@
 <section class="carbon" id="huella">
   <div class="wrap feat-layout">
     <div class="feat-intro">
-      <p class="eyebrow reveal">Viaja con información</p>
-      <h2 class="split">Conoce la huella de carbono de tu viaje</h2>
-      <p class="reveal">Antes de re&shy;ser&shy;var, cal&shy;cula cuán&shy;tas emi&shy;sio&shy;nes ge&shy;nera tu vuelo, tu hotel o tu tras&shy;lado. Es un esti&shy;mado para que tomes deci&shy;sio&shy;nes con más infor&shy;ma&shy;ción.</p>
-      <p class="honest reveal"><b>Lo que hacemos y lo que no</b>Te damos el dato y, a igual cali&shy;dad y pre&shy;cio, pre&shy;fe&shy;ri&shy;mos hote&shy;les y ope&shy;ra&shy;do&shy;res con prác&shy;ti&shy;cas sos&shy;te&shy;ni&shy;bles. No con&shy;tro&shy;la&shy;mos la ope&shy;ra&shy;ción am&shy;bien&shy;tal de cada aero&shy;lí&shy;nea, hotel u ope&shy;ra&shy;dor y no con&shy;ta&shy;mos con cer&shy;ti&shy;fi&shy;ca&shy;cio&shy;nes am&shy;bien&shy;ta&shy;les. Por eso habla&shy;mos de esti&shy;ma&shy;dos, no de pro&shy;me&shy;sas.</p>
+      <p class="eyebrow reveal">Viajes corporativos más responsables</p>
+      <h2 class="split">Calcula la huella de carbono de tu viaje</h2>
+      <p class="reveal">Estima en segundos las emisiones de tu vuelo o traslado terrestre. Te sirve para comparar rutas antes de reservar o llevar el dato a los reportes de sostenibilidad de tu empresa.</p>
+      <p class="honest reveal"><b>Transparencia en cada dato</b>A igual calidad y precio, priorizamos hoteles y operadores con prácticas sostenibles. Esta cifra es un estimado de referencia (no una certificación ambiental) calculado con factores públicos DEFRA.</p>
     </div>
     <div class="reveal">
       <div class="calc" id="calc">
@@ -383,6 +389,7 @@
           <p class="co-big"><span>≈</span> <b data-o="total">0</b> <small>kg de CO₂e</small></p>
           <p class="co-sub" data-o="sub"></p>
           <p class="co-eq" data-o="eq"></p>
+          <button type="button" class="btn btn-navy co-quote" data-co-quote hidden>Cotizar esta ruta <i class="arr" aria-hidden="true"></i></button>
         </div>
       </div>
       <p class="calc-src">Estimado con los factores públicos de emisión del Gobierno del Reino Unido (DEFRA), que incluyen el efecto de volar en altura y suman un 8 % a la distancia en línea recta. Sirve para comparar opciones, no es una medición exacta.</p>
@@ -552,84 +559,6 @@
   </div>
 </footer>
 
-<!-- Modal de cotización desde la portada -->
-<div class="qmod" id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="qm-title" aria-hidden="true">
-  <div class="qm-box">
-    <button class="qm-x" type="button" aria-label="Cerrar" data-qm-close>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-
-    <!-- Estado 1: completar datos de contacto -->
-    <div class="qm-step qm-form-step">
-      <div class="qm-ticket" aria-label="Resumen de tu solicitud">
-        <div class="qm-route">
-          <span class="qm-city" data-qm="origen">Barranquilla</span>
-          <span class="qm-plane" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 13.5l19-6-2-2-7.5 2.5L6 4 4.5 5l4.5 4-4 1.5L3 9.5l-1 1z"/></svg></span>
-          <span class="qm-city" data-qm="destino">Destino</span>
-        </div>
-        <div class="qm-chips">
-          <span data-qm="servicio">Vuelo</span>
-          <span data-qm="ida">Fecha flexible</span>
-          <span data-qm="viajeros">1 viajero</span>
-        </div>
-      </div>
-
-      <div class="qm-body">
-        <p class="qm-badge"><i class="live" aria-hidden="true"></i> Cotización en preparación</p>
-        <h3 id="qm-title">Te enviaremos la respuesta lo más pronto posible</h3>
-        <p class="qm-sub">Déjanos tu correo electrónico o número de contacto para enviarte las mejores opciones y registrar tu solicitud en nuestro panel.</p>
-
-        <form class="qm-form" id="quoteForm" novalidate>
-          <label class="qm-f">
-            <span>Nombre o empresa</span>
-            <input name="name" type="text" placeholder="Ej. Camila Gómez · Empresa S.A.S." autocomplete="name" required>
-          </label>
-          <div class="qm-row">
-            <label class="qm-f">
-              <span>Correo electrónico</span>
-              <input name="email" type="email" placeholder="nombre@empresa.com" autocomplete="email">
-            </label>
-            <label class="qm-f">
-              <span>WhatsApp o teléfono</span>
-              <input name="phone" type="tel" placeholder="+57 300 000 0000" autocomplete="tel">
-            </label>
-          </div>
-          <label class="qm-chk">
-            <input type="checkbox" name="consent" checked required>
-            <span>Autorizo el <a href="https://www.cstravelgroup.com/privacidad" target="_blank" rel="noopener">tratamiento de mis datos</a> y acepto los <a href="https://www.cstravelgroup.com/terminos" target="_blank" rel="noopener">Términos y Condiciones</a>.</span>
-          </label>
-          <p class="qm-err" role="alert" hidden></p>
-          <button class="btn btn-y qm-submit" type="submit">
-            <span class="qm-lbl">Solicitar mi cotización <i class="arr" aria-hidden="true"></i></span>
-            <span class="qm-spin" aria-hidden="true"></span>
-          </button>
-        </form>
-      </div>
-    </div>
-
-    <!-- Estado 2: confirmación animada -->
-    <div class="qm-step qm-ok-step" hidden>
-      <div class="qm-ok-ic" aria-hidden="true">
-        <svg viewBox="0 0 96 96">
-          <circle class="qm-ring" cx="48" cy="48" r="40" pathLength="1"/>
-          <circle class="qm-fill" cx="48" cy="48" r="32"/>
-          <path class="qm-check" pathLength="1" d="M34 49l10 10 19-21"/>
-        </svg>
-      </div>
-      <h3>¡Listo! Ya recibimos tu cotización</h3>
-      <p class="qm-sub">En breve un asesor de CS Travel Group te enviará la respuesta a <b data-qm="contacto">tu contacto</b>.</p>
-      <div class="qm-ref">
-        <div><span>Referencia</span><b data-qm="ref">COT-2026-0001</b></div>
-        <div><span>Solicitud</span><b data-qm="resumen">Vuelo · 1 viajero</b></div>
-      </div>
-      <div class="qm-ok-acts">
-        <button class="btn btn-y" type="button" data-qm-close>Listo, volver a la página</button>
-        <a class="qm-wa" data-qm="wa" href="#" target="_blank" rel="noopener">¿Es urgente? Escribir por WhatsApp</a>
-      </div>
-    </div>
-  </div>
-</div>
-
 <!-- Panel Hablemos hoy -->
 <div class="talk" id="talk" role="dialog" aria-modal="true" aria-labelledby="talk-t">
   <div class="talk-box">
@@ -642,7 +571,9 @@
   </div>
 </div>
 <a class="talk-fab" href="#" data-talk aria-label="Hablemos hoy"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.500c7 0 12.500 4.600 12.500 10.500S23 25.500 16 25.500c-1.300 0-2.600-.2-3.800-.5L6 28.300l1.300-5.600C5 20.700 3.500 18 3.500 15 3.500 9.100 9 4.500 16 4.500z"/><circle cx="10.500" cy="15" r="1.900"/><circle cx="16" cy="15" r="1.900"/><circle cx="21.500" cy="15" r="1.900"/></svg><span>Hablemos hoy</span></a>
-<script src="js/dinamica.js?v=40" defer></script>
+<script src="js/quote-modal.js?v=1" defer></script>
+<script src="js/dinamica.js?v=42" defer></script>
+<script src="js/i18n.js?v=1" defer></script>
 <script src="js/cookies.js?v=2" defer></script>
 </body>
 </html>

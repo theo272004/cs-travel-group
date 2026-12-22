@@ -1061,6 +1061,64 @@ html[data-paleta=sitio] .hero-copy h1{
   font-kerning:normal;
 }
 
+/* ---------- Botón real de idioma (ES / EN) y CTA en calculadora de huella */
+button.lang{
+  border:0;
+  background:none;
+  padding:0 6px;
+  height:44px;
+  font-family:var(--fb);
+  cursor:pointer;
+  border-radius:999px;
+  transition:opacity .2s,background-color .2s;
+}
+button.lang:hover{
+  text-decoration:underline;
+  text-decoration-color:var(--accent);
+  text-decoration-thickness:2px;
+  text-underline-offset:.4em;
+}
+.co-quote{
+  margin-top:16px;
+  width:100%;
+  justify-content:center;
+}
+.co-quote[hidden]{display:none}
+
+/* ---------- Buscador de portada: Fechas (ida y regreso) */
+html[data-paleta=sitio] .hsearch{
+  grid-template-columns:.95fr 1.05fr 1.25fr 2.15fr .65fr auto;
+}
+.hs-dates{cursor:default}
+.hs-drow{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+}
+.hs-drow input{
+  flex:1 1 0;
+  min-width:0;
+  font-size:.86rem;
+}
+.hs-dsep{
+  flex:none;
+  font-style:normal;
+  font-size:.8rem;
+  color:var(--secondary);
+  opacity:.75;
+}
+.qm-route.single .qm-city{max-width:100%}
+@media (max-width:1100px){
+  html[data-paleta=sitio] .hsearch{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hs-dates{grid-column:span 2}
+}
+@media (max-width:800px){
+  html[data-paleta=sitio] .hsearch{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hs-dates{grid-column:1/-1}
+  .hs-drow input{font-size:15px}
+}
+
 /* ---------- Ventana emergente de cotización (#quoteModal) */
 .hsearch .hs-f.hs-shake{
   animation:hs-shake .42s var(--ease);
