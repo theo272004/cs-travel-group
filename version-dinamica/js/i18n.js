@@ -23,6 +23,19 @@
     'Bodas, conciertos y staff': 'Weddings, concerts & staff',
     'Desliza': 'Scroll',
 
+    // Pago en cuotas
+    "Paga en cuotas": "Pay in installments",
+    "Viaja ahora y págalo en 4 cuotas sin intereses": "Travel now and pay in 4 installments interest-free",
+    "Con Compra y paga después de Bancolombia. Lo eliges al pagar y sabes en el momento si te lo aprueban.": "With Bancolombia's Compra y paga después. Choose it at checkout and find out right away if you're approved.",
+    "Pagar con mi código": "Pay with my code",
+    "Cotizar un viaje": "Get a quote",
+    "Ejemplo de viaje": "Sample trip",
+    "Mes 1": "Month 1",
+    "Mes 2": "Month 2",
+    "Mes 3": "Month 3",
+    "Mes 4": "Month 4",
+    "Para compras desde $100.000. Crédito de Bancolombia para sus clientes, sujeto a cupo y aprobación del banco, que puede cobrar una comisión por el préstamo. También puedes pagar en cuotas con SU+ Pay o tarjeta de crédito, según sus condiciones.": "For purchases from COP $100,000. Credit from Bancolombia for its customers, subject to available credit and bank approval; the bank may charge a loan fee. You can also pay in installments with SU+ Pay or a credit card, under their terms.",
+
     // Portada Inicio
     'Convierte los viajes de tu empresa en beneficios': 'Turn your company travel into benefits',
     'Cotizamos, reservamos y facturamos los viajes de empresas, pymes, médicos y clínicas — y cada reserva confirmada de tu equipo o comunidad genera cashback para tu empresa.': 'We quote, book, and invoice travel for companies, SMBs, doctors, and clinics — and every confirmed booking from your team or community earns cashback for your company.',
@@ -251,7 +264,7 @@
         // Si tiene .hl, mantenemos el acento en la última parte si es posible
         const hl = el.querySelector('.hl');
         if (hl) {
-          const parts = EN[txt].split(/(?<=\.)\s+|(?=\s+into benefits$)/);
+          const parts = EN[txt].split(/(?<=\.)\s+|(?=\s+into benefits$)|(?=\s+interest-free$)/);
           if (parts.length === 2) {
             el.innerHTML = `${parts[0]} <span class="hl">${parts[1].trim()}</span>`;
             return;
