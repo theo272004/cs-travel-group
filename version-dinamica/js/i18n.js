@@ -29,6 +29,7 @@
     "Con Compra y paga después de Bancolombia. Lo eliges al pagar y sabes en el momento si te lo aprueban.": "With Bancolombia's Compra y paga después. Choose it at checkout and find out right away if you're approved.",
     "Pagar con mi código": "Pay with my code",
     "Cotizar un viaje": "Get a quote",
+    "Pago seguro con": "Secure payment with",
     "Ejemplo de viaje": "Sample trip",
     "Mes 1": "Month 1",
     "Mes 2": "Month 2",
